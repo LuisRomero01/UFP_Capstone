@@ -7,7 +7,9 @@ authors = [
     { name = "Luis Romero", email = "romerofernandezlc@appstate.edu" }
 ]
 requires-python = ">=3.9"
-dependencies = []
+dependencies = [
+    "fastapi[standard]>=0.128.8",
+]
 
 [project.scripts]
 ufp-capstone = "ufp_capstone:main"
