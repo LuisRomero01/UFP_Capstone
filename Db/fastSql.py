@@ -3,6 +3,12 @@ from dotenv import load_dotenv
 import pandas as pd
 from sqlalchemy import create_engine, MetaData, Table, insert, text
 import time
+"""
+TO DO:
+Probably a way to make the setup for event_figths and match_info more efficient
+Make inserts work if theres already existing data
+"""
+
 start_time = time.perf_counter()
 
 
@@ -21,7 +27,7 @@ metadata = MetaData()
 
 
 
-dsPath = "./Data/500DS.csv"
+dsPath = "./Data/20DS.csv"
 IGNORE_SUFFIX = ["_odds","_ev","_streak","_total_title_bouts","t_rank", "_dif", "d_rank"]
 IGNORE_COL = ["title_bout","total_fight_time_secs", "empty_arena", "better_rank"]
 
@@ -30,8 +36,8 @@ IGNORE_COL = ["title_bout","total_fight_time_secs", "empty_arena", "better_rank"
 #df = pd.read_csv(dsPath, usecols=lambda x:x not in IGNORE_COL and not x.endswith(tuple(IGNORE_SUFFIX)))
 df = pd.read_csv(dsPath)
 #filtered_df = df[EVENT_COLS + ["R_" + col for col in FIGHTER_COLS] + ["B_" + col for col in FIGHTER_COLS] + EFIGHTS_COLS + ["R_" + col for col in MATCHINFO_COLS] + ["B_" + col for col in MATCHINFO_COLS]]
-
-
+latestUpdate = pd.to_datetime('3/21/2000')
+df = df[pd.to_datetime(df["date"]) > latestUpdate]
 
 #Setting up for events
 # Data names like the csv
@@ -63,11 +69,13 @@ Bfighter_df = df[bcols]
 Rfighter_df.columns = FIGHTER_COLS
 Bfighter_df.columns = FIGHTER_COLS
 combF = pd.concat([Rfighter_df,Bfighter_df], ignore_index=True)
-noDup = combF.drop_duplicates(subset=["fighter"])
+sortF = combF.sort_values(by='total_rounds_fought', ascending=False)
+noDup = sortF.drop_duplicates(subset=["fighter"])
 fighterInfo = []
 for row in noDup.itertuples(index=False,name=None):
     row_dict = dict(zip(noDup.columns, row))
     fighterInfo.append({FIGHTER_MAP[col]: row_dict[col] for col in FIGHTER_COLS})
+
 
 #Setting up for Efights
 EFIGHTS_COLS = ["weight_class","gender","no_of_rounds","better_rank","finish","finish_details","finish_round","finish_round_time","Winner"]
@@ -92,15 +100,22 @@ RmatchInfo_df.columns = MATCHINFO_COLS + ["date"] + ["fighter"]
 BmatchInfo_df.columns = MATCHINFO_COLS + ["date"] + ["fighter"]
 combF = pd.concat([RmatchInfo_df,BmatchInfo_df], ignore_index=True)
 # noDup = combF.drop_duplicates(subset=["corner"])
-findEvent = f"""
-    
+"""
+[Date, Event_id]
+[FighterName, fighter_id]
+
+
 
 """
 matchInfo = []
 with engine.connect() as connection:
     connection.execute(event_table.insert(), eventInfo)
     connection.execute(fighter_table.insert(), fighterInfo)
-    
+    #.on_conflict_do_update(index_elements=['id'],set_=fighterInfo)
+    # query = text("Select id, date From event")
+    # result = connection.execute(query)
+    # event_to_date = dict(result)
+    # print(event_to_date)
     #Probably change this to batch query
     for row in eFight_df.itertuples(index=False,name=None):
         row_dict = dict(zip(eFight_df.columns, row))
@@ -150,12 +165,5 @@ with engine.connect() as connection:
 end_time = time.perf_counter()
 elapsed = end_time - start_time
 print(f"Code executed in {elapsed:.4f} seconds")
-
-"""
-    See if Fighter Exists
-    If not Create them
-    IF they do then check if the inserted data is more recent if so then change the values
-"""
-
 
 
