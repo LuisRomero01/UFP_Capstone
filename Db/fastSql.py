@@ -5,7 +5,7 @@ from sqlalchemy import create_engine, MetaData, Table, insert, text
 import time
 """
 TO DO:
-Probably a way to make the setup for event_figths and match_info more efficient
+Make it ok for most variables to be NULL
 Make inserts work if theres already existing data
 """
 
@@ -27,7 +27,7 @@ metadata = MetaData()
 
 
 
-dsPath = "./Data/20DS.csv"
+dsPath = "./Data/2500DS.csv"
 IGNORE_SUFFIX = ["_odds","_ev","_streak","_total_title_bouts","t_rank", "_dif", "d_rank"]
 IGNORE_COL = ["title_bout","total_fight_time_secs", "empty_arena", "better_rank"]
 
@@ -100,53 +100,52 @@ RmatchInfo_df.columns = MATCHINFO_COLS + ["date"] + ["fighter"]
 BmatchInfo_df.columns = MATCHINFO_COLS + ["date"] + ["fighter"]
 combF = pd.concat([RmatchInfo_df,BmatchInfo_df], ignore_index=True)
 # noDup = combF.drop_duplicates(subset=["corner"])
-"""
-[Date, Event_id]
-[FighterName, fighter_id]
 
-
-
-"""
 matchInfo = []
+
 with engine.connect() as connection:
+
     connection.execute(event_table.insert(), eventInfo)
     connection.execute(fighter_table.insert(), fighterInfo)
-    #.on_conflict_do_update(index_elements=['id'],set_=fighterInfo)
-    # query = text("Select id, date From event")
-    # result = connection.execute(query)
-    # event_to_date = dict(result)
-    # print(event_to_date)
-    #Probably change this to batch query
+    #Creates tables that match data we will have to query later to something we have
+    #Makes it so we only need to query the data base once for this instead of alot
+    result = connection.execute("Select id, date From event")
+    date_to_event = {row[1]:row[0] for row in result.fetchall()} #date_to_event[date] = id
+    result = connection.execute("Select id, name From fighters")
+    fighter_to_id = {row[1]:row[0] for row in result.fetchall()} #fighter_to_id[name] = id
+    
+    #event_fights insert
     for row in eFight_df.itertuples(index=False,name=None):
         row_dict = dict(zip(eFight_df.columns, row))
         row_data = {EFIGHT_MAP[col]: row_dict[col] for col in EFIGHTS_COLS}
-        query = text("Select id from event where date = :date")
-        result = connection.execute(query, {"date": row_dict["date"]})
-        row_data["event_id"] = result.scalar()
-        query = text("Select id from fighters where name =:name")
-        result = connection.execute(query, {"name": row_dict["R_fighter"]})
-        row_data["Rfighter_id"] = result.scalar()
-        query = text("Select id from fighters where name =:name")
-        result = connection.execute(query, {"name": row_dict["B_fighter"]})
-        row_data["Bfighter_id"] = result.scalar()
+        row_data["event_id"] = date_to_event[row_dict["date"]]
+        row_data["Rfighter_id"] = fighter_to_id[row_dict["R_fighter"]]
+        row_data["Bfighter_id"] = fighter_to_id[row_dict["B_fighter"]]
         eFightInfo.append(row_data)
     connection.execute(efights_table.insert(), eFightInfo)
     
+    result = connection.execute("""Select id, event_id, "Rfighter_id", "Bfighter_id" From event_fights""")
+    fighter_to_event = {}
+    fighter_to_corner = {}
+    for row in result.fetchall():
+        fighter_to_event[(row[1],row[2])] = row[0]
+        fighter_to_event[(row[1],row[3])] = row[0]
+        fighter_to_corner[(row[1],row[2])] = "Red"
+        fighter_to_corner[(row[1],row[3])] = "Blue"
+    # fighter_to_event[(event_id, fighter_id)] = id
+    
+    #match_info insert
     for row in combF.itertuples(index=False, name=None):
         row_dict = dict(zip(combF.columns, row))
         row_data = {MI_MAP[col]: row_dict[col] for col in MATCHINFO_COLS}
-        query = text("Select id from fighters where name =:name")
-        result = connection.execute(query, {"name": row_dict["fighter"]})
-        row_data["fighter_id"] = result.scalar()
         
-        query = text("""Select id from event_fights where "Bfighter_id" =:fighter_id OR "Rfighter_id" =:fighter_id""")
-        result = connection.execute(query, {"fighter_id": row_data["fighter_id"]})
-        row_data["eventFight_id"] = result.scalar()
+        row_data["fighter_id"] = fighter_to_id[row_dict["fighter"]]
         
         
-        query = text("""Select Case WHEN "Rfighter_id" =:fighter_id THEN 'Red' WHEN "Bfighter_id" =:fighter_id THEN 'Blue' END FROM event_fights Where id =:eventFight_id""")
-        result = connection.execute(query, {"fighter_id": row_data["fighter_id"], "eventFight_id": row_data["eventFight_id"]})
-        row_data["corner"] = result.scalar()
+        
+        row_data["eventFight_id"] = fighter_to_event[(date_to_event[row_dict["date"]]),row_data["fighter_id"]]
+        
+        row_data["corner"] = fighter_to_corner[(date_to_event[row_dict["date"]]),row_data["fighter_id"]]
         matchInfo.append(row_data)
     connection.execute(matchInfo_table.insert(), matchInfo)
         
