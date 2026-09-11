@@ -1,6 +1,7 @@
 import os
 from dotenv import load_dotenv
 import pandas as pd
+import numpy as np
 from sqlalchemy import create_engine, MetaData, Table, insert, text
 import time
 """
@@ -27,7 +28,7 @@ metadata = MetaData()
 
 
 
-dsPath = "./Data/2500DS.csv"
+dsPath = "./Data/ufc-master.csv"
 IGNORE_SUFFIX = ["_odds","_ev","_streak","_total_title_bouts","t_rank", "_dif", "d_rank"]
 IGNORE_COL = ["title_bout","total_fight_time_secs", "empty_arena", "better_rank"]
 
@@ -38,6 +39,8 @@ df = pd.read_csv(dsPath)
 #filtered_df = df[EVENT_COLS + ["R_" + col for col in FIGHTER_COLS] + ["B_" + col for col in FIGHTER_COLS] + EFIGHTS_COLS + ["R_" + col for col in MATCHINFO_COLS] + ["B_" + col for col in MATCHINFO_COLS]]
 latestUpdate = pd.to_datetime('3/21/2000')
 df = df[pd.to_datetime(df["date"]) > latestUpdate]
+#Replaces all non DB complient Nans with Nones
+df = df.replace({np.nan: None})
 
 #Setting up for events
 # Data names like the csv
@@ -49,6 +52,13 @@ EVENT_MAP = dict(zip(EVENT_COLS, EDB_COLS))
 
 event_table = Table("event", metadata, autoload_with=engine)
 event_df = df[EVENT_COLS].drop_duplicates()
+#The UFC has had 2 events on the same day this fixes that without having to change anything else
+fix_df = event_df.duplicated("date")
+while fix_df.any():
+    event_df.loc[fix_df, "date"] = event_df.loc[fix_df, "date"] + "-"
+    fix_df = event_df.duplicated("date")
+
+
 # eventInfo = list(event_df.itertuples(index=False))
 eventInfo = []
 for row in event_df.itertuples(index=False):
@@ -84,6 +94,8 @@ EFDB_COLS = ["weightclass", "gender", "no_rounds", "better_rank", "finish", "fin
 EFIGHT_MAP = dict(zip(EFIGHTS_COLS,EFDB_COLS))
 efights_table = Table("event_fights", metadata, autoload_with=engine)
 eFight_df = df[EFIGHTS_COLS + ["date"] +["R_fighter"] + ["B_fighter"]]
+#Certain roundtimes are blank and need to be filled
+# eFight_df["finish_round_time"] = eFight_df["finish_round_time"].fillna('00:00:00')
 eFightInfo = []
 
 #Setting up for match_info
