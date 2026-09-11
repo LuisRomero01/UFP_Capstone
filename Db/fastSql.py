@@ -2,30 +2,29 @@ import os
 from dotenv import load_dotenv
 import pandas as pd
 import numpy as np
-from sqlalchemy import create_engine, MetaData, Table, insert, text
+from sqlalchemy import create_engine, MetaData, Table, insert, text, bindparam
 import time
 """
 TO DO:
-Make it ok for most variables to be NULL
+
 Make inserts work if theres already existing data
+    Could just remake the entire db since insert is quick
 """
 
 start_time = time.perf_counter()
 
 
 load_dotenv()
+TESTDB = "TESTDB_URL"
+DEFAULTDB = "DEFAULTDB_URL"
 
 
-testdb_url = os.getenv("TESTDB_URL")
+db_url = os.getenv(TESTDB)
 engine = create_engine(
-            testdb_url,
+            db_url,
             connect_args={"sslmode": "require"}
             )
 metadata = MetaData()
-
-# with engine.connect() as connection:
-#     print("Connected")
-
 
 
 dsPath = "./Data/ufc-master.csv"
@@ -33,10 +32,8 @@ IGNORE_SUFFIX = ["_odds","_ev","_streak","_total_title_bouts","t_rank", "_dif", 
 IGNORE_COL = ["title_bout","total_fight_time_secs", "empty_arena", "better_rank"]
 
 
-
-#df = pd.read_csv(dsPath, usecols=lambda x:x not in IGNORE_COL and not x.endswith(tuple(IGNORE_SUFFIX)))
+# Reads dataset and sorts out already inserted dates
 df = pd.read_csv(dsPath)
-#filtered_df = df[EVENT_COLS + ["R_" + col for col in FIGHTER_COLS] + ["B_" + col for col in FIGHTER_COLS] + EFIGHTS_COLS + ["R_" + col for col in MATCHINFO_COLS] + ["B_" + col for col in MATCHINFO_COLS]]
 latestUpdate = pd.to_datetime('3/21/2000')
 df = df[pd.to_datetime(df["date"]) > latestUpdate]
 #Replaces all non DB complient Nans with Nones
@@ -116,15 +113,16 @@ combF = pd.concat([RmatchInfo_df,BmatchInfo_df], ignore_index=True)
 matchInfo = []
 
 with engine.connect() as connection:
-
     connection.execute(event_table.insert(), eventInfo)
     connection.execute(fighter_table.insert(), fighterInfo)
+    
     #Creates tables that match data we will have to query later to something we have
     #Makes it so we only need to query the data base once for this instead of alot
     result = connection.execute("Select id, date From event")
     date_to_event = {row[1]:row[0] for row in result.fetchall()} #date_to_event[date] = id
     result = connection.execute("Select id, name From fighters")
     fighter_to_id = {row[1]:row[0] for row in result.fetchall()} #fighter_to_id[name] = id
+    
     
     #event_fights insert
     for row in eFight_df.itertuples(index=False,name=None):
