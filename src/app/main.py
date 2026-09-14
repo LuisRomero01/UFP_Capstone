@@ -20,3 +20,10 @@ schemas/    [Validation?] Pydantic - Maps data to the Front End
 routers/    [Front End Connection] Endpoints to expose data to UI
 internal/   Needed for admin only endpoints (Probably only needed if we make accounts)
 """
+
+""" 
+Command to Run
+fastapi dev
+"""
+
+
