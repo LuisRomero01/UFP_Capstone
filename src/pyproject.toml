@@ -1,0 +1,25 @@
+[project]
+name = "ufp-capstone"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Luis Romero", email = "romerofernandezlc@appstate.edu"}
+]
+requires-python = ">=3.9"
+dependencies = [
+    "fastapi[standard]>=0.128.8",
+    "kagglehub>=0.3.13",
+    "matplotlib>=3.9.4",
+    "pandas>=2.3.3",
+    "scikit-learn>=1.6.1",
+    "seaborn>=0.13.2",
+    "sklego>=0.0",
+]
+
+[project.scripts]
+ufp-capstone = "ufp_capstone:main"
+
+[build-system]
+requires = ["uv_build>=0.12.10,<0.13.0"]
+build-backend = "uv_build"
