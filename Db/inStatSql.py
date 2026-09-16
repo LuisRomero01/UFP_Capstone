@@ -4,6 +4,7 @@ import pandas as pd
 import numpy as np
 from sqlalchemy import create_engine, MetaData, Table, insert, text, bindparam
 import time
+import re
 """  inStatSql
 Used to insert values from UFC Stats
 
@@ -13,7 +14,7 @@ start_time = time.perf_counter()
 load_dotenv()
 TESTDB = "TESTDB_URL"
 DEFAULTDB = "DEFAULTDB_URL"
-CURRDB = TESTDB
+CURRDB = DEFAULTDB
 
 choice = 'y'
 if(CURRDB == DEFAULTDB):
@@ -73,19 +74,32 @@ FIGHTER_TOTT_COLS = ["STANCE","DOB"]
 fighter_tott_table = Table("ufc_fighter_tott",metadata,autoload_with=engine)
 
 
+dsPath = "./Data/ufc_fight_stats.csv"
+fight_stats_df = pd.read_csv(dsPath)
+fight_stats_df = fight_stats_df.replace({np.nan: None})
+fight_stats_df = fight_stats_df.replace({"---": None})
+fight_stats_df = fight_stats_df.replace({"--": None})
+fight_stats_df["SIG.STR. %"] = (fight_stats_df["SIG.STR. %"].str.rstrip("%").astype(float) / 100)
+fight_stats_df["TD %"] = (fight_stats_df["TD %"].str.rstrip("%").astype(float) / 100)
+FIGHT_STATS_COLS = ["KD","SIG.STR. %","TD %","SUB.ATT","REV.","CTRL","HEAD","BODY","LEG","DISTANCE","CLINCH","GROUND"]
+FIGHT_STATSDB_COLS = ["kd","sig_str_pct","td_pct","sub_att","rev","ctrl","head","body","leg","distance","clinch","ground"]
+FIGHT_STATS_MAP = dict(zip(FIGHT_STATS_COLS,FIGHT_STATSDB_COLS))
+
+
+
+fight_stats_table = Table("ufc_fight_stats",metadata,autoload_with=engine)
 with engine.connect() as connection:
-    connection.execute("Truncate table ufc_event_details RESTART IDENTITY cascade")
-    connection.execute("Truncate table ufc_fight_details RESTART IDENTITY cascade")
-    connection.execute("Truncate table ufc_fight_results RESTART IDENTITY cascade")
-    connection.execute("Truncate table ufc_fight_stats RESTART IDENTITY cascade")
-    connection.execute("Truncate table ufc_fighter_details RESTART IDENTITY cascade")
-    connection.execute("Truncate table ufc_fighter_tott RESTART IDENTITY cascade")
-    
+    # connection.execute(text("Truncate table ufc_event_details RESTART IDENTITY cascade"))
+    # connection.execute(text("Truncate table ufc_fight_details RESTART IDENTITY cascade"))
+    # connection.execute(text("Truncate table ufc_fight_results RESTART IDENTITY cascade"))
+    # connection.execute(text("Truncate table ufc_fight_stats RESTART IDENTITY cascade"))
+    # connection.execute(text("Truncate table ufc_fighter_details RESTART IDENTITY cascade"))
+    # connection.execute(text("Truncate table ufc_fighter_tott RESTART IDENTITY cascade"))
     
     connection.execute(event_table.insert(), eventInfo)
     
     #Pull the id and names to know what refers to what
-    result = connection.execute("Select id, event from ufc_event_details")
+    result = connection.execute(text("Select id, event from ufc_event_details"))
     event_to_id = {}
     for row in result.fetchall():
         if ":" in row[1]:
@@ -107,7 +121,7 @@ with engine.connect() as connection:
         fightDetailInfo.append(row_data)
     connection.execute(fight_detail_table.insert(), fightDetailInfo)
     
-    result = connection.execute("Select id, event_id, bout from ufc_fight_details")
+    result = connection.execute(text("Select id, event_id, bout from ufc_fight_details"))
     bout_to_id = {(row[1],row[2]):row[0] for row in result.fetchall()}
 
     #ev&bout_to_bout[(eventid,bout name)] = fight detail id
@@ -124,7 +138,7 @@ with engine.connect() as connection:
     
     connection.execute(fighter_details_table.insert(), fighterDetailsInfo)
     
-    result = connection.execute("Select id, url From ufc_fighter_details")
+    result = connection.execute(text("Select id, url From ufc_fighter_details"))
     url_to_fighterId = {row[1]:row[0] for row in result.fetchall()}
 
     fighterTottInfo = []
@@ -133,6 +147,7 @@ with engine.connect() as connection:
         row_data = ({col.lower():row_dict[col] for col in FIGHTER_TOTT_COLS})
         
         row_data["fighter_details_id"] = url_to_fighterId[row_dict["URL"]]
+        
         
         if(row_dict["WEIGHT"]) != None:
             row_data["weight"] = int(row_dict["WEIGHT"].split(" ")[0].strip())
@@ -155,7 +170,36 @@ with engine.connect() as connection:
     connection.execute(fighter_tott_table.insert(), fighterTottInfo)
     
     
+    result = connection.execute(text("Select id, first, last From ufc_fighter_details"))
+    name_to_fighterId = {(row[1]+' '+row[2]).lstrip():row[0] for row in result.fetchall()}
+    name_to_fighterId["Rafael Cerquiera"] = url_to_fighterId["http://ufcstats.com/fighter-details/09a4447655fd4b7b"]
+    name_to_fighterId["Patricio Freire"] = url_to_fighterId["http://ufcstats.com/fighter-details/98a58c26c5b1ed17"]
+    name_to_fighterId["Kai Kamaka"] = url_to_fighterId["http://ufcstats.com/fighter-details/eee0ef3e2b14816b"]
+    name_to_fighterId["Bibulatov Magomed"] = url_to_fighterId["http://ufcstats.com/fighter-details/87f19d19f4cb73f8"]
     
+    fightStatsInfo = []
+    for row in fight_stats_df.itertuples(index = False):
+        row_dict = dict(zip(fight_stats_df.columns, row))
+        if row_dict["FIGHTER"] != None:
+            row_data = {FIGHT_STATS_MAP[col]: row_dict[col] for col in FIGHT_STATS_COLS}
+            
+            row_data["round"] = row_dict["ROUND"].split(" ")[1]
+            row_data["sig_str"] = int(row_dict["SIG.STR."].split(" ")[0].strip())
+            row_data["total_str"] = int(row_dict["TOTAL STR."].split(" ")[0].strip())
+            row_data["td"] = int(row_dict["TD"].split(" ")[0].strip())
+                    
+            row_data["fighter_details_id"] = name_to_fighterId[row_dict["FIGHTER"]]
+            
+            if(":" in row_dict["EVENT"]):
+                row_data["fight_details_id"] = bout_to_id[(event_to_id[(row_dict["EVENT"].split(":",1)[1].strip())],row_dict["BOUT"])]
+            else:
+                row_data["fight_details_id"] = bout_to_id[(event_to_id[(row_dict["EVENT"].strip())],row_dict["BOUT"])]
+            fightStatsInfo.append(row_data)
+        
+    connection.execute(fight_stats_table.insert(), fightStatsInfo)
+        
+    
+    connection.commit()
 
 end_time = time.perf_counter()
 elapsed = end_time - start_time
