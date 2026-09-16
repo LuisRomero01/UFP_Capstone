@@ -4,6 +4,9 @@ import pandas as pd
 import numpy as np
 from sqlalchemy import create_engine, MetaData, Table, insert, text, bindparam
 import time
+""" fastSQL
+Inserts data from the UltimateUFC dataset from Kaggle
+"""
 """
 TO DO:
 
@@ -46,7 +49,6 @@ EVENT_COLS = ["date", "location", "country"]
 EDB_COLS = ["date", "location", "country"]
 #Maps the two together
 EVENT_MAP = dict(zip(EVENT_COLS, EDB_COLS))
-
 event_table = Table("event", metadata, autoload_with=engine)
 event_df = df[EVENT_COLS].drop_duplicates()
 #The UFC has had 2 events on the same day this fixes that without having to change anything else
