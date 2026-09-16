@@ -15,6 +15,7 @@ dependencies = [
     "scikit-learn>=1.6.1",
     "seaborn>=0.13.2",
     "sklego>=0.0",
+    "sqlalchemy>=2.0.54",
 ]
 
 [project.scripts]
@@ -23,3 +24,6 @@ ufp-capstone = "ufp_capstone:main"
 [build-system]
 requires = ["uv_build>=0.12.10,<0.13.0"]
 build-backend = "uv_build"
+
+[tool.uv]
+package = false
