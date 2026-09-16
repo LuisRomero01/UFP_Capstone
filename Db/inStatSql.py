@@ -13,9 +13,16 @@ start_time = time.perf_counter()
 load_dotenv()
 TESTDB = "TESTDB_URL"
 DEFAULTDB = "DEFAULTDB_URL"
+CURRDB = TESTDB
 
-
-db_url = os.getenv(TESTDB)
+choice = 'y'
+if(CURRDB == DEFAULTDB):
+    choice = input("This will make changes to Prod are you sure?(y/n)").strip().lower()
+if choice != 'y':
+    print("Insert Cancelled")
+    exit()
+print("Running Code")
+db_url = os.getenv(CURRDB)
 engine = create_engine(
             db_url,
             connect_args={"sslmode": "require"}
@@ -67,6 +74,14 @@ fighter_tott_table = Table("ufc_fighter_tott",metadata,autoload_with=engine)
 
 
 with engine.connect() as connection:
+    connection.execute("Truncate table ufc_event_details RESTART IDENTITY cascade")
+    connection.execute("Truncate table ufc_fight_details RESTART IDENTITY cascade")
+    connection.execute("Truncate table ufc_fight_results RESTART IDENTITY cascade")
+    connection.execute("Truncate table ufc_fight_stats RESTART IDENTITY cascade")
+    connection.execute("Truncate table ufc_fighter_details RESTART IDENTITY cascade")
+    connection.execute("Truncate table ufc_fighter_tott RESTART IDENTITY cascade")
+    
+    
     connection.execute(event_table.insert(), eventInfo)
     
     #Pull the id and names to know what refers to what
@@ -138,6 +153,8 @@ with engine.connect() as connection:
 
         fighterTottInfo.append(row_data)
     connection.execute(fighter_tott_table.insert(), fighterTottInfo)
+    
+    
     
 
 end_time = time.perf_counter()
