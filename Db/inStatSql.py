@@ -45,6 +45,26 @@ FIGHT_RESULTS_COLS = ["OUTCOME","WEIGHTCLASS","METHOD","ROUND","TIME","TIME FORM
 fight_results_table = Table("ufc_fight_results", metadata, autoload_with=engine)
 
 
+dsPath = "./Data/ufc_fighter_details.csv"
+fighter_details_df = pd.read_csv(dsPath)
+fighter_details_df = fighter_details_df.fillna("")
+FIGHTER_DETAILS_COLS = ["FIRST","LAST","NICKNAME","URL"]
+fighterDetailsInfo = []
+fighter_details_table = Table("ufc_fighter_details",metadata,autoload_with=engine)
+name_to_url = {}
+for row in fighter_details_df.itertuples(index=False):
+    row_dict = row._asdict()
+    fighterDetailsInfo.append({col.lower(): row_dict[col] for col in FIGHTER_DETAILS_COLS})
+fighterDetailsInfo.append({"first":"Kim","last":"Tran","nickname":"","url":"http://ufcstats.com/fighter-details/5f440fdb94f626c5"})
+
+
+dsPath = "./Data/ufc_fighter_tott.csv"
+fighter_tott_df = pd.read_csv(dsPath)
+fighter_tott_df = fighter_tott_df.replace({np.nan: None})
+fighter_tott_df = fighter_tott_df.replace({"--": None})
+FIGHTER_TOTT_COLS = ["STANCE","DOB"]
+fighter_tott_table = Table("ufc_fighter_tott",metadata,autoload_with=engine)
+
 
 with engine.connect() as connection:
     connection.execute(event_table.insert(), eventInfo)
@@ -87,11 +107,37 @@ with engine.connect() as connection:
         fightResultInfo.append(row_data)
     connection.execute(fight_results_table.insert(), fightResultInfo)
     
+    connection.execute(fighter_details_table.insert(), fighterDetailsInfo)
     
-    
-    
+    result = connection.execute("Select id, url From ufc_fighter_details")
+    url_to_fighterId = {row[1]:row[0] for row in result.fetchall()}
+
+    fighterTottInfo = []
+    for row in fighter_tott_df.itertuples(index=False):
+        row_dict = dict(zip(fighter_tott_df.columns, row))
+        row_data = ({col.lower():row_dict[col] for col in FIGHTER_TOTT_COLS})
         
-    
+        row_data["fighter_details_id"] = url_to_fighterId[row_dict["URL"]]
+        
+        if(row_dict["WEIGHT"]) != None:
+            row_data["weight"] = int(row_dict["WEIGHT"].split(" ")[0].strip())
+        else:
+            row_data["weight"] = None
+        if(row_dict["REACH"]) != None:
+            row_data["reach"] = row_dict["REACH"].replace('"','')
+        else:
+            row_data["reach"] = None
+        
+        if row_dict["HEIGHT"] != None:
+            heightCalc = row_dict["HEIGHT"].replace('"','').split("'")
+            feet = int(heightCalc[0])
+            inches = int(heightCalc[1].strip())
+            row_data["height"] = (feet * 12) + inches
+        else:
+            row_data["height"] = None
+
+        fighterTottInfo.append(row_data)
+    connection.execute(fighter_tott_table.insert(), fighterTottInfo)
     
 
 end_time = time.perf_counter()
