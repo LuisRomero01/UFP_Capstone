@@ -25,6 +25,7 @@ fastapi dev
 
 
 #Creating a very basic example backend/front end to work on later
+#TO RUN TEST FOR BACKEND, MAKE SURE YOU ARE IN SRC FOLDER, THEN RUN 'python ./main.py'
 
 #Defining data models: validates data coming in and formats data going out based on pydantic models
 class Person(BaseModel): #Allows a user to create a 'Person' with a name of type String
