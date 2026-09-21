@@ -1,5 +1,5 @@
 from sqlalchemy import Column, Integer, String, MetaData, Table
-from Backend.db.database import Base, engine
+from backend.db.database import Base, engine
 metadata = MetaData()
 
 class Fighters(Base):
