@@ -22,7 +22,7 @@ TESTDB = "TESTDB_URL"
 DEFAULTDB = "DEFAULTDB_URL"
 
 
-db_url = os.getenv(TESTDB)
+db_url = os.getenv(DEFAULTDB)
 engine = create_engine(
             db_url,
             connect_args={"sslmode": "require"}

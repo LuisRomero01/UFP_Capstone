@@ -14,7 +14,7 @@ start_time = time.perf_counter()
 load_dotenv()
 TESTDB = "TESTDB_URL"
 DEFAULTDB = "DEFAULTDB_URL"
-CURRDB = DEFAULTDB
+CURRDB = TESTDB
 
 choice = 'y'
 if(CURRDB == DEFAULTDB):
@@ -79,6 +79,12 @@ fight_stats_df = pd.read_csv(dsPath)
 fight_stats_df = fight_stats_df.replace({np.nan: None})
 fight_stats_df = fight_stats_df.replace({"---": None})
 fight_stats_df = fight_stats_df.replace({"--": None})
+
+
+fight_stats_df["CTRL"] = "00:"+ fight_stats_df["CTRL"].astype(str)
+fight_stats_df["CTRL"] = pd.to_timedelta(fight_stats_df["CTRL"])
+fight_stats_df = fight_stats_df.replace({np.nan: None})
+
 fight_stats_df["SIG.STR. %"] = (fight_stats_df["SIG.STR. %"].str.rstrip("%").astype(float) / 100)
 fight_stats_df["TD %"] = (fight_stats_df["TD %"].str.rstrip("%").astype(float) / 100)
 FIGHT_STATS_COLS = ["KD","SIG.STR. %","TD %","SUB.ATT","REV.","CTRL","HEAD","BODY","LEG","DISTANCE","CLINCH","GROUND"]
@@ -89,12 +95,12 @@ FIGHT_STATS_MAP = dict(zip(FIGHT_STATS_COLS,FIGHT_STATSDB_COLS))
 
 fight_stats_table = Table("ufc_fight_stats",metadata,autoload_with=engine)
 with engine.connect() as connection:
-    # connection.execute(text("Truncate table ufc_event_details RESTART IDENTITY cascade"))
-    # connection.execute(text("Truncate table ufc_fight_details RESTART IDENTITY cascade"))
-    # connection.execute(text("Truncate table ufc_fight_results RESTART IDENTITY cascade"))
-    # connection.execute(text("Truncate table ufc_fight_stats RESTART IDENTITY cascade"))
-    # connection.execute(text("Truncate table ufc_fighter_details RESTART IDENTITY cascade"))
-    # connection.execute(text("Truncate table ufc_fighter_tott RESTART IDENTITY cascade"))
+    connection.execute(text("Truncate table ufc_event_details RESTART IDENTITY cascade"))
+    connection.execute(text("Truncate table ufc_fight_details RESTART IDENTITY cascade"))
+    connection.execute(text("Truncate table ufc_fight_results RESTART IDENTITY cascade"))
+    connection.execute(text("Truncate table ufc_fight_stats RESTART IDENTITY cascade"))
+    connection.execute(text("Truncate table ufc_fighter_details RESTART IDENTITY cascade"))
+    connection.execute(text("Truncate table ufc_fighter_tott RESTART IDENTITY cascade"))
     
     connection.execute(event_table.insert(), eventInfo)
     
