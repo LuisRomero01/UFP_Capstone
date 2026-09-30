@@ -1,0 +1,8 @@
+.BasicDropdown{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    object-fit: contain;
+    height: 100%;
+}

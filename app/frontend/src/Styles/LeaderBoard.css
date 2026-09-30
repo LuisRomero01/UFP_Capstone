@@ -1,0 +1,22 @@
+.LeaderBoardMain{
+    width: 100%;
+    min-height: 100vh;
+
+    background-color: black;
+    color: white;
+
+}
+.DropdownContainer{
+    width: 100%;
+    height: 20vh;
+    display: flex;
+    border: 2px solid teal; 
+
+}
+.TempNames{
+    width: 100%;
+    height: 20vh;
+    display: flex;
+    border: 2px solid teal; 
+
+}
