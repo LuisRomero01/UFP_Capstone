@@ -5,14 +5,16 @@ import { Link } from "react-router-dom";
 
 function Navbar() {
   return (
-    <nav>
-      <h2>UFC Predictor</h2>
-
-      <div>
-        <Link to="/">Home</Link>
-        <Link to="/predictor">Predictor</Link>
-        <Link to="/leaderboard">LeaderBoard</Link>
-      </div>
+    <nav className='Navigation'>
+        <div className='LogoContainer'>
+            <img className='NavLogo' src ='/ufpicon2.png'/>
+        </div>
+        
+        <div className='Links'>
+            <div className='LandingLink'><Link to="/">Home</Link></div>
+            <div className='PredictLink'><Link to="/predictor">Predictor</Link></div>
+            <div className='LeaderboardLink'><Link to="/leaderboard">LeaderBoard</Link></div>
+        </div>
     </nav>
   )
 }

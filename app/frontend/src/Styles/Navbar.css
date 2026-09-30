@@ -1,0 +1,26 @@
+.Navigation{
+    width:100vw;
+    background-color: #9d4b4d;
+    
+    border: 2px solid teal;
+    display: flex;
+    align-items: center;
+}
+
+
+.LogoContainer{
+    display: flex;
+    padding-right: 40px;
+}
+.Links{
+    display:flex;
+    flex:1;
+    justify-content: center;
+    gap: 200px;
+    font-size: 25px;
+
+}
+.LeaderboardLink{
+    
+    display:flex;
+}
