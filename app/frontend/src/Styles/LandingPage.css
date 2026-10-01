@@ -1,8 +1,58 @@
 .LandingPageMain{
     width: 100%;
     min-height: 100vh;
+   /* border: 2px solid purple;*/
+    /*color: white;*/
 
+}
+
+.WelcomeMessage{
+    width: 100vw;
+    min-height: 10vh;
+    display: flex;
+    flex: 1;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 20px;
+    align-items: center;
+    justify-content: center;
     background-color: black;
     color: white;
+}
 
+.DescriptionContainer{
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    /*  border: 2px solid teal; */
+    background-color: rgb(24, 24, 24);
+    color: rgb(196, 194, 194);
+    font-size: 16px;
+}
+
+.DescriptionHeader{
+    padding-left:20px;
+}
+.AlexP{
+    width:50%;
+    padding-left:35%;
+   /* border: 2px solid yellow; */
+
+}
+.DescriptionText{
+    padding-left: 20px;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  /*  border: 2px solid pink; */
+}
+
+.BottomContainer{
+    width:100vw;
+    height: 100% ;
+    display: flex;
+    background-color: black;
+    color:white;
 }
