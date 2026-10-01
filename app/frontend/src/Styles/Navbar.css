@@ -1,5 +1,5 @@
 .Navigation{
-    width:100vw;    
+    width:100%;    
     background-color: #A44F51;
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
     display: flex;
@@ -49,7 +49,7 @@
 .app-nav-link:hover{
     color:aliceblue;
 }
-.nav-link.selected {
+.app-nav-link.selected {
     background-color: #bf7d7d;
 }
 
@@ -60,7 +60,8 @@
     display:flex;
 
     width: 100vw;
-    height: 10px;
-    background-color: #bf7d7d;
+    height: 20px;
+    background: linear-gradient(to bottom, #bf7d7d, #281a1a);
+    /* background-color: #bf7d7d; */
     
 }

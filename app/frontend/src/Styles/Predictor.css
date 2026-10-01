@@ -1,0 +1,57 @@
+.MainContainer{
+    flex:1;
+    min-height: 0;
+    width: 100%;
+    background-color: rgb(24, 24, 24);
+    border:2px solid rgb(0, 68, 255);
+    color:white;
+    font-size: 10px;
+}
+
+.FightersContainer{
+    border: 2px solid yellow;
+    display: flex;
+    height: 80%;
+    margin: 40px 12px 15px 12px;
+}
+
+.FighterBoxA{
+    border:2px solid red;
+    display: flex;
+    flex-direction: column;
+    gap: 60%;
+    width:40%;
+}
+
+.VersusBox{
+    border:2px solid red;
+    display: flex;
+    flex-direction: column;
+    gap: 60%;
+    background-color: black;
+    width:20%;
+}
+
+.VersusIcon{
+    border:2px solid yellow;
+    height: 20%;
+    margin-left: 20%;
+    margin-right: 20%;
+}
+
+.FighterBoxB{
+    border:2px solid red;
+    display: flex;
+    flex-direction: column;
+    gap: 60%;
+    width:40%;
+}
+
+.SelectorContainer{
+    border: 2px solid green;
+    height: 15%;
+
+    margin-left: 20%;
+    margin-right: 20%;
+    
+}
