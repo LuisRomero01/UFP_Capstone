@@ -37,15 +37,16 @@
 
 }
 
-.nav-link {
+.app-nav-link {
     background-color: #A44F51;
     display:flex;
     flex:1;
     align-items: center;
     justify-content: center;
     color:black;
+    font-weight: bold;
 }
-.nav-link:hover{
+.app-nav-link:hover{
     color:aliceblue;
 }
 .nav-link.selected {
