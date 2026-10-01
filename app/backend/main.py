@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi import FastAPI, HTTPException, Depends
 from pydantic import BaseModel
 from typing import List, Annotated 
-from routers import fighters_router
+from backend.routers import fighters_router
 
 """ 
 Folder Layout info
