@@ -1,8 +1,15 @@
+/* Changes the Button Container */
 .BasicDropdown{
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     object-fit: contain;
-    height: 100%;
+    
+    width: 50%;
+    height: 50%;
 }
+/* Changes the Actual Button*/
+/* .BasicDropdown button {
+    background-color: gray;
+} */

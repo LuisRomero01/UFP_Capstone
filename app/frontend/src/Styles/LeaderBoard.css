@@ -10,8 +10,14 @@
     width: 100%;
     height: 20vh;
     display: flex;
+    align-items: center;
+    justify-content: space-between;
     border: 2px solid teal; 
+}
+.LeaderBoardTitle{
 
+    background-color: pink;
+    border: 2pk solid red;
 }
 .TempNames{
     width: 100%;

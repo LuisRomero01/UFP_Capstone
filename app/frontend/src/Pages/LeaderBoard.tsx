@@ -13,6 +13,7 @@ function LeaderBoard(){
                 <SimpleDropdown itemNames={itemList}>
         
                 </SimpleDropdown>
+                <h2 className='LeaderBoardTitle'>Leaderboard</h2>
             </div>
         </div>
         
