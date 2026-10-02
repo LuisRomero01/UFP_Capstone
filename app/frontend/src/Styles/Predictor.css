@@ -4,7 +4,7 @@
     min-height: 0;
     width: 100%;
     background-color: rgb(24, 24, 24);
-  /*  border:2px solid rgb(0, 68, 255); */
+   /* border:2px solid rgb(0, 68, 255); */
     color:white;
     font-size: 10px;
 }
@@ -32,7 +32,7 @@
 }
 
 .VersusIconContainer{
-   border:2px solid yellow;
+   /* border:2px solid yellow; */
     height: 20%;
     position: absolute;
     bottom: 40%;
@@ -42,11 +42,27 @@
 }
 
 .PredictButtonContainer{
-    border: 2px solid blue;
+    /* border: 2px solid blue; */
     width:100%;
     height: 10%;
     position:relative;
     top:70%;
+    /* border: 2px solid blue; */
+
+    display:flex;
+    justify-content: center;
+    align-items: center;
+
+}
+.PredictButton{
+    position: absolute;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.05rem; /* Makes the text and button proportionally larger */
+    padding: 0.5em 1em; /* Scales dynamically with the font-size */
+    border-radius: 10%;
+
+
 }
 
 .FighterBoxB{
@@ -74,7 +90,7 @@
     /* .DropDownSelector{
         /* border: 2px solid red; */
     
-
+.FighterBImageContainer,
 .FighterAImageContainer{
     /* border: 2px solid blue; */
     position:absolute;
@@ -89,18 +105,7 @@
 
     background: radial-gradient(circle, black, rgb(24, 24, 24))
 }
-.FighterBImageContainer{
-    /* border: 2px solid blue; */
-    position:absolute;
-    width:90%;
-    height: 90%;
-    right: 5%;
-    left:5%;
-    top: 5%;
-    bottom:5%;
 
-    background: radial-gradient(circle, black, rgb(24, 24, 24))
-}
 
 .FighterImage{
     height: 90%;
@@ -121,13 +126,12 @@
 
 .PredictionsContainer{
     /* border: 2px solid red; */
+    display:flex;
     height: 100%;
     width: 100%;
-    display: flex;
     margin-top: 7%;
     background: linear-gradient(to top, rgb(43, 43, 43), rgb(24, 24, 24));
     /* background-color: rgb(43, 43, 43); */
-
 }
 
 .ResultsContainer{

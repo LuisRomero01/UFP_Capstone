@@ -31,7 +31,7 @@ function Predictor(){
                     </div>
 
                     <div className='PredictButtonContainer'>
-                        
+                        <button className='PredictButton'>PREDICT</button>
                     </div>
                 </div>
 
