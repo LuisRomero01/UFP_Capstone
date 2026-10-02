@@ -35,7 +35,7 @@ function SimpleDropdown({ itemNames }: SimpleDropdownItems) {
 
   return (
     <Dropdown className='BasicDropdown' onSelect={handleSelect}>
-        <Dropdown.Toggle id="dropdown-autoclose-true" variant='outline-dark'>
+        <Dropdown.Toggle id="dropdown-autoclose-true" variant='success'>
           {selectedValue || 'Select an option'}
         </Dropdown.Toggle>
       <Dropdown.Menu>

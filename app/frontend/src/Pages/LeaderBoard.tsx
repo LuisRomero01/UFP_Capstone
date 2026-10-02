@@ -5,16 +5,62 @@ import SimpleDropdown from "../Components/SimpleDropdown.tsx"
 function LeaderBoard(){
     // Can hard code for now may be able to fetch from db but prob not worth it
     const itemList = ["Item5", "Item2", "Item3"]
+    const inFight = [{rank: 'C', name: "fighterA", record: '20-0-0'},
+                            {rank: '1', name: "fighterB", record: '2-0-0'},
+                            {rank: '2', name: "fighterC", record: '0-3-0'}
+    ]
+    const champFighter = inFight[0]
+    const tempFighters = inFight.splice(1);
     return(
         <div className='LeaderBoardMain'>
-            <div className='TempNames'>
-                <h1>Welcome to the Leaderboard</h1>
-            </div>
-            <div className='LeaderBoardSeleactContainer'>
+            <div className='LBSelectContainer'>
                 <div className='DropdownContainer'>
                     <SimpleDropdown itemNames={itemList}></SimpleDropdown>
                 </div>
-                <h2 className='LeaderBoardTitle'>Leaderboard</h2>
+                <h2>Leaderboard</h2>
+            </div>
+
+            <div className='HotbarContainer'>
+                <div className='ChampHotbar'>
+                    <h3>Champion</h3>
+                </div>
+                <div className='RankHotbar'>
+                    
+                    <p>Rank</p>
+                </div>
+                <div className='NameHotbar'>
+                    <p>Name</p>
+                </div>
+                <div className='RecordHotbar'>
+                    <p>Record</p>
+                </div>
+            </div>
+            <div className='LBContainer'>
+                <div className='champSide'>
+                    <div className='champImageContainer'>
+                        <img className='champImage' src="SeanStrickland.jpeg"></img>
+                    </div>
+                    <div className='champStatsContainer'>
+                        <p>{champFighter.rank}{champFighter.name}{champFighter.record}</p>
+                    </div>
+                </div>
+                <div className='restSide'>
+                    <div className='RankSide'>
+                        {tempFighters.map((item) => (
+                            <p>{item.rank}</p>
+                        ))}
+                    </div>
+                    <div className='NameSide'>
+                        {tempFighters.map((item) => (
+                            <p>{item.name}</p>
+                        ))}
+                    </div>
+                    <div className='RecordSide'>
+                        {tempFighters.map((item) => (
+                            <p>{item.record}</p>
+                        ))}
+                    </div>
+                </div>
             </div>
         </div>
         

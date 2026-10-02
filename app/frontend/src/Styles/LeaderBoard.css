@@ -1,32 +1,107 @@
 .LeaderBoardMain{
     width: 100%;
-    min-height: 100vh;
+    min-height: 100%;
 
     border: 2px solid teal;
-
-
+    
+    color: white;
 
 }
-.TempNames{
-    border: 2px solid red; 
-}
-.LeaderBoardSelectContainer{
-    width: 50%;
-    height: 20vh;
+.LBSelectContainer{
+    width: 70%;
+    height: 10%;
     display: flex;
+    margin: 1% 0% 1% 15%;
     align-items: center;
-    gap: 12px;
+    align-content: center;
+    gap: 1%;
     border: 2px solid purple; 
 }
-.LeaderBoardTitle{
-
-    background-color: pink;
-    border: 2pk solid red;
-}
-.TempNames{
-    width: 100%;
-    height: 20vh;
+.HotbarContainer{
+    width: 95%;
+    height: 10%;
+    margin: 0% 0% 1% 2.5%;
     display: flex;
-    border: 2px solid teal; 
+    border: 2px solid blue; 
+}
+.ChampHotbar, .RankHotbar, .NameHotbar,
+.RecordHotbar{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.ChampHotbar{
+    width: 50%;
+    height: 98%;
+    border:2px solid yellow;
+}
+.RankHotbar{
+    width: 10%;
+    height: 98%;
+    border:2px solid yellow;
+}
+.NameHotbar{
+    width: 30%;
+    height: 98%;
+    border:2px solid yellow;
+}
+.RecordHotbar{
+    width: 10%;
+    height: 98%;
+    border:2px solid yellow;
+}
 
+.LBContainer{
+    width: 95%;
+    height: 50%;
+    margin-left: 2.5%;
+    display: flex;
+    border: 2px solid yellow;
+}
+.champSide{
+    width: 50%;
+    height: 100%;
+
+    border: 2px solid red;
+}
+
+.champImageContainer{
+    width: 50%;
+    height: 70%;
+    margin-left: 25%;
+    margin-right: 25%;
+    display: flex;
+    border: 2px solid teal;
+}
+.champImage{
+    width: 100%;
+    height: 100%;
+
+    border: 2px solid white;
+}
+.champStatsContainer{
+    width: 100%;
+    height: 30%;
+    border: 2px solid teal;
+}
+.restSide{
+    width: 50%;
+    height: 100%;
+    display: flex;
+    border: 2px solid red;
+}
+.RankSide{
+    width: 20%;
+    height: 100%;
+    border:2px solid teal;
+}
+.NameSide{
+    width: 60%;
+    height: 100%;
+    border:2px solid teal;
+}
+.RecordSide{
+    width: 20%;
+    height: 100%;
+    border:2px solid teal;
 }
