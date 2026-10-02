@@ -2,7 +2,7 @@ import '../Styles/Predictor.css'
 import SimpleDropdown from "../Components/SimpleDropdown.tsx"
 
 function Predictor(){
-    const itemList = ['Fighter1','Fighter2','Fighter3']
+    const itemList = ['--No-Selection--','Fighter1','Fighter2','Fighter3']
 
     return(
         <div className='MainContainer'>
@@ -18,7 +18,9 @@ function Predictor(){
                     </div>    
                     <div className='SelectorContainer'>
                         {/* <p>Selector goes here</p> */}
-                        <SimpleDropdown itemNames={itemList}></SimpleDropdown>
+                        <div className = 'DropDownSelector'>
+                            <SimpleDropdown itemNames={itemList}></SimpleDropdown>
+                        </div>
                     </div>
                 </div>
 
@@ -26,6 +28,10 @@ function Predictor(){
                     
                     <div className='VersusIconContainer'>
                         <img className='VersusIcon' src='VersusIcon.png'></img>
+                    </div>
+
+                    <div className='PredictButtonContainer'>
+                        
                     </div>
                 </div>
 
@@ -37,7 +43,9 @@ function Predictor(){
 
                     <div className='SelectorContainer'>
                         {/* <p>Selector goes here</p> */}
-                         <SimpleDropdown itemNames={itemList}></SimpleDropdown>
+                        <div className = 'DropDownSelector'>
+                            <SimpleDropdown itemNames={itemList}></SimpleDropdown>
+                        </div>
                     </div>
                 </div>
             </div>
