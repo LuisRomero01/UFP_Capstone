@@ -1,6 +1,9 @@
 import '../Styles/Predictor.css'
+import SimpleDropdown from "../Components/SimpleDropdown.tsx"
 
 function Predictor(){
+    const itemList = ['Fighter1','Fighter2','Fighter3']
+
     return(
         <div className='MainContainer'>
             {/*<p>Main container</p>*/}
@@ -10,8 +13,13 @@ function Predictor(){
 
                 <div className='FighterBoxA'>
                     {/* <p>fighterBoxA</p> */}
-                    <img className='FighterImage' src='deathSentence.jpeg'></img>
-                    <div className='SelectorContainer'><p>Selector goes here</p></div>
+                    <div className='FighterAImageContainer'>
+                        <img className='FighterImage' src='deathSentence.jpeg'></img>
+                    </div>    
+                    <div className='SelectorContainer'>
+                        {/* <p>Selector goes here</p> */}
+                        <SimpleDropdown itemNames={itemList}></SimpleDropdown>
+                    </div>
                 </div>
 
                 <div className='VersusBox'>
@@ -23,9 +31,22 @@ function Predictor(){
 
                 <div className='FighterBoxB'>
                     {/*<p>fighterBoxB</p>*/}
-                    <img className='FighterImage' src='SeanStrickland.jpeg'></img>
-                    <div className='SelectorContainer'><p>Selector goes here</p></div>
+                    <div className='FighterBImageContainer'>
+                        <img className='FighterImage' src='SeanStrickland.jpeg'></img>
+                    </div>
 
+                    <div className='SelectorContainer'>
+                        {/* <p>Selector goes here</p> */}
+                         <SimpleDropdown itemNames={itemList}></SimpleDropdown>
+                    </div>
+                </div>
+            </div>
+
+            <div className='PredictionsContainer'>
+                <div className='ResultsContainer'>
+                    <div className='NamesContainer'></div>
+                    <div className='GraphContainer'></div>
+                    <div className='StatSummaryContainer'></div>
                 </div>
 
             </div>

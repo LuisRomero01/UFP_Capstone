@@ -17,7 +17,7 @@
 }
 
 .FighterBoxA{
-   /* border:2px solid red; */
+    /* border:3px solid red; */
     position: relative;
     width:40%;
 }
@@ -25,7 +25,7 @@
 .VersusBox{
    /*  border:2px solid red;*/
     position: relative;
-    background-color: black;
+    /* background: radial-gradient(50% 200px at center, black, rgb(24, 24, 24)); */
     width:20%;
 }
 
@@ -35,21 +35,22 @@
     position: absolute;
     bottom: 40%;
     left: 20%;
-    right: 20%;
+    right: 20%; 
+
 }
 
 .FighterBoxB{
-   /*  border:2px solid red;*/
+    /* border:3px solid red; */
     position: relative;
     width:40%;
 }
 
 .SelectorContainer{
    /* border: 2px solid green;*/
-    background-color: gray;
+    /* background-color: gray; */
 
     position: absolute;
-    bottom: 10%;
+    bottom: 15%;
     left: 20%;
     right: 20%;
     height: 15%;
@@ -58,13 +59,96 @@
     
 }
 
+.FighterAImageContainer{
+    /* border: 2px solid blue; */
+    position:absolute;
+    width:90%;
+    height: 90%;
+    right: 5%;
+    left:5%;
+    top: 5%;
+    bottom:5%;
+    border-radius: 10%;
+
+
+    background: radial-gradient(circle, black, rgb(24, 24, 24))
+}
+.FighterBImageContainer{
+    /* border: 2px solid blue; */
+    position:absolute;
+    width:90%;
+    height: 90%;
+    right: 5%;
+    left:5%;
+    top: 5%;
+    bottom:5%;
+
+    background: radial-gradient(circle, black, rgb(24, 24, 24))
+}
+
 .FighterImage{
-    height: 100%;
-    width: 100%;
+    height: 90%;
+    width: 90%;
+    margin-top: 5%;
+    margin-bottom: 5%;
+    margin-right: 5%;
+    margin-left: 5%;
+
+    border-radius: 2%;
+    
 }
 
 .VersusIcon{
     height: 100%;
     width: 100%;
+}
+
+.PredictionsContainer{
+    /* border: 2px solid red; */
+    height: 100%;
+    width: 100%;
+    display: flex;
+    margin-top: 7%;
+    background: linear-gradient(to top, rgb(43, 43, 43), rgb(24, 24, 24));
+    /* background-color: rgb(43, 43, 43); */
+
+}
+
+.ResultsContainer{
+    border:2px solid yellow;
+    display: flex;
+    flex:1;
+    flex-direction: column;
+    width: 100%;
+    height: 80%;
+    margin: 80px 12px 15px 12px;
+}
+
+.NamesContainer{
+    border: 2px solid blue;
+    height: 14%;
+    margin-top:2%;
+    margin-left: 1%;
+    margin-right: 1%;
+
+}
+
+.GraphContainer{
+    border: 2px solid green;
+    height: 62%;
+    margin-top:1%;
+    margin-left: 1%;
+    margin-right: 1%;
+
+}
+
+.StatSummaryContainer{
+    border: 2px solid blue;
+    height: 14%;
+    margin-top:1%;
+    margin-left: 1%;
+    margin-right: 1%;
+    margin-bottom: 2%;
+
 }
 
