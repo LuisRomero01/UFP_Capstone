@@ -16,6 +16,7 @@ function Predictor(){
                     <div className='FighterAImageContainer'>
                         <img className='FighterImage' src='deathSentence.jpeg'></img>
                     </div>    
+                    
                     <div className='SelectorContainer'>
                         {/* <p>Selector goes here</p> */}
                         <div className = 'DropDownSelector'>
@@ -55,6 +56,26 @@ function Predictor(){
                     <div className='NamesContainer'></div>
                     <div className='GraphContainer'></div>
                     <div className='StatSummaryContainer'></div>
+                </div>
+
+            </div>
+
+            <div className='BufferDiv'></div>
+
+            <div className='StatsPredictionContainer'>
+                <div className='TopRowStats'>
+                    <div className='Box1'></div>
+                    <div className='Box2'></div>
+                    <div className='Box3'></div>
+                    <div className='Box4'></div>
+                    <div className='Box5'></div>
+                    
+                </div>
+
+
+                <div className='ContentRow'>
+                    <div className='GraphOneContainer'></div>
+                    <div className='GraphTwoContainer'></div>
                 </div>
 
             </div>

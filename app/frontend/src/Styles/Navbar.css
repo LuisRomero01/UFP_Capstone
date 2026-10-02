@@ -34,9 +34,12 @@
  /*   border:2px solid pink; */
     display: flex;
     flex:1;
-
-
 }
+
+/* .PredictLink{
+       border:2px solid red;
+
+} */
 
 .app-nav-link {
     background-color: #A44F51;
