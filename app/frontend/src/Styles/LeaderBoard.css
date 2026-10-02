@@ -2,17 +2,21 @@
     width: 100%;
     min-height: 100vh;
 
-    background-color: black;
-    color: white;
+    border: 2px solid teal;
+
+
 
 }
-.DropdownContainer{
-    width: 100%;
+.TempNames{
+    border: 2px solid red; 
+}
+.LeaderBoardSelectContainer{
+    width: 50%;
     height: 20vh;
     display: flex;
     align-items: center;
     gap: 12px;
-    border: 2px solid teal; 
+    border: 2px solid purple; 
 }
 .LeaderBoardTitle{
 

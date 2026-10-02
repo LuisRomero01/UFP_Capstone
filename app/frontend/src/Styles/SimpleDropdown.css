@@ -1,50 +1,17 @@
-/* Changes the Button Container */
+Changes the Button Container
 .BasicDropdown{
-    display: flex;
+    display: block !important;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     object-fit: contain;
-    
-    width: 50%;
-    height: 50%;
+    width: 100%;
+    height: 100%;
+    border: 2px solid red;
 }
 /* Changes the Actual Button*/
 .BasicDropdown .dropdown-toggle {
-    background-color: lightgray;
-    border-color: gray;
-    /*Text Color*/
-    color: black;
-    width: 100%;
-}
-/* Changes what happens when hovering on the button*/
-.BasicDropdown .dropdown-toggle:hover {
-    background-color: gray;
-    border-color: lightgray;
-    /*Text Color*/
-    color: white;
-}
-.BasicDropdown .dropdown-toggle:active {
-    background-color: red;
-    color: red;
-}
-/* Changes what happens when you click the button*/
-.BasicDropdown .dropdown-toggle:focus {
-    background-color: pink;
-    border-color: black;
-    /*Text Color*/
-    color: red;
-}
-/* Changes the menu*/
-.BasicDropdown .dropdown-menu {
-    background-color: white;
-    border-color: black;
-}
-/* Changes the items in the menu*/
-.BasicDropdown .dropdown-item {
     
-}
-/* Changes what happens when hovering on an item*/
-.BasicDropdown .dropdown-item:hover {
-    background-color: lightgray;
+    
+
 }
