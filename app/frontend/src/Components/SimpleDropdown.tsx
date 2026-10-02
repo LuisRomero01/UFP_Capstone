@@ -9,43 +9,32 @@ interface SimpleDropdownItems {
   itemNames: string[]
 }
 
-// function SimpleDropdown({ itemNames }: SimpleDropdownItems) {
-//   return (
-//       <DropdownButton id="dropdown-basic-button" title="Dropdown Button" className="BasicDropdown">
-//           {
-//             itemNames.map((text, index) => (
-//               <Dropdown.Item key={index} eventKey={text}>
-//                 {text}
-//               </Dropdown.Item>
-//             ))
-//           }
-//       </DropdownButton>
-//   )
-// }
 function SimpleDropdown({ itemNames }: SimpleDropdownItems) {
   
-  const [selectedValue, setSelectedValue] = useState("Select");
+  const [selectedValue, setSelectedValue] = useState("Select a division");
   const [data, setData] = useState(null);
-  
 
-  useEffect(() => {
-    if (!selectedValue) return;
-
-    const fetchData = async () => {
-      try {
-        const response = await fetch(testLink);
-        const result = await response.json();
-        console.log(result)
-        setData(result);
-      } catch (error) {
-        console.error("Error: ", error)
-      }
+  const handleSelect = (eventKey: string | null) => {
+      if (eventKey){setSelectedValue(eventKey);}
     };
-    fetchData();
-  }, [selectedValue]);
+
+  // useEffect(() => {
+  //   if (!selectedValue) return;
+  //   const fetchData = async () => {
+  //     try {
+  //       const response = await fetch(testLink);
+  //       const result = await response.json();
+  //       console.log(result)
+  //       setData(result);
+  //     } catch (error) {
+  //       console.error("Error: ", error)
+  //     }
+  //   };
+  //   fetchData();
+  // }, [selectedValue]);
 
   return (
-    <Dropdown className='BasicDropdown'>
+    <Dropdown className='BasicDropdown' onSelect={handleSelect}>
         <Dropdown.Toggle id="dropdown-autoclose-true">
           {selectedValue || 'Select an option'}
         </Dropdown.Toggle>

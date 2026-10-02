@@ -3,6 +3,7 @@ import SimpleDropdown from "../Components/SimpleDropdown.tsx"
 
 
 function LeaderBoard(){
+    // Can hard code for now may be able to fetch from db but prob not worth it
     const itemList = ["Item5", "Item2", "Item3"]
     return(
         <div>
