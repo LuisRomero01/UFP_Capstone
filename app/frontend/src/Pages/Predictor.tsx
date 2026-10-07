@@ -18,7 +18,8 @@ function Predictor(){
                     <div className='FighterBoxA'>
                         {/* <p>fighterBoxA</p> */}
                         <div className='FighterAImageContainer'>
-                            <img className='FighterImage' src='deathSentence.jpeg'></img>
+                            <img className='FighterImageA' src='JonJones.jpeg'></img> 
+                            {/* src='JonJones.jpeg' */}
                         </div>    
                         
                         <div className='SelectorContainer'>
@@ -43,7 +44,7 @@ function Predictor(){
                     <div className='FighterBoxB'>
                         {/*<p>fighterBoxB</p>*/}
                         <div className='FighterBImageContainer'>
-                            <img className='FighterImage' src='SeanStrickland.jpeg'></img>
+                            <img className='FighterImageB' src='TomAspinall.jpeg'></img>
                         </div>
 
                         <div className='SelectorContainer'>
@@ -58,9 +59,31 @@ function Predictor(){
 
             <div className='PredictionsContainer'>
                 <div className='ResultsContainer'>
-                    <div className='NamesContainer'></div>
-                    <div className='GraphContainer'></div>
-                    <div className='StatSummaryContainer'></div>
+                    <div className='NamesandVersusContainer'>
+                        <div className='science-gothic-FighterAName'><h1>Fighter 1</h1></div>
+                        <div className='PredictVersusIcon'><img className='VsIcon' src='VersusIcon3.png'></img></div>
+                        <div className='science-gothic-FighterBName'><h1>Fighter 2</h1></div>
+                    </div>
+                
+                    <div className='GraphContainer'>
+                        <div className='PercentContainters'>
+                            <div className='FighterAPercentContainer'><h1>80%</h1></div>
+
+                            <div className='FighterBPercentContainer'><h1>20%</h1></div>
+                        </div>
+                        <div className='GraphImage'>
+                            <div className = 'ResultsBar'>
+                                <div className='FighterABar'></div> 
+                                <div className='FighterBBar'></div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div className='StatSummaryContainer'>
+                        <div className='PredictedWinnerContainer'><h1>Predicted Winner</h1></div>
+                        <div className='MethodContainer'><h1>Method</h1></div>
+                        <div className='ConfidenceScoreContainer'><h1>Confidence Score</h1></div>
+                    </div>
                 </div>
 
             </div>

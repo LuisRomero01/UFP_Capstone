@@ -75,4 +75,13 @@
     display: flex;
     background-color: black;
     color:white;
+    justify-content: center;
+    align-items: center;
+}
+
+.GithubLink{
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 40px;
+    text-decoration: none;
+    color: white;
 }
