@@ -1,22 +1,44 @@
 .MainContainer{
-    padding-top: 2%;
     flex:1;
     min-height: 0;
     width: 100%;
-    background-color: rgb(24, 24, 24);
+    /* background-color: rgb(24, 24, 24); */
    /* border:2px solid rgb(0, 68, 255); */
     color:white;
     font-size: 10px;
 }
+.PredictorBuffer{
+    /* border: 2px solid blue; */
+    width: 100%;
+    height: 2%;
+    background: linear-gradient(to top, rgb(24,24,24), black);
+}
+
+.FightersMain{
+    /* border: 2px solid yellow; */
+    background: url('/Octagon.jpg') no-repeat center/cover;
+    width:100%;
+    height: 87%;
+    display: flow-root;
+}
 
 .FightersContainer{
-    /* border: 2px solid yellow; */
+    /* border: 2px solid red; */
     display: flex;
     height: 80%;
-    margin: 40px 12px 15px 12px;
-    background-color: rgb(30, 30, 30);
+    margin-left: 4%;
+    margin-right: 4%;
+    margin-top: 4%;
+    /* background-color: rgb(30, 30, 30); */
+    backdrop-filter: blur(10px); 
+
     border-radius: 2%;
 }
+/* .PredictorBuffer{
+    border: 2px solid white;
+    height: 10%;
+    
+} */
 
 .FighterBoxA{
     /* border:3px solid red; */

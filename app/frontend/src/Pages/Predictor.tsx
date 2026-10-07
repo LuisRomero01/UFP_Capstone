@@ -5,47 +5,52 @@ function Predictor(){
     const itemList = ['--No-Selection--','Fighter1','Fighter2','Fighter3']
 
     return(
+        
         <div className='MainContainer'>
             {/*<p>Main container</p>*/}
 
-            <div className='FightersContainer'>
-                {/* <p>FightersContainer</p> */}
+             <div className='PredictorBuffer'> </div>
 
-                <div className='FighterBoxA'>
-                    {/* <p>fighterBoxA</p> */}
-                    <div className='FighterAImageContainer'>
-                        <img className='FighterImage' src='deathSentence.jpeg'></img>
-                    </div>    
-                    
-                    <div className='SelectorContainer'>
-                        {/* <p>Selector goes here</p> */}
-                        <div className = 'DropDownSelector'>
-                            <SimpleDropdown itemNames={itemList}></SimpleDropdown>
+            <div className='FightersMain'>
+                <div className='FightersContainer'>
+                    {/* <p>FightersContainer</p> */}
+
+                    <div className='FighterBoxA'>
+                        {/* <p>fighterBoxA</p> */}
+                        <div className='FighterAImageContainer'>
+                            <img className='FighterImage' src='deathSentence.jpeg'></img>
+                        </div>    
+                        
+                        <div className='SelectorContainer'>
+                            {/* <p>Selector goes here</p> */}
+                            <div className = 'DropDownSelector'>
+                                <SimpleDropdown itemNames={itemList}></SimpleDropdown>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <div className='VersusBox'>
-                    
-                    <div className='VersusIconContainer'>
-                        <img className='VersusIcon' src='VersusIcon.png'></img>
+                    <div className='VersusBox'>
+                        
+                        <div className='VersusIconContainer'>
+                            <img className='VersusIcon' src='VersusIcon.png'></img>
+                        </div>
+
+                        <div className='PredictButtonContainer'>
+                            <button className='PredictButton'>PREDICT</button>
+                        </div>
                     </div>
 
-                    <div className='PredictButtonContainer'>
-                        <button className='PredictButton'>PREDICT</button>
-                    </div>
-                </div>
+                    <div className='FighterBoxB'>
+                        {/*<p>fighterBoxB</p>*/}
+                        <div className='FighterBImageContainer'>
+                            <img className='FighterImage' src='SeanStrickland.jpeg'></img>
+                        </div>
 
-                <div className='FighterBoxB'>
-                    {/*<p>fighterBoxB</p>*/}
-                    <div className='FighterBImageContainer'>
-                        <img className='FighterImage' src='SeanStrickland.jpeg'></img>
-                    </div>
-
-                    <div className='SelectorContainer'>
-                        {/* <p>Selector goes here</p> */}
-                        <div className = 'DropDownSelector'>
-                            <SimpleDropdown itemNames={itemList}></SimpleDropdown>
+                        <div className='SelectorContainer'>
+                            {/* <p>Selector goes here</p> */}
+                            <div className = 'DropDownSelector'>
+                                <SimpleDropdown itemNames={itemList}></SimpleDropdown>
+                            </div>
                         </div>
                     </div>
                 </div>
