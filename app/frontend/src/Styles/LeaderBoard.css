@@ -1,6 +1,6 @@
 .LeaderBoardMain{
     width: 100%;
-    min-height: 100%;
+    min-height: 0;
 
     border: 2px solid teal;
     

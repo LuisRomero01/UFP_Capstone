@@ -5,46 +5,53 @@ function Predictor(){
     const itemList = ['--No-Selection--','Fighter1','Fighter2','Fighter3']
 
     return(
+        
         <div className='MainContainer'>
             {/*<p>Main container</p>*/}
 
-            <div className='FightersContainer'>
-                {/* <p>FightersContainer</p> */}
+             <div className='PredictorBuffer'> </div>
 
-                <div className='FighterBoxA'>
-                    {/* <p>fighterBoxA</p> */}
-                    <div className='FighterAImageContainer'>
-                        <img className='FighterImage' src='deathSentence.jpeg'></img>
-                    </div>    
-                    <div className='SelectorContainer'>
-                        {/* <p>Selector goes here</p> */}
-                        <div className = 'DropDownSelector'>
-                            <SimpleDropdown itemNames={itemList}></SimpleDropdown>
+            <div className='FightersMain'>
+                <div className='FightersContainer'>
+                    {/* <p>FightersContainer</p> */}
+
+                    <div className='FighterBoxA'>
+                        {/* <p>fighterBoxA</p> */}
+                        <div className='FighterAImageContainer'>
+                            <img className='FighterImageA' src='JonJones.jpeg'></img> 
+                            {/* src='JonJones.jpeg' */}
+                        </div>    
+                        
+                        <div className='SelectorContainer'>
+                            {/* <p>Selector goes here</p> */}
+                            <div className = 'DropDownSelector'>
+                                <SimpleDropdown itemNames={itemList}></SimpleDropdown>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <div className='VersusBox'>
-                    
-                    <div className='VersusIconContainer'>
-                        <img className='VersusIcon' src='VersusIcon.png'></img>
+                    <div className='VersusBox'>
+                        
+                        <div className='VersusIconContainer'>
+                            <img className='VersusIcon' src='VersusIcon.png'></img>
+                        </div>
+
+                        <div className='PredictButtonContainer'>
+                            <button className='PredictButton'>PREDICT</button>
+                        </div>
                     </div>
 
-                    <div className='PredictButtonContainer'>
-                        <button className='PredictButton'>PREDICT</button>
-                    </div>
-                </div>
+                    <div className='FighterBoxB'>
+                        {/*<p>fighterBoxB</p>*/}
+                        <div className='FighterBImageContainer'>
+                            <img className='FighterImageB' src='TomAspinall.jpeg'></img>
+                        </div>
 
-                <div className='FighterBoxB'>
-                    {/*<p>fighterBoxB</p>*/}
-                    <div className='FighterBImageContainer'>
-                        <img className='FighterImage' src='SeanStrickland.jpeg'></img>
-                    </div>
-
-                    <div className='SelectorContainer'>
-                        {/* <p>Selector goes here</p> */}
-                        <div className = 'DropDownSelector'>
-                            <SimpleDropdown itemNames={itemList}></SimpleDropdown>
+                        <div className='SelectorContainer'>
+                            {/* <p>Selector goes here</p> */}
+                            <div className = 'DropDownSelector'>
+                                <SimpleDropdown itemNames={itemList}></SimpleDropdown>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -52,9 +59,51 @@ function Predictor(){
 
             <div className='PredictionsContainer'>
                 <div className='ResultsContainer'>
-                    <div className='NamesContainer'></div>
-                    <div className='GraphContainer'></div>
-                    <div className='StatSummaryContainer'></div>
+                    <div className='NamesandVersusContainer'>
+                        <div className='science-gothic-FighterAName'><h1>Fighter 1</h1></div>
+                        <div className='PredictVersusIcon'><img className='VsIcon' src='VersusIcon3.png'></img></div>
+                        <div className='science-gothic-FighterBName'><h1>Fighter 2</h1></div>
+                    </div>
+                
+                    <div className='GraphContainer'>
+                        <div className='PercentContainters'>
+                            <div className='FighterAPercentContainer'><h1>80%</h1></div>
+
+                            <div className='FighterBPercentContainer'><h1>20%</h1></div>
+                        </div>
+                        <div className='GraphImage'>
+                            <div className = 'ResultsBar'>
+                                <div className='FighterABar'></div> 
+                                <div className='FighterBBar'></div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div className='StatSummaryContainer'>
+                        <div className='PredictedWinnerContainer'><h1>Predicted Winner</h1></div>
+                        <div className='MethodContainer'><h1>Method</h1></div>
+                        <div className='ConfidenceScoreContainer'><h1>Confidence Score</h1></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div className='BufferDiv'></div>
+
+            <div className='StatsPredictionContainer'>
+                <div className='TopRowStats'>
+                    <div className='Box1'></div>
+                    <div className='Box2'></div>
+                    <div className='Box3'></div>
+                    <div className='Box4'></div>
+                    <div className='Box5'></div>
+                    
+                </div>
+
+
+                <div className='ContentRow'>
+                    <div className='GraphOneContainer'></div>
+                    <div className='GraphTwoContainer'></div>
                 </div>
 
             </div>

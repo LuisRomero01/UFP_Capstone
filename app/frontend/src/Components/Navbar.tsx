@@ -1,3 +1,4 @@
+import { Nav } from 'react-bootstrap';
 import '../Styles/Navbar.css'
 import { NavLink } from "react-router-dom";
 
@@ -8,15 +9,15 @@ function Navbar() {
   return (
     <nav className='Navigation'>
         <div className='TopPart'>
-          <div className='LogoContainer'>
+          {/* <div className='LogoContainer'>
               <img className='NavLogo' src ='/ufpicon2.png'/>
-          </div>
+          </div> */}
           
           <div className='Links'>
             
               <div className='LandingLink'>
                 <NavLink to="/" className={({ isActive }) => isActive ? "app-nav-link selected" : "app-nav-link"} >
-                  Home
+                  UFP
                 </NavLink>
               </div>
 
@@ -31,10 +32,18 @@ function Navbar() {
                   Leaderboard
                 </NavLink>
               </div>
+
+              <div className='FighterProfiles'>
+                <NavLink to='/fighterprofiles' className={({ isActive }) => isActive ? "app-nav-link selected" : "app-nav-link"} >
+                Fighter Profiles
+                </NavLink>
+              </div>
+
           </div>
         </div>
 
         <div className='SelectorBar'></div>
+        <div className='BufferDiv'></div>
     </nav>
   )
 }

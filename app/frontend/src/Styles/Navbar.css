@@ -1,14 +1,16 @@
 .Navigation{
     width:100%;    
     background-color: #A44F51;
-    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: "Science Gothic", sans-serif;
     font-weight: bold;
     display: flex;
     flex-direction: column;
+    height: 8%;
     /* border: 2px solid teal; */
 }
 .TopPart{
- /*   border:2px solid yellow; */
+    /* border:2px solid yellow; */
+    /* height: ; */
     display: flex;
     align-items: stretch;
 }
@@ -27,18 +29,32 @@
     
     
 }
+.BufferDiv{
+    width:100%;
+    height:2%;
+    /* border: 2px solid blue; */
+    background: linear-gradient(to top, black, rgb(24,24,24));
+}
 
+.FighterProfiles,
 .LandingLink,
 .PredictLink,
 .LeaderboardLink{
- /*   border:2px solid pink; */
-    display: flex;
+   /* border:2px solid blue; */
     flex:1;
-
-
+    /* height: 5%; */
+    display: flex;
 }
 
+/* .PredictLink{
+       border:2px solid red;
+
+} */
+
 .app-nav-link {
+       /* border:2px solid blue; */
+
+    padding: 2% 0;
     background-color: #A44F51;
     display:flex;
     flex:1;
@@ -58,12 +74,11 @@
 
 
 .SelectorBar{
-    /*border: 3px solid white;*/
-
+    /* border: 3px solid white; */
+    height: 100%;
     display:flex;
 
-    width: 100vw;
-    height: 20px;
+    width: 100%;
     background: linear-gradient(to bottom, #bf7d7d, #281a1a);
     /* background-color: #bf7d7d; */
     
