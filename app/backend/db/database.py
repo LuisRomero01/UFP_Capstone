@@ -6,8 +6,9 @@ from sqlalchemy.ext.declarative import declarative_base
 
 load_dotenv()
 DEFAULTDB = "DEFAULTDB_URL"
+TESTDB = "TESTDB_URL"
 
-db_url = os.getenv(DEFAULTDB)
+db_url = os.getenv(TESTDB)
 
 engine = create_engine(db_url)
 

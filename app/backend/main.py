@@ -44,7 +44,7 @@ app.include_router(fighters_router.router) #mounts db to app, commented out for 
 
 #Defines endpoint(URL) for the frontend server
 origins = [
-    "https://localhost:3000" #Can change this later to actual server if we get that far(prod far)
+    "http://localhost:5173" #Can change this later to actual server if we get that far(prod far)
 ]
 
 

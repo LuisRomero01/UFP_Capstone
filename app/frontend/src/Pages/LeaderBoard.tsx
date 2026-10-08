@@ -1,21 +1,30 @@
 import '../Styles/LeaderBoard.css'
 import SimpleDropdown from "../Components/SimpleDropdown.tsx"
+import React, { useState } from "react"
 
+
+interface Ranking { 
+    name: string;
+    rank: number;
+    record: string;
+}
 
 function LeaderBoard(){
     // Can hard code for now may be able to fetch from db but prob not worth it
-    const itemList = ["Item5", "Item2", "Item3"]
-    const inFight = [{rank: 'C', name: "fighterA", record: '20-0-0'},
-                            {rank: '1', name: "fighterB", record: '2-0-0'},
-                            {rank: '2', name: "fighterC", record: '0-3-0'}
-    ]
+    const itemList = ["testweight", "Item2", "Item3"]
+    // const inFight = [{rank: 'C', name: "fighterA", record: '20-0-0'},
+    //                         {rank: '1', name: "fighterB", record: '2-0-0'},
+    //                         {rank: '2', name: "fighterC", record: '0-3-0'}
+    // ]
+    
+    const [inFight, setInFight] = useState<Ranking[]>([])
     const champFighter = inFight[0]
-    const tempFighters = inFight.splice(1);
+    const tempFighters = inFight.slice(1);
     return(
         <div className='LeaderBoardMain'>
             <div className='LBSelectContainer'>
                 <div className='DropdownContainer'>
-                    <SimpleDropdown itemNames={itemList}></SimpleDropdown>
+                    <SimpleDropdown itemNames={itemList} url="http://localhost:8000/fighters/rankings" onDataRec={setInFight}></SimpleDropdown>
                 </div>
                 <h2>Leaderboard</h2>
             </div>
@@ -41,7 +50,7 @@ function LeaderBoard(){
                         <img className='champImage' src="SeanStrickland.jpeg"></img>
                     </div>
                     <div className='champStatsContainer'>
-                        <p>{champFighter.rank}{champFighter.name}{champFighter.record}</p>
+                        <p>{champFighter?.rank}{champFighter?.name}{champFighter?.record}</p>
                     </div>
                 </div>
                 <div className='restSide'>

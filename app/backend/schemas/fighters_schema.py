@@ -7,3 +7,11 @@ class FighterInfo(BaseModel):
     
     class fromConfig:
         from_attributes = True
+
+class RankingInfo(BaseModel):
+    rank: int 
+    name: str
+    record: str
+    
+    class fromConfig:
+        from_attributes = True

@@ -5,33 +5,32 @@ import React, { useState, useEffect } from "react";
 
 /**Doesn't work right now need to tell backend frontend is allowed */
 const testLink = "FindLater"
-interface SimpleDropdownItems {
+interface SimpleDropdownItems<T> {
   itemNames: string[]
+  url: String
+  onDataRec: (data: T) => void;
 }
 
-function SimpleDropdown({ itemNames }: SimpleDropdownItems) {
+function SimpleDropdown<T>({ itemNames, url, onDataRec }: SimpleDropdownItems<T>) {
   
   const [selectedValue, setSelectedValue] = useState("Select a division");
   const [data, setData] = useState(null);
 
   const handleSelect = (eventKey: string | null) => {
-      if (eventKey){setSelectedValue(eventKey);}
+      if (eventKey){
+        setSelectedValue(eventKey);
+
+        fetch(`${url}/${eventKey}`)
+        .then(response => response.json())
+        .then(result => {
+          console.log("RESULT:", result)
+            onDataRec(result);
+        }).catch(error => {
+            console.error("ERROR:", error);
+        });
+      }
     };
 
-  // useEffect(() => {
-  //   if (!selectedValue) return;
-  //   const fetchData = async () => {
-  //     try {
-  //       const response = await fetch(testLink);
-  //       const result = await response.json();
-  //       console.log(result)
-  //       setData(result);
-  //     } catch (error) {
-  //       console.error("Error: ", error)
-  //     }
-  //   };
-  //   fetchData();
-  // }, [selectedValue]);
 
   return (
     <Dropdown className='BasicDropdown' onSelect={handleSelect}>

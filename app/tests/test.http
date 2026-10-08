@@ -1,3 +1,6 @@
 
 ### Get all fighters
 GET http://127.0.0.1:8000/fighters
+
+### Get Rankings
+GET http://127.0.0.1:8000/fighters/rankings/testweight

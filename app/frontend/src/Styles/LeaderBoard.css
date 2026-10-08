@@ -1,6 +1,6 @@
 .LeaderBoardMain{
     width: 100%;
-    min-height: 0;
+    height: 100%;
 
     border: 2px solid teal;
     
@@ -53,7 +53,7 @@
 
 .LBContainer{
     width: 95%;
-    height: 50%;
+    height: fit-content;
     margin-left: 2.5%;
     display: flex;
     border: 2px solid yellow;
@@ -86,7 +86,7 @@
 }
 .restSide{
     width: 50%;
-    height: 100%;
+    height: fit-content;
     display: flex;
     border: 2px solid red;
 }
