@@ -1,5 +1,6 @@
 import '../Styles/Predictor.css'
 import SimpleDropdown from "../Components/SimpleDropdown.tsx"
+import SimpleButton from "../Components/SimpleButton.tsx"
 
 function Predictor(){
     const itemList = ['--No-Selection--','Fighter1','Fighter2','Fighter3']
@@ -37,7 +38,8 @@ function Predictor(){
                         </div>
 
                         <div className='PredictButtonContainer'>
-                            <button className='PredictButton'>PREDICT</button>
+                            {/* <button className='PredictButton'>PREDICT</button> */}
+                            <SimpleButton />
                         </div>
                     </div>
 

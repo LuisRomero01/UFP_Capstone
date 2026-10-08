@@ -1,0 +1,13 @@
+.PredButt{
+    background-color: grey;
+    border-color: black;
+    height: 100%;
+    width: 50%;
+    font-family: "Science Gothic", sans-serif;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.PredButt:hover{
+    background-color: rgb(168, 167, 167);
+}

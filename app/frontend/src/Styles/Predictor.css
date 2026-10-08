@@ -207,6 +207,8 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    box-shadow: 4px 4px rgb(95, 95, 95);
+
 }
 
 .PredictVersusIcon{
@@ -236,6 +238,8 @@
     margin-right: 2%;
     background-color: rgb(165, 165, 165);
     border-radius: 15px;
+    box-shadow: 4px 4px rgb(201, 201, 201) inset;
+
 }
 
 .GraphContainer{
@@ -257,6 +261,7 @@
     margin-right: 2%;
     gap:20%;
     display: flex;
+    
 
 }
 
@@ -274,6 +279,9 @@
     background-color: grey;
     border-radius: 12px;
     width:40%;
+    box-shadow: 4px 4px rgb(95, 95, 95);
+    
+
 }
 
 .GraphImage{
@@ -287,6 +295,8 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    box-shadow: 4px 4px rgb(95, 95, 95);
+
 }
 
 .ResultsBar{
@@ -304,14 +314,14 @@
     width: 80%;
     height: 100%;
     /* border-radius: 14px; */
-    background-color: red;
+    background-color: rgb(205, 82, 70);
     border-radius: 11px;
 }
 .FighterBBar{
     /* border: 2px solid blue; */
     height: 100%;
     width: 20%;
-    background-color: blue;
+    background-color: rgb(47,47,189);
     border-radius: 11px;
 }
 
@@ -330,6 +340,7 @@
     display:flex;
     justify-content: center;
     align-items: center;
+    box-shadow: 4px 4px rgb(95, 95, 95);
 
 }
 
@@ -347,7 +358,8 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    font-family: "Science Gothic", sans-serif;;
+    font-family: "Science Gothic", sans-serif;
+    box-shadow: 4px 4px rgb(201, 201, 201) inset;
 
 }
 
@@ -375,6 +387,7 @@
     height: 13%;
     margin: 1% 2% 1% 2%;
     display:flex;
+    gap: 2%;
 
 }
 
@@ -400,6 +413,10 @@
 .Box3,
 .Box4,
 .Box5{
-    border: 2px solid yellow;
+    /* border: 2px solid yellow; */
     width:20%;
+    background-color: grey;
+    border-radius: 4px;
+    box-shadow: 12px 12px rgb(205, 204, 204);
+
 }
