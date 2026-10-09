@@ -2,15 +2,16 @@
 
     background: url('/TitleBeltWashington.jpg') no-repeat center/cover;
     width:100%;
-    height: 100%;
+    height: 200%;
     /* height: fit-content; */
     /* display: flow-root; */
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: top;
     align-items: center;
     border: 2px solid red;
     gap: 2%;
+    color: white;
     /* color: white; */
     
 
@@ -24,10 +25,10 @@
     width: 70%;
     height: 10%;
     display: flex;
-    /* margin: 1% 0% 1% 15%; */
+    margin-top: 1%;
     align-items: center;
     align-content: center;
-    gap: 1%;
+    gap: 15%;
     border: 2px solid purple;
 }
 .HotbarContainer{
@@ -55,12 +56,12 @@
     border:2px solid yellow;
 }
 .NameHotbar{
-    width: 30%;
+    width: 25%;
     height: 98%;
     border:2px solid yellow;
 }
 .RecordHotbar{
-    width: 10%;
+    width: 15%;
     height: 98%;
     border:2px solid yellow;
 }
@@ -69,7 +70,7 @@
     position: relative;
     width: 95%;
     height: fit-content;
-    /* margin-left: 2.5%; */
+    backdrop-filter: blur(10px);
     display: flex;
     border: 2px solid rgb(35, 246, 77);
 }
@@ -101,7 +102,7 @@
 }
 .restSide{
     width: 50%;
-    height: fit-content;
+    height: 100%;
     display: flex;
     border: 2px solid red;
 }
@@ -111,12 +112,12 @@
     border:2px solid teal;
 }
 .NameSide{
-    width: 60%;
+    width: 50%;
     height: 100%;
     border:2px solid teal;
 }
 .RecordSide{
-    width: 20%;
+    width: 30%;
     height: 100%;
     border:2px solid teal;
 }

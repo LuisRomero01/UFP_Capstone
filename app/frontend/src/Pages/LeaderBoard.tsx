@@ -22,6 +22,7 @@ function LeaderBoard(){
     const champFighter = inFight[0]
     const tempFighters = inFight.slice(1);
     return(
+        
         <div className='LeaderBoardMain'>
             <div className='LBSelectContainer'>
                 <div className='DropdownContainer'>
