@@ -1,5 +1,6 @@
 import '../Styles/LandingPage.css'
 import giphyImg from '/UFCfunny.gif'
+import Footer from '../Components/Footer.tsx'
 
 function LandingPage(){
 
@@ -25,10 +26,7 @@ function LandingPage(){
                     </div>
             </div>
 
-            <div className='BottomContainer'>
-                {/* <h1>This is the footer</h1> */}
-                <a className='GithubLink' href='https://github.com/LuisRomero01/UFP_Capstone'>Github</a>
-            </div>
+            <Footer />
     </div>
 
    

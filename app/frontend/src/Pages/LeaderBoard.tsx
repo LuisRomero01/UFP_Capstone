@@ -1,6 +1,7 @@
 import '../Styles/LeaderBoard.css'
 import SimpleDropdown from "../Components/SimpleDropdown.tsx"
-import React, { useState } from "react"
+import Footer from '../Components/Footer.tsx'
+import { useState } from "react"
 
 
 interface Ranking { 
@@ -71,6 +72,7 @@ function LeaderBoard(){
                     </div>
                 </div>
             </div>
+            <Footer />
         </div>
         
     )

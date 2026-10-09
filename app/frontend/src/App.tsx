@@ -10,6 +10,7 @@ import Navbar from './Components/Navbar.tsx'
 import Predictor from './Pages/Predictor.tsx'
 import LandingPage from './Pages/LandingPage.tsx'
 import LeaderBoard from "./Pages/LeaderBoard.tsx";
+import FighterProfiles from './Pages/FighterProfiles.tsx'
 
 
 
@@ -23,9 +24,9 @@ return(
         <Route path="/" element={<LandingPage />} />
         <Route path="/predictor" element={<Predictor />} />
         <Route path="/leaderboard" element={<LeaderBoard />} />
+         <Route path="/fighterprofiles" element={<FighterProfiles />} />
       </Routes>
     </BrowserRouter>
-
   );
 }
 

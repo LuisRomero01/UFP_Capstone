@@ -1,13 +1,15 @@
 import '../Styles/Predictor.css'
 import SimpleDropdown from "../Components/SimpleDropdown.tsx"
 import PredictButton from "../Components/SimpleButton.tsx"
+import Footer from '../Components/Footer.tsx'
+
 
 function Predictor(){
     const itemList = ['--No-Selection--','Fighter1','Fighter2','Fighter3']
 
     return(
         
-        <div className='MainContainer'>
+        <div className='PredictMainContainer'>
             {/*<p>Main container</p>*/}
 
              <div className='PredictorBuffer'> </div>
@@ -113,7 +115,7 @@ function Predictor(){
                 </div>
 
             </div>
-
+            <Footer />
         </div>
     )
 }

@@ -1,4 +1,4 @@
-.MainContainer{
+.PredictMainContainer{
     flex:1;
     min-height: 0;
     width: 100%;
@@ -40,9 +40,11 @@
     
 } */
 
+.FighterBoxB,
 .FighterBoxA{
-    /* border:3px solid red; */
+    border:3px solid red;
     position: relative;
+
     width:40%;
 }
 
@@ -95,11 +97,11 @@
 
 }
 
-.FighterBoxB{
-    /* border:3px solid red; */
+/* .FighterBoxB{
+    border:3px solid red;
     position: relative;
     width:40%;
-}
+} */
 
 .SelectorContainer{
    /* border: 2px solid green; */
@@ -122,7 +124,7 @@
     
 .FighterBImageContainer,
 .FighterAImageContainer{
-    /* border: 2px solid yellow; */
+    border: 2px solid yellow;
     position:absolute;
     width:90%;
     height: 90%;
