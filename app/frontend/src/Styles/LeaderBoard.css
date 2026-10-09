@@ -2,11 +2,15 @@
 
     background: url('/TitleBeltWashington.jpg') no-repeat center/cover;
     width:100%;
-    height: fit-content;
-    display: flow-root;
-
-    border: 2px solid teal;
-    
+    height: 100%;
+    /* height: fit-content; */
+    /* display: flow-root; */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid red;
+    gap: 2%;
     color: white;
     
 
@@ -17,11 +21,10 @@
     position: absolute;
 }
 .LBSelectContainer{
-    position: relative;
     width: 70%;
     height: 10%;
     display: flex;
-    margin: 1% 0% 1% 15%;
+    /* margin: 1% 0% 1% 15%; */
     align-items: center;
     align-content: center;
     gap: 1%;
@@ -31,9 +34,9 @@
     position: relative;
     width: 95%;
     height: 10%;
-    margin: 0% 0% 1% 2.5%;
+    /* margin: 0% 0% 1% 2.5%; */
     display: flex;
-    border: 2px solid blue; 
+    border: 2px solid rgb(0, 251, 255); 
 }
 .ChampHotbar, .RankHotbar, .NameHotbar,
 .RecordHotbar{
@@ -66,15 +69,15 @@
     position: relative;
     width: 95%;
     height: fit-content;
-    margin-left: 2.5%;
+    /* margin-left: 2.5%; */
     display: flex;
-    border: 2px solid yellow;
+    border: 2px solid rgb(35, 246, 77);
 }
 .champSide{
     width: 50%;
     height: 100%;
 
-    border: 2px solid red;
+    border: 2px solid rgb(255, 4, 4);
 }
 
 .champImageContainer{
