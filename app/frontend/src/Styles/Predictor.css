@@ -401,11 +401,23 @@
 
 .GraphTwoContainer,
 .GraphOneContainer{
-    border: 2px solid blue;
+    /* border: 2px solid blue; */
     height: 96%;
     width:50%;
-
+    background-color: rgb(128,128,128);
+    border-radius: 4px;
     margin: 1% 1% 1% 1%;
+}
+
+.GraphOneImage,
+.GraphTwoImage{
+    /* border: 2px solid red; */
+    border-radius: 4px;
+    background-color: rgb(205,204,204);
+
+    width:96%;
+    height:96%;
+    margin: 2% 2% 2% 2%;
 }
 
 .Box1,

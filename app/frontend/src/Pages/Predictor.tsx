@@ -1,6 +1,6 @@
 import '../Styles/Predictor.css'
 import SimpleDropdown from "../Components/SimpleDropdown.tsx"
-import SimpleButton from "../Components/SimpleButton.tsx"
+import PredictButton from "../Components/SimpleButton.tsx"
 
 function Predictor(){
     const itemList = ['--No-Selection--','Fighter1','Fighter2','Fighter3']
@@ -26,7 +26,7 @@ function Predictor(){
                         <div className='SelectorContainer'>
                             {/* <p>Selector goes here</p> */}
                             <div className = 'DropDownSelector'>
-                                <SimpleDropdown itemNames={itemList}></SimpleDropdown>
+                                {/* <SimpleDropdown itemNames={itemList}></SimpleDropdown> */}
                             </div>
                         </div>
                     </div>
@@ -39,7 +39,7 @@ function Predictor(){
 
                         <div className='PredictButtonContainer'>
                             {/* <button className='PredictButton'>PREDICT</button> */}
-                            <SimpleButton />
+                            <PredictButton />
                         </div>
                     </div>
 
@@ -52,7 +52,7 @@ function Predictor(){
                         <div className='SelectorContainer'>
                             {/* <p>Selector goes here</p> */}
                             <div className = 'DropDownSelector'>
-                                <SimpleDropdown itemNames={itemList}></SimpleDropdown>
+                                {/* <SimpleDropdown itemNames={itemList}></SimpleDropdown> */}
                             </div>
                         </div>
                     </div>
@@ -104,8 +104,12 @@ function Predictor(){
 
 
                 <div className='ContentRow'>
-                    <div className='GraphOneContainer'></div>
-                    <div className='GraphTwoContainer'></div>
+                    <div className='GraphOneContainer'>
+                        <div className='GraphOneImage'></div>
+                    </div>
+                    <div className='GraphTwoContainer'>
+                        <div className='GraphTwoImage'></div>
+                    </div>
                 </div>
 
             </div>
