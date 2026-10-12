@@ -23,7 +23,7 @@ function LeaderBoard(){
         <div className='LeaderBoardMain'>
             <div className='LBSelectContainer'>
                 <div className='DropdownContainer'>
-                    <SimpleDropdown itemNamesFunc="http://localhost:8000/rankings/divisions" url="http://localhost:8000/rankings" onDataRec={setInFight} currSelect={setSelectedValue} excludeStr={""}></SimpleDropdown>
+                    <SimpleDropdown itemNamesFunc="http://localhost:8000/rankings/divisions" url="http://localhost:8000/fighters/rankings" onDataRec={setInFight} currSelect={setSelectedValue} excludeStr={""}></SimpleDropdown>
                 </div>
                 <h2>Leaderboard</h2>
             </div>

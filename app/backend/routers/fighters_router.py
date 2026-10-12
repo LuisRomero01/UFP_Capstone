@@ -11,13 +11,13 @@ def fighters(db: Session = Depends(get_db)):
     return get_all_fighters(db)
 
 
-@router.get("/rankings/{division}", response_model=list[RankingInfo])
+@router.get("/fighters/rankings/{division}", response_model=list[RankingInfo])
 def rankings(division: str, db: Session = Depends(get_db)):
     return get_rankings(db, division)
 
 @router.get("/fighters/names", response_model=list[str])
 def fighters(db: Session = Depends(get_db)) -> list[str]:
-    return  get_fighter_names(db)
+    return  (get_fighter_names(db))
 
 @router.get("/rankings/divisions", response_model=list[str])
 def rankings(db: Session = Depends(get_db)) -> list[str]:

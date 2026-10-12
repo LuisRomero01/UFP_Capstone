@@ -34,7 +34,7 @@ function Predictor(){
                         <div className='SelectorContainer'>
                             {/* <p>Selector goes here</p> */}
                             <div className = 'DropDownSelector'>
-                                {<SimpleDropdown itemNamesFunc="http://localhost:8000/fighters/names" url="http://localhost:8000/rankings" onDataRec={setInFight} currSelect={setFighterA} excludeStr={fighterB}></SimpleDropdown>}
+                                {<SimpleDropdown itemNamesFunc="http://localhost:8000/fighters/names" url="http://localhost:8000/fighters/rankings" onDataRec={setInFight} currSelect={setFighterA} excludeStr={fighterB}></SimpleDropdown>}
                             </div>
                         </div>
                     </div>
@@ -61,7 +61,7 @@ function Predictor(){
                             {/* <p>Selector goes here</p> */}
                             <div className = 'DropDownSelector'>
                                 {/* <SimpleDropdown itemNames={itemList}></SimpleDropdown> */}
-                                {<SimpleDropdown itemNamesFunc="http://localhost:8000/fighters/names" url="http://localhost:8000/rankings" onDataRec={setInFight} currSelect={setFighterB} excludeStr={fighterA}></SimpleDropdown>}
+                                {<SimpleDropdown itemNamesFunc="http://localhost:8000/fighters/names" url="http://localhost:8000/fighters/rankings" onDataRec={setInFight} currSelect={setFighterB} excludeStr={fighterA}></SimpleDropdown>}
                             </div>
                         </div>
                     </div>

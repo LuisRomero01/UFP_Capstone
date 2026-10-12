@@ -9,4 +9,4 @@ GET http://127.0.0.1:8000/fighters/rankings/testweight
 GET http://127.0.0.1:8000/fighters/names
 
 ### Get rankings names
-Get http://localhost:8000/rankings/divisions
+Get http://127.0.0.1:8000/rankings/divisions
