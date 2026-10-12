@@ -11,14 +11,14 @@ interface SimpleDropdownItems<T> {
   url: String
   onDataRec: (data: T) => void;
   currSelect: (select: string) => void;
-  excludeStr: string[]
+  excludeStr: string
 }
 
 function SimpleDropdown<T>({ itemNamesFunc, url, onDataRec, currSelect, excludeStr }: SimpleDropdownItems<T>) {
-  
+  const defaultWords = "--No Selection--"
   const [itemNames, setItemNames] = useState([""])
   const [allItems, setAllItems] = useState([""])
-  const [selectedValue, setSelectedValue] = useState("Select a division");
+  const [selectedValue, setSelectedValue] = useState(defaultWords);
 
 
   // const [data, setData] = useState(null);
@@ -29,21 +29,22 @@ function SimpleDropdown<T>({ itemNamesFunc, url, onDataRec, currSelect, excludeS
           return result.json()
         })
         .then(stringA => {
-          setAllItems(stringA);
+          setAllItems([defaultWords,...stringA]);
         })
         .catch(error => {
             console.error("ERROR:", error);
         });
   }, []);
   useEffect(() => {
-    const filtered_String = allItems.filter((item : string) => !excludeStr.includes(item) && (item != selectedValue));
+    console.log("excludeString:", excludeStr)
+    currSelect(selectedValue);
+    const filtered_String = allItems.filter((item : string) => (!excludeStr.includes(item) || item == defaultWords) && (item != selectedValue));
     setItemNames(filtered_String);
   }, [selectedValue, excludeStr, allItems]);
   const handleSelect = (eventKey: string | null) => {
       if (eventKey){
         setSelectedValue(eventKey);
-        currSelect(selectedValue)
-
+        
         fetch(`${url}/${eventKey}`)
         .then(response => response.json())
         .then(result => {

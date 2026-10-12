@@ -2,10 +2,16 @@ import '../Styles/Predictor.css'
 import SimpleDropdown from "../Components/SimpleDropdown.tsx"
 import PredictButton from "../Components/SimpleButton.tsx"
 import Footer from '../Components/Footer.tsx'
+import { useState } from "react"
 
 
 function Predictor(){
-    const itemList = ['--No-Selection--','Fighter1','Fighter2','Fighter3']
+    // Contains the currently selected fighterA & B
+    const [fighterA, setFighterA] = useState("");
+    const [fighterB, setFighterB] = useState("");
+    
+    //Doesnt current do anything will need to make its use state an interface that gets queries
+    const [inFight, setInFight] = useState<void>()
 
     return(
         
@@ -29,6 +35,7 @@ function Predictor(){
                             {/* <p>Selector goes here</p> */}
                             <div className = 'DropDownSelector'>
                                 {/* <SimpleDropdown itemNames={itemList}></SimpleDropdown> */}
+                                {<SimpleDropdown itemNamesFunc="http://localhost:8000/fighters/names" url="http://localhost:8000/fighters/rankings" onDataRec={setInFight} currSelect={setFighterA} excludeStr={fighterB}></SimpleDropdown>}
                             </div>
                         </div>
                     </div>
@@ -55,6 +62,7 @@ function Predictor(){
                             {/* <p>Selector goes here</p> */}
                             <div className = 'DropDownSelector'>
                                 {/* <SimpleDropdown itemNames={itemList}></SimpleDropdown> */}
+                                {<SimpleDropdown itemNamesFunc="http://localhost:8000/fighters/names" url="http://localhost:8000/fighters/rankings" onDataRec={setInFight} currSelect={setFighterB} excludeStr={fighterA}></SimpleDropdown>}
                             </div>
                         </div>
                     </div>
