@@ -13,20 +13,17 @@ interface Ranking {
 function LeaderBoard(){
     // Can hard code for now may be able to fetch from db but prob not worth it
     const itemList = ["testweight", "Item2", "Item3"]
-    // const inFight = [{rank: 'C', name: "fighterA", record: '20-0-0'},
-    //                         {rank: '1', name: "fighterB", record: '2-0-0'},
-    //                         {rank: '2', name: "fighterC", record: '0-3-0'}
-    // ]
     
     const [inFight, setInFight] = useState<Ranking[]>([])
     const champFighter = inFight[0]
     const tempFighters = inFight.slice(1);
+    const [selectedValue, setSelectedValue] = useState("");
     return(
         
         <div className='LeaderBoardMain'>
             <div className='LBSelectContainer'>
                 <div className='DropdownContainer'>
-                    <SimpleDropdown itemNames={itemList} url="http://localhost:8000/fighters/rankings" onDataRec={setInFight}></SimpleDropdown>
+                    <SimpleDropdown itemNamesFunc="http://localhost:8000/rankings/divisions" url="http://localhost:8000/fighters/rankings" onDataRec={setInFight} currSelect={setSelectedValue} excludeStr={[]}></SimpleDropdown>
                 </div>
                 <h2>Leaderboard</h2>
             </div>

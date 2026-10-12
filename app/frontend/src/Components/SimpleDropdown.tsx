@@ -3,22 +3,46 @@ import Dropdown from 'react-bootstrap/Dropdown';
 import DropdownButton from 'react-bootstrap/DropdownButton'
 import React, { useState, useEffect } from "react";
 
+
 /**Doesn't work right now need to tell backend frontend is allowed */
 const testLink = "FindLater"
 interface SimpleDropdownItems<T> {
-  itemNames: string[]
+  itemNamesFunc: String
   url: String
   onDataRec: (data: T) => void;
+  currSelect: (select: string) => void;
+  excludeStr: string[]
 }
 
-function SimpleDropdown<T>({ itemNames, url, onDataRec }: SimpleDropdownItems<T>) {
+function SimpleDropdown<T>({ itemNamesFunc, url, onDataRec, currSelect, excludeStr }: SimpleDropdownItems<T>) {
   
+  const [itemNames, setItemNames] = useState([""])
+  const [allItems, setAllItems] = useState([""])
   const [selectedValue, setSelectedValue] = useState("Select a division");
-  const [data, setData] = useState(null);
 
+
+  // const [data, setData] = useState(null);
+  useEffect(() => {
+    fetch(`${itemNamesFunc}`)
+    .then(result => {
+          console.log("RESULT:", result)
+          return result.json()
+        })
+        .then(stringA => {
+          setAllItems(stringA);
+        })
+        .catch(error => {
+            console.error("ERROR:", error);
+        });
+  }, []);
+  useEffect(() => {
+    const filtered_String = allItems.filter((item : string) => !excludeStr.includes(item) && (item != selectedValue));
+    setItemNames(filtered_String);
+  }, [selectedValue, excludeStr, allItems]);
   const handleSelect = (eventKey: string | null) => {
       if (eventKey){
         setSelectedValue(eventKey);
+        currSelect(selectedValue)
 
         fetch(`${url}/${eventKey}`)
         .then(response => response.json())

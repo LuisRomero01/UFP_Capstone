@@ -1,7 +1,7 @@
 {
   "scripts": {
-    "frontend": "cd app && cd frontend && npm run dev",
-    "backend": "cd app && cd backend && fastapi dev",
+    "frontend": "cd app/frontend && npm run dev",
+    "backend": "cd app/backend && fastapi dev",
     "start:dev": "run-p frontend backend"
   },
   "devDependencies": {
