@@ -15,3 +15,9 @@ class RankingInfo(BaseModel):
     
     class fromConfig:
         from_attributes = True
+
+class FighterNames(BaseModel):
+    name: str 
+    
+    class fromConfig:
+        from_attributes = True

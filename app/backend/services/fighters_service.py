@@ -6,6 +6,7 @@ from backend.models.fighters_model import Fighters, Rankings
 def get_all_fighters(db: Session):
     return db.query(Fighters).all()
 
+# Returns the division rankings info
 def get_rankings(db: Session, division: str):
     return (
         db.query(
@@ -34,3 +35,6 @@ def get_rankings(db: Session, division: str):
         .order_by(Rankings.rank)
         .all()
     )
+
+def get_fighter_names(db: Session):
+    return db.query(Fighters.name).all()
