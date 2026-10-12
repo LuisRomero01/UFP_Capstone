@@ -1,11 +1,7 @@
 import '../Styles/SimpleDropdown.css'
 import Dropdown from 'react-bootstrap/Dropdown';
-import DropdownButton from 'react-bootstrap/DropdownButton'
 import React, { useState, useEffect } from "react";
 
-
-/**Doesn't work right now need to tell backend frontend is allowed */
-const testLink = "FindLater"
 interface SimpleDropdownItems<T> {
   itemNamesFunc: String
   url: String
@@ -14,6 +10,15 @@ interface SimpleDropdownItems<T> {
   excludeStr: string
 }
 
+/** SimpleDropdown
+ * 
+ * @itemNamesFunc - Gives the url for a function that gives the items
+ * @url - Gives the first part of the url for the data collection function we want to use
+ * @onDataRec - Gives the useState variable that will get filled with the data from the previous url
+ * @currSelect - UseState variable that will hold the dropdowns current selection 
+ * @excludeStr - A string to exclude from the dropdown selection
+ * @returns 
+ */
 function SimpleDropdown<T>({ itemNamesFunc, url, onDataRec, currSelect, excludeStr }: SimpleDropdownItems<T>) {
   const defaultWords = "--No Selection--"
   const [itemNames, setItemNames] = useState([""])
@@ -21,7 +26,7 @@ function SimpleDropdown<T>({ itemNamesFunc, url, onDataRec, currSelect, excludeS
   const [selectedValue, setSelectedValue] = useState(defaultWords);
 
 
-  // const [data, setData] = useState(null);
+  // Updates once at the creation of the dropdown
   useEffect(() => {
     fetch(`${itemNamesFunc}`)
     .then(result => {
@@ -35,12 +40,14 @@ function SimpleDropdown<T>({ itemNamesFunc, url, onDataRec, currSelect, excludeS
             console.error("ERROR:", error);
         });
   }, []);
+  //Updates everytime selectedValue, excludeStr, or allItems changes
   useEffect(() => {
     console.log("excludeString:", excludeStr)
     currSelect(selectedValue);
     const filtered_String = allItems.filter((item : string) => (!excludeStr.includes(item) || item == defaultWords) && (item != selectedValue));
     setItemNames(filtered_String);
   }, [selectedValue, excludeStr, allItems]);
+  // Sets selectedValue and calls function(if applicable) whenever something is selected for the dropdown
   const handleSelect = (eventKey: string | null) => {
       if (eventKey){
         setSelectedValue(eventKey);

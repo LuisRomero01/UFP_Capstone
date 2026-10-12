@@ -10,20 +10,20 @@ interface Ranking {
     record: string;
 }
 
-function LeaderBoard(){
-    // Can hard code for now may be able to fetch from db but prob not worth it
-    const itemList = ["testweight", "Item2", "Item3"]
-    
+function LeaderBoard(){ 
+    // Allows dropdown to pass query info to this page
     const [inFight, setInFight] = useState<Ranking[]>([])
     const champFighter = inFight[0]
     const tempFighters = inFight.slice(1);
+
+    //Not Really needed for leaderboard but good to have
     const [selectedValue, setSelectedValue] = useState("");
     return(
         
         <div className='LeaderBoardMain'>
             <div className='LBSelectContainer'>
                 <div className='DropdownContainer'>
-                    <SimpleDropdown itemNamesFunc="http://localhost:8000/rankings/divisions" url="http://localhost:8000/fighters/rankings" onDataRec={setInFight} currSelect={setSelectedValue} excludeStr={""}></SimpleDropdown>
+                    <SimpleDropdown itemNamesFunc="http://localhost:8000/rankings/divisions" url="http://localhost:8000/rankings" onDataRec={setInFight} currSelect={setSelectedValue} excludeStr={""}></SimpleDropdown>
                 </div>
                 <h2>Leaderboard</h2>
             </div>

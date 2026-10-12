@@ -11,7 +11,7 @@ def fighters(db: Session = Depends(get_db)):
     return get_all_fighters(db)
 
 
-@router.get("/fighters/rankings/{division}", response_model=list[RankingInfo])
+@router.get("/rankings/{division}", response_model=list[RankingInfo])
 def rankings(division: str, db: Session = Depends(get_db)):
     return get_rankings(db, division)
 
