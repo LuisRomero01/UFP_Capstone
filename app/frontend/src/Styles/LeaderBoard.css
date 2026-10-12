@@ -1,17 +1,24 @@
 .LeaderBoardMain{
     flex: 1;
-    background: url('/TitleBeltWashington.jpg') no-repeat center/cover;
+    background: url('/TitleBeltWashington.jpg') no-repeat center center;
     background-size: cover;
     width: 100%;
-    min-height: fit-content;
+
+    min-height: 0;
+    
     display: flex;
     flex-direction: column;
-    
     align-items: center;
     border: 2px solid red;
     gap: 2%;
+
     color: white;
-    text-shadow: 1px 1px 2px black;
+    font-weight: bold;
+    text-shadow: 
+        1px 1px 5px black,
+        1px 1px 5px black,
+        1px 1px 5px black;
+    
 }
 .LBSelectContainer{
     width: 70%;
@@ -22,16 +29,16 @@
     align-content: center;
     justify-content: center;
     gap: 1%;
-    background-color: gray;
+    background-color: lightgray;
     /* box-shadow: 4px 4px rgb(201, 201, 201) inset; */
     border: 2px solid purple;
 }
 .HotbarContainer{
-    position: relative;
+    /* position: relative; */
     width: 95%;
     height: 10%;
     /* margin: 0% 0% 1% 2.5%; */
-    backdrop-filter: blur(10px);
+    backdrop-filter: blur(20px);
     display: flex;
     /* border: 2px solid rgb(0, 251, 255);  */
 }
@@ -59,8 +66,8 @@
 .LBContainer{
 
     width: 95%;
-    height: auto;
-    backdrop-filter: blur(10px);
+    
+    backdrop-filter: blur(20px);
     display: flex;
     border: 2px solid rgb(35, 246, 77);
 }
@@ -76,7 +83,6 @@
     height: 70%;
     margin-left: 25%;
     margin-right: 25%;
-    display: flex;
     border: 2px solid teal;
 }
 .champImage{
