@@ -1,25 +1,57 @@
 import '../Styles/SimpleDropdown.css'
 import Dropdown from 'react-bootstrap/Dropdown';
-import DropdownButton from 'react-bootstrap/DropdownButton'
 import React, { useState, useEffect } from "react";
 
-/**Doesn't work right now need to tell backend frontend is allowed */
-const testLink = "FindLater"
 interface SimpleDropdownItems<T> {
-  itemNames: string[]
+  itemNamesFunc: String
   url: String
   onDataRec: (data: T) => void;
+  currSelect: (select: string) => void;
+  excludeStr: string
 }
 
-function SimpleDropdown<T>({ itemNames, url, onDataRec }: SimpleDropdownItems<T>) {
-  
-  const [selectedValue, setSelectedValue] = useState("Select a division");
-  const [data, setData] = useState(null);
+/** SimpleDropdown
+ * 
+ * @itemNamesFunc - Gives the url for a function that gives the items
+ * @url - Gives the first part of the url for the data collection function we want to use
+ * @onDataRec - Gives the useState variable that will get filled with the data from the previous url
+ * @currSelect - UseState variable that will hold the dropdowns current selection 
+ * @excludeStr - A string to exclude from the dropdown selection
+ * @returns 
+ */
+function SimpleDropdown<T>({ itemNamesFunc, url, onDataRec, currSelect, excludeStr }: SimpleDropdownItems<T>) {
+  const defaultWords = "--No Selection--"
+  const [itemNames, setItemNames] = useState([""])
+  const [allItems, setAllItems] = useState([""])
+  const [selectedValue, setSelectedValue] = useState(defaultWords);
+  const [filteredItems, setFilteredItems] = useState([""])
 
+  // Updates once at the creation of the dropdown
+  useEffect(() => {
+    fetch(`${itemNamesFunc}`)
+    .then(result => {
+          console.log("RESULT:", result)
+          return result.json()
+        })
+        .then(stringA => {
+          setAllItems([defaultWords,...stringA]);
+        })
+        .catch(error => {
+            console.error("ERROR:", error);
+        });
+  }, []);
+  //Updates everytime selectedValue, excludeStr, or allItems changes
+  useEffect(() => {
+    console.log("excludeString:", excludeStr)
+    currSelect(selectedValue);
+    const filtered_String = allItems.filter((item : string) => (!excludeStr.includes(item) || item == defaultWords) && (item != selectedValue) && !filteredItems.includes(item));
+    setItemNames(filtered_String);
+  }, [selectedValue, excludeStr, allItems, filteredItems]);
+  // Sets selectedValue and calls function(if applicable) whenever something is selected for the dropdown
   const handleSelect = (eventKey: string | null) => {
       if (eventKey){
         setSelectedValue(eventKey);
-
+        
         fetch(`${url}/${eventKey}`)
         .then(response => response.json())
         .then(result => {
@@ -37,9 +69,13 @@ function SimpleDropdown<T>({ itemNames, url, onDataRec }: SimpleDropdownItems<T>
         <Dropdown.Toggle id="dropdown-autoclose-true" variant='success'>
           {selectedValue || 'Select an option'}
         </Dropdown.Toggle>
-      <Dropdown.Menu>
-          {
-            itemNames.map((text, index) => (
+      <Dropdown.Menu className='dropdownMenu'>
+          
+            <input type='text' placeholder='Search...' 
+            onChange={(e) => setFilteredItems(allItems.filter((item : string) => !item.includes(e.target.value.charAt(0).toUpperCase() + e.target.value.slice(1))))}>
+            </input>
+
+            {itemNames.map((text, index) => (
               <Dropdown.Item key={index} eventKey={text}>
                 {text}
               </Dropdown.Item>
@@ -51,6 +87,7 @@ function SimpleDropdown<T>({ itemNames, url, onDataRec }: SimpleDropdownItems<T>
       
   )
 }
+
 
 
 

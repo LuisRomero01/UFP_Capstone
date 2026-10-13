@@ -12,6 +12,7 @@ class RankingInfo(BaseModel):
     rank: int 
     name: str
     record: str
+    # May be adding images to this
     
     class fromConfig:
         from_attributes = True
