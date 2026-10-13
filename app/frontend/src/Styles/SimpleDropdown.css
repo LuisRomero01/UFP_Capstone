@@ -9,6 +9,7 @@
     text-shadow: none;
     border: 2px solid red;
 
+
 }
 /* Changes the actual button*/
 .BasicDropdown button {
@@ -24,4 +25,9 @@
 /* Changes Button when click */
 .BasicDropdown:active button {
     background-color: black !important;
+}
+
+.BasicDropdown .dropdownMenu {
+    height: 40vh;
+    overflow-y: scroll;
 }

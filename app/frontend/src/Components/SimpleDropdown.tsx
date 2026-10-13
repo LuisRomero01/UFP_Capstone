@@ -24,7 +24,7 @@ function SimpleDropdown<T>({ itemNamesFunc, url, onDataRec, currSelect, excludeS
   const [itemNames, setItemNames] = useState([""])
   const [allItems, setAllItems] = useState([""])
   const [selectedValue, setSelectedValue] = useState(defaultWords);
-
+  const [filteredItems, setFilteredItems] = useState([""])
 
   // Updates once at the creation of the dropdown
   useEffect(() => {
@@ -44,9 +44,9 @@ function SimpleDropdown<T>({ itemNamesFunc, url, onDataRec, currSelect, excludeS
   useEffect(() => {
     console.log("excludeString:", excludeStr)
     currSelect(selectedValue);
-    const filtered_String = allItems.filter((item : string) => (!excludeStr.includes(item) || item == defaultWords) && (item != selectedValue));
+    const filtered_String = allItems.filter((item : string) => (!excludeStr.includes(item) || item == defaultWords) && (item != selectedValue) && !filteredItems.includes(item));
     setItemNames(filtered_String);
-  }, [selectedValue, excludeStr, allItems]);
+  }, [selectedValue, excludeStr, allItems, filteredItems]);
   // Sets selectedValue and calls function(if applicable) whenever something is selected for the dropdown
   const handleSelect = (eventKey: string | null) => {
       if (eventKey){
@@ -69,9 +69,13 @@ function SimpleDropdown<T>({ itemNamesFunc, url, onDataRec, currSelect, excludeS
         <Dropdown.Toggle id="dropdown-autoclose-true" variant='success'>
           {selectedValue || 'Select an option'}
         </Dropdown.Toggle>
-      <Dropdown.Menu>
-          {
-            itemNames.map((text, index) => (
+      <Dropdown.Menu className='dropdownMenu'>
+          
+            <input type='text' placeholder='Search...' 
+            onChange={(e) => setFilteredItems(allItems.filter((item : string) => !item.includes(e.target.value.charAt(0).toUpperCase() + e.target.value.slice(1))))}>
+            </input>
+
+            {itemNames.map((text, index) => (
               <Dropdown.Item key={index} eventKey={text}>
                 {text}
               </Dropdown.Item>
@@ -83,6 +87,7 @@ function SimpleDropdown<T>({ itemNamesFunc, url, onDataRec, currSelect, excludeS
       
   )
 }
+
 
 
 
