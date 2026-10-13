@@ -6,4 +6,4 @@ __pycache__/
 Data/
 Figures/
 node_modules
-
+Db/*.csv
