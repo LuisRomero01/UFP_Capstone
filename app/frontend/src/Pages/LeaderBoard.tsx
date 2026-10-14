@@ -8,6 +8,7 @@ interface Ranking {
     name: string;
     rank: number;
     record: string;
+    url: string;
 }
 
 function LeaderBoard(){ 
@@ -18,6 +19,7 @@ function LeaderBoard(){
 
     //Not Really needed for leaderboard but good to have
     const [selectedValue, setSelectedValue] = useState("");
+    
     return(
         
         <div className='LeaderBoardMain'>
@@ -46,7 +48,7 @@ function LeaderBoard(){
             <div className='LBContainer'>
                 <div className='champSide'>
                     <div className='champImageContainer'>
-                        <img className='champImage' src="SeanStrickland.jpeg"></img>
+                        <img className='champImage' src={champFighter?.url || "SeanStrickland.jpeg"}></img>
                     </div>
                     <div className='champStatsContainer'>
                         <p>{champFighter?.rank}{champFighter?.name}{champFighter?.record}</p>
