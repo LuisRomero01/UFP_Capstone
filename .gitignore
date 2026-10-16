@@ -8,3 +8,5 @@ Figures/
 node_modules
 Db/*.csv
 Db/*.html
+Db/DownloadedImages
+
