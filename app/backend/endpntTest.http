@@ -1,7 +1,0 @@
-POST http://localhost:8000/fighters
-Content-Type: application/json
-
-{
-    "name":"Mighty Mouse"
-}
-

@@ -40,7 +40,7 @@
     /* margin: 0% 0% 1% 2.5%; */
     backdrop-filter: blur(20px);
     display: flex;
-    /* border: 2px solid rgb(0, 251, 255);  */
+    border: 2px solid rgb(0, 251, 255); 
 }
 .ChampHotbar, .RankHotbar, .NameHotbar,
 .RecordHotbar{
