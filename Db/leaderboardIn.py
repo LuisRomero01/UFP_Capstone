@@ -5,6 +5,7 @@ import numpy as np
 from sqlalchemy import create_engine, MetaData, Table, insert, text, bindparam
 import time
 import re
+import unicodedata
 """  inStatSql
 Used to insert values from UFC Stats
 
@@ -30,24 +31,40 @@ engine = create_engine(
             )
 metadata = MetaData()
 
-dsPath = "./Data/DivisionRankings.csv"
+dsPath = "./Data/Meta_Rankings.csv"
 rankings_df = pd.read_csv(dsPath)
-RANKINGS_COLS = ["RANKING"]
-rankings_table = Table("division_rankings_details", metadata, autoload_with=engine)
+RANKINGS_COLS = ["division", "rank"]
+rankings_table = Table("rankings", metadata, autoload_with=engine)
 
 
 
 with engine.connect() as connection:
+    connection.execute(text("Truncate table rankings CASCADE"))
     
-    result = connection.execute(text("Select id, name From ufc_fighter_details"))
-    name_to_fighterId = {row[1]:row[0] for row in result.fetchall()}
-    
+    result = connection.execute(text("Select id, first, last From ufc_fighter_details"))
+    name_to_fighterId = {(row[1]+' '+row[2]).strip():row[0] for row in result.fetchall()}
+
     #Insert into fight_details
     rankingsInfo = []
     for row in rankings_df.itertuples(index=False):
         row_dict = dict(zip(rankings_df.columns, row))
         row_data = ({col.lower(): row_dict[col] for col in RANKINGS_COLS})
-        row_data["fighter_id"] = name_to_fighterId[row_dict["NAME"]]
+        try:
+            row_data["fighter_id"] = name_to_fighterId[row_dict["name"]]
+        except:
             
+            name = row_dict["name"]
+            name = name.replace('’', "'").replace('‘', "'")
+            
+            normalized = unicodedata.normalize('NFKD', name)
+            
+            
+            fullNorm = ''.join(
+                    char for char in normalized
+                    if not unicodedata.combining(char)
+                )
+            row_data["fighter_id"] = name_to_fighterId[fullNorm]
         rankingsInfo.append(row_data)
+    
     connection.execute(rankings_table.insert(), rankingsInfo)
+    connection.commit()
