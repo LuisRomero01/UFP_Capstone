@@ -7,3 +7,6 @@ Data/
 Figures/
 node_modules
 Db/*.csv
+Db/*.html
+app/frontend/public/DownloadedImages
+

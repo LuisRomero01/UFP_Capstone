@@ -12,6 +12,7 @@ def get_rankings(db: Session, division: str):
         db.query(
             Fighters.name,
             Rankings.rank,
+            Rankings.url,
             (
                 (
                     Fighters.win_by_Decision_Majority
