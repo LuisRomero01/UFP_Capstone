@@ -48,7 +48,7 @@ function LeaderBoard(){
             <div className='LBContainer'>
                 <div className='champSide'>
                     <div className='champImageContainer'>
-                        <img className='champImage' src={champFighter?.url || "SeanStrickland.jpeg"}></img>
+                        <img className='champImage' src={ "DownloadedImages/"+ champFighter?.name + ".png" || "SeanStrickland.jpeg"}></img>
                     </div>
                     <div className='champStatsContainer'>
                         <p>{champFighter?.rank}{champFighter?.name}{champFighter?.record}</p>
