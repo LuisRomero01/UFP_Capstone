@@ -5,7 +5,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi import FastAPI, HTTPException, Depends
 from pydantic import BaseModel
 from typing import List, Annotated 
-from backend.routers import fighters_router
+from backend.routers import fighters_router, predict_router
+
 
 """ 
 Folder Layout info
@@ -59,16 +60,16 @@ app.add_middleware(
 
 
 
-memory_db = {"fighters": []} #Just a mem bank of fighters for simple testing/example. Not needed
+# memory_db = {"fighters": []} #Just a mem bank of fighters for simple testing/example. Not needed
 
-@app.get("/fighters", response_model=Fighters) #When a user goes to this endpoint, will return a list of fighters
-def get_fighters():
-    return Fighters(fighters=memory_db['fighters'])
+# @app.get("/fighters", response_model=Fighters) #When a user goes to this endpoint, will return a list of fighters
+# def get_fighters():
+#     return Fighters(fighters=memory_db['fighters'])
 
-@app.post("/fighters", response_model=Person) #Creates a new person and adds to fighter list
-def add_person(person: Person):
-    memory_db['fighters'].append(person)
-    return person
+# @app.post("/fighters", response_model=Person) #Creates a new person and adds to fighter list
+# def add_person(person: Person):
+#     memory_db['fighters'].append(person)
+#     return person
 
 
 if __name__ == "__main__":

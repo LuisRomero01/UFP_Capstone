@@ -13,6 +13,14 @@ function Predictor(){
     //Doesnt current do anything will need to make its use state an interface that gets queries
     const [inFight, setInFight] = useState<void>()
 
+
+    const noSelection = "--No Selection--"
+    const bothSelected = (fighterA !== noSelection) && (fighterB !== noSelection)
+
+
+    const handelPredict = () => {
+        console.log("Predicting:", fighterA, "vs", fighterB)
+    }
     return(
         
         <div className='PredictMainContainer'>
@@ -47,7 +55,7 @@ function Predictor(){
 
                         <div className='PredictButtonContainer'>
                             {/* <button className='PredictButton'>PREDICT</button> */}
-                            <PredictButton />
+                            <PredictButton onClick={handelPredict} disabled={!bothSelected}/>
                         </div>
                     </div>
 
@@ -71,9 +79,9 @@ function Predictor(){
             <div className='PredictionsContainer'>
                 <div className='ResultsContainer'>
                     <div className='NamesandVersusContainer'>
-                        <div className='science-gothic-FighterAName'><h1>Fighter 1</h1></div>
+                        <div className='science-gothic-FighterAName'><h1>{fighterA}</h1></div>
                         <div className='PredictVersusIcon'><img className='VsIcon' src='VersusIcon3.png'></img></div>
-                        <div className='science-gothic-FighterBName'><h1>Fighter 2</h1></div>
+                        <div className='science-gothic-FighterBName'><h1>{fighterB}</h1></div>
                     </div>
                 
                     <div className='GraphContainer'>
