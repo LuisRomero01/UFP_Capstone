@@ -41,7 +41,7 @@ class Fighters(BaseModel): #Allows a user to add said person to a list of Fighte
 
 app = FastAPI() #Creates the app itself
 app.include_router(fighters_router.router) #mounts db to app, commented out for example testing
-
+app.include_router(predict_router.router)
 
 #Defines endpoint(URL) for the frontend server
 origins = [

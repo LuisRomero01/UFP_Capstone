@@ -17,9 +17,25 @@ function Predictor(){
     const noSelection = "--No Selection--"
     const bothSelected = (fighterA !== noSelection) && (fighterB !== noSelection)
 
+    interface PredictionResult { 
+        winner: string
+        fighter_a_prob: number
+        fighter_b_prob: number
+    }
 
+    const [prediction, setPrediction] = useState<PredictionResult | null>(null)
+
+    //When predict is clicked, will get a POST Response from the backend routers
     const handelPredict = () => {
-        console.log("Predicting:", fighterA, "vs", fighterB)
+        // console.log("Predicting:", fighterA, "vs", fighterB)
+      fetch("http://localhost:8000/predict", {
+            method:"POST", //defines the type of request method
+            body:JSON.stringify({fighter_a: fighterA, fighter_b:fighterB}), //what the client(browser) is sending to the server(backend)
+            headers: {"Content-Type": "application/json"} //give the server info about the type of request, in this case the request is of a json type
+        })
+        .then(res => res.json())
+        .then(data => setPrediction(data))
+        
     }
     return(
         
@@ -86,9 +102,9 @@ function Predictor(){
                 
                     <div className='GraphContainer'>
                         <div className='PercentContainters'>
-                            <div className='FighterAPercentContainer'><h1>80%</h1></div>
+                            <div className='FighterAPercentContainer'><h1>{prediction ? `${prediction.fighter_a_prob * 100}%`: "--"}</h1></div>
 
-                            <div className='FighterBPercentContainer'><h1>20%</h1></div>
+                            <div className='FighterBPercentContainer'><h1>{prediction ? `${prediction.fighter_b_prob * 100}%`: "--"}</h1></div>
                         </div>
                         <div className='GraphImage'>
                             <div className = 'ResultsBar'>
@@ -99,7 +115,7 @@ function Predictor(){
 
                     </div>
                     <div className='StatSummaryContainer'>
-                        <div className='PredictedWinnerContainer'><h1>Predicted Winner</h1></div>
+                        <div className='PredictedWinnerContainer'><h1>{prediction ? prediction.winner: "---"}</h1></div>
                         <div className='MethodContainer'><h1>Method</h1></div>
                         <div className='ConfidenceScoreContainer'><h1>Confidence Score</h1></div>
                     </div>
