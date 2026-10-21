@@ -3,4 +3,50 @@
     border: 2px solid red;
     width: 100%;
     height: 100%;
+    gap: 10;
+}
+
+.ProfileBackground{
+    height: 80%;
+    width: 100%;
+    border: 2px solid blue;
+}
+
+
+.FighterSearch,
+.FighterInfo{
+    margin-top: 1%;
+    margin-left: 1%;
+    width: 98%;
+    border: 2px solid teal;
+}
+
+.FighterSearch{
+    height: 10%;
+
+}
+.FighterInfo{
+    height: 85%;
+    display: flex;
+    align-items: center;
+    align-content: center;
+}
+
+
+.ImageNicknameContainer,
+.ContentContainer{
+    height: 98%;
+    margin-top: 1%;
+    margin-bottom: 1%;
+    border: 2px solid yellow;
+
+}
+
+.ImageNicknameContainer{
+    width: 39%;
+    margin-left: 1%;
+}
+
+.ContentContainer{
+    width: 59%;
 }

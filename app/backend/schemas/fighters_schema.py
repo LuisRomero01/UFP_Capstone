@@ -15,3 +15,22 @@ class RankingInfo(BaseModel):
     
     class fromConfig:
         from_attributes = True
+
+
+
+
+
+class ProfileInfo(BaseModel):
+    nickname: str
+    height: int 
+    reach: int 
+    
+    class PastFight(BaseModel):
+        date: str
+        fighters: str 
+        winner: str
+    
+    pastFightData: PastFight
+    
+    class fromConfig:
+        from_attributes = True

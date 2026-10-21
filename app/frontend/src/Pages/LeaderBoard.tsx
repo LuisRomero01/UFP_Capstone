@@ -13,12 +13,13 @@ interface Ranking {
 
 function LeaderBoard(){ 
     // Allows dropdown to pass query info to this page
-    const [inFight, setInFight] = useState<Ranking[]>([])
-    const champFighter = inFight[0]
+    const [inFight, setInFight] = useState<Ranking[]>([]);
+    const champFighter = inFight[0];
     const tempFighters = inFight.slice(1);
 
     //Not Really needed for leaderboard but good to have
     const [selectedValue, setSelectedValue] = useState("");
+    const rankNumbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
     
     return(
         
@@ -48,10 +49,10 @@ function LeaderBoard(){
             <div className='LBContainer'>
                 <div className='champSide'>
                     <div className='champImageContainer'>
-                        <img className='champImage' src={ "DownloadedImages/"+ champFighter?.name + ".png" || "SeanStrickland.jpeg"}></img>
+                        <img className='champImage' src={ champFighter?.name ? `DownloadedImages/${champFighter.name}.png` : "NoFighter.png"}></img>
                     </div>
                     <div className='champStatsContainer'>
-                        <p>{champFighter?.rank}{champFighter?.name}{champFighter?.record}</p>
+                        <p>{champFighter?.name}{'\t'}{champFighter?.record.split(" ")[0]}</p>
                     </div>
                 </div>
                 <div className='restSide'>
@@ -67,7 +68,7 @@ function LeaderBoard(){
                     </div>
                     <div className='RecordSide'>
                         {tempFighters.map((item) => (
-                            <p>{item.record}</p>
+                            <p>{item.record.split(" ")[0]}</p>
                         ))}
                     </div>
                 </div>
