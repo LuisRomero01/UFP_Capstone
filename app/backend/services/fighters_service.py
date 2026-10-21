@@ -12,21 +12,7 @@ def get_rankings(db: Session, division: str):
         db.query(
             Fighters.name,
             Rankings.rank,
-            Rankings.url,
-            (
-                (
-                    Fighters.win_by_Decision_Majority
-                    + Fighters.win_by_Decision_Split
-                    + Fighters.win_by_Decision_Unanimous
-                    + Fighters.win_by_KOTKO
-                    + Fighters.win_by_Submission
-                    + Fighters.win_by_TKO_Doctor_Stoppage
-                ).cast(String)
-                + "-"
-                + Fighters.losses.cast(String)
-                + "-"
-                + Fighters.draw.cast(String)
-            ).label("record")
+            Fighters.record
         )
         .join(
             Rankings,
@@ -40,11 +26,11 @@ def get_rankings(db: Session, division: str):
 # Returns the names of all fighters
 def get_fighter_names(db: Session) -> list[str]:
     
-    qdb = db.query(Fighters.name)
+    qdb = db.query(Fighters.name).order_by(Fighters.name)
     return (db.scalars(qdb).all())
 
 # Returns the names of all divisions
 def get_division_names(db: Session) -> list[str]:
     
-    qdb = db.query(Rankings.division).distinct()
+    qdb = db.query(Rankings.division).distinct().order_by(Rankings.division)
     return db.scalars(qdb).all()
