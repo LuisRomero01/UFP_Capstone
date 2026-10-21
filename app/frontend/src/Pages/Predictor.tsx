@@ -2,7 +2,7 @@ import '../Styles/Predictor.css'
 import SimpleDropdown from "../Components/SimpleDropdown.tsx"
 import PredictButton from "../Components/SimpleButton.tsx"
 import Footer from '../Components/Footer.tsx'
-import { useState } from "react"
+import { useState, useEffect } from "react"
 
 
 function Predictor(){
@@ -23,6 +23,23 @@ function Predictor(){
         fighter_b_prob: number
     }
 
+    interface FighterOptions {
+        id: number
+        name: string
+    }
+
+    const [nameToId, setNameToId] = useState<Record<string, number>>({})
+    useEffect(() => {
+        fetch("http://localhost:8000/fighters")
+        .then(res => res.json())
+        .then((fighters: FighterOptions[]) => {
+            const lookup: Record<string, number> = {}
+            fighters.forEach(f => { lookup[f.name] = f.id })
+            setNameToId(lookup)
+        })
+        .catch(err => console.error("Error:", err))
+    }, [])
+    
     const [prediction, setPrediction] = useState<PredictionResult | null>(null)
 
     //When predict is clicked, will get a POST Response from the backend routers
@@ -30,7 +47,7 @@ function Predictor(){
         // console.log("Predicting:", fighterA, "vs", fighterB)
       fetch("http://localhost:8000/predict", {
             method:"POST", //defines the type of request method
-            body:JSON.stringify({fighter_a: fighterA, fighter_b:fighterB}), //what the client(browser) is sending to the server(backend)
+            body:JSON.stringify({fighter_a_id: nameToId[fighterA], fighter_b_id:nameToId[fighterB]}), //what the client(browser) is sending to the server(backend)
             headers: {"Content-Type": "application/json"} //give the server info about the type of request, in this case the request is of a json type
         })
         .then(res => res.json())
@@ -102,9 +119,9 @@ function Predictor(){
                 
                     <div className='GraphContainer'>
                         <div className='PercentContainters'>
-                            <div className='FighterAPercentContainer'><h1>{prediction ? `${prediction.fighter_a_prob * 100}%`: "--"}</h1></div>
+                            <div className='FighterAPercentContainer'><h1>{prediction ? `${(prediction.fighter_a_prob * 100).toFixed(2)}%`: "--"}</h1></div>
 
-                            <div className='FighterBPercentContainer'><h1>{prediction ? `${prediction.fighter_b_prob * 100}%`: "--"}</h1></div>
+                            <div className='FighterBPercentContainer'><h1>{prediction ? `${(prediction.fighter_b_prob * 100).toFixed(2)}%`: "--"}</h1></div>
                         </div>
                         <div className='GraphImage'>
                             <div className = 'ResultsBar'>

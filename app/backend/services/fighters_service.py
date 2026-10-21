@@ -1,36 +1,32 @@
-from sqlalchemy import String
+from sqlalchemy import String, Integer, func
 from sqlalchemy.orm import Session
 from backend.models.fighters_model import Fighters, Rankings
+from backend.models.predict_model import FighterSnapshots
+
+
+full_name = func.trim(Fighters.first + " " + Fighters.last)
 
 # Returns all fighters
 def get_all_fighters(db: Session):
-    return db.query(Fighters).all()
+    return (
+        db.query(Fighters.id, full_name.label("name"))
+        .join(FighterSnapshots, FighterSnapshots.fighter_details_id == Fighters.id)
+        .order_by(full_name)
+        .all()
+    )
 
 # Returns the division rankings info
 def get_rankings(db: Session, division: str):
+    other = FighterSnapshots.pre_fights - FighterSnapshots.pre_wins - FighterSnapshots.pre_losses
+    record = (
+        FighterSnapshots.pre_wins.cast(Integer).cast(String)
+        + "-" + FighterSnapshots.pre_losses.cast(Integer).cast(String)
+        + "-" + other.cast(Integer).cast(String)
+    )
     return (
-        db.query(
-            Fighters.name,
-            Rankings.rank,
-            (
-                (
-                    Fighters.win_by_Decision_Majority
-                    + Fighters.win_by_Decision_Split
-                    + Fighters.win_by_Decision_Unanimous
-                    + Fighters.win_by_KOTKO
-                    + Fighters.win_by_Submission
-                    + Fighters.win_by_TKO_Doctor_Stoppage
-                ).cast(String)
-                + "-"
-                + Fighters.losses.cast(String)
-                + "-"
-                + Fighters.draw.cast(String)
-            ).label("record")
-        )
-        .join(
-            Rankings,
-            Rankings.fighter_id == Fighters.id
-        )
+        db.query(full_name.label("name"), Rankings.rank, record.label("record"))
+        .join(Rankings, Rankings.fighter_id == Fighters.id)
+        .outerjoin(FighterSnapshots, FighterSnapshots.fighter_details_id == Fighters.id)
         .filter(Rankings.division == division)
         .order_by(Rankings.rank)
         .all()
@@ -38,9 +34,13 @@ def get_rankings(db: Session, division: str):
 
 # Returns the names of all fighters
 def get_fighter_names(db: Session) -> list[str]:
-    
-    qdb = db.query(Fighters.name)
-    return (db.scalars(qdb).all())
+    qdb = (
+        db.query(full_name)
+        .join(FighterSnapshots, FighterSnapshots.fighter_details_id == Fighters.id)
+        .order_by(full_name)
+    )
+    return db.scalars(qdb).all()
+
 
 # Returns the names of all divisions
 def get_division_names(db: Session) -> list[str]:

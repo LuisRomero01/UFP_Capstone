@@ -2,8 +2,8 @@ from pydantic import BaseModel
 
 
 class PredictRequest(BaseModel):
-    fighter_a: str
-    fighter_b: str
+    fighter_a_id: int
+    fighter_b_id: int
 
 
 class PredictResponse(BaseModel):
