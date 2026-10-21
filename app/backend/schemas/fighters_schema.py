@@ -12,7 +12,6 @@ class RankingInfo(BaseModel):
     rank: int 
     name: str
     record: str
-    url: str
     
     class fromConfig:
         from_attributes = True

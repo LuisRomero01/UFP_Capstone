@@ -311,9 +311,7 @@ with engine.connect() as connection:
 
     cleanNames = round_df['match_id'].str.strip()
     event_ids = cleanNames.map(eventName_to_EventId)
-    check = round_df[round_df['match_id'] == 8737]
 
-    print(check[['match_id', 'fighter_id', 'round']])
     valid = event_ids.notna()
 
     round_df = round_df.loc[valid].copy()
