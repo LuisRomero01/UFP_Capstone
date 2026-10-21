@@ -1,4 +1,4 @@
-from sqlalchemy import String
+from sqlalchemy import String, Integer, func
 from sqlalchemy.orm import Session
 from backend.models.fighters_model import Fighters, Rankings
 

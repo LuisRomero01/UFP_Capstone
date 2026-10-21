@@ -72,7 +72,29 @@ CREATE TABLE "fighter_details" (
   "weight" int,
   "reach" int,
   "stance" varchar(20),
-  "dob" date
+  "dob" date,
+  "last_fight_date" date,
+  "career_minutes" int,
+  "career_fights" int, 
+  "career_wins" int,
+  "career_losses" int,
+  "career_ko_wins" int,
+  "career_sub_wins" int,
+  "career_dec_wins" int, 
+  "career_ko_losses" int, 
+  "career_sub_losses" int, 
+  "career_title_fights" int, 
+  "career_win_pct" int, 
+  "slpm" int,
+  "sapm" int,
+  "str_acc" int, 
+  "str_def" int, 
+  "td_avg" int, 
+  "td_acc" int, 
+  "td_def" int, 
+  "sub_avg" int, 
+  "kd_avg" int, 
+  "ctrl_pct" int
 );
 
 CREATE TABLE "round_details" (
@@ -151,7 +173,7 @@ with engine.connect() as connection:
     fighter_details.nickname = Nickname
     fighter_details.record = Record
     """
-    dsPath = './Data/CombDB/ProfileData.csv'
+    dsPath = '../Data/CombDB/ProfileData.csv'
     profile_df = pd.read_csv(dsPath)
     profile_df = profile_df.drop(columns='Image')
     profile_df.rename(columns={'Name': 'name', 'Record': 'record', 'Nickname': 'nickname'}, inplace=True)
@@ -167,7 +189,7 @@ with engine.connect() as connection:
             fighter_details.stance = STANCE
             fighter_details.dob = DOB
     """
-    dsPath = './Data/CombDB/ufc_fighter_tott.csv'
+    dsPath = '../Data/CombDB/ufc_fighter_tott.csv'
     fighterTott_df = pd.read_csv(dsPath)
     fighterTott_df = fighterTott_df.drop(columns='URL')
     fighterTott_df = fighterTott_df.replace({np.nan: None})
@@ -177,12 +199,23 @@ with engine.connect() as connection:
     fighterTott_df['weight'] = [row if pd.isna(row) else int(row.split(' ')[0]) for row in fighterTott_df['weight']]
     fighterTott_df['reach'] = [row if pd.isna(row) else int(row.replace('"','')) for row in fighterTott_df['reach']]
     fighterComb_df = pd.merge(profile_df, fighterTott_df, on='name', how='inner')
+    """
+        ufc_fighter_profiles
+    """
+    dsPath='../Data/CombDB/ufc_fighter_profiles.csv'
+    fighter_prof_df = pd.read_csv(dsPath)
+    fighter_prof_df = fighter_prof_df.drop(columns=['fighter_url', 'NICKNAME', 'height_in', 'weight_lbs', 'reach_in', 'stance', 'dob'])
+    fighter_prof_df = fighter_prof_df.replace({np.nan: None})
+    fighterComb_df = pd.merge(fighterComb_df, fighter_prof_df, on='name', how='inner')
+    
+    
     fighterComb_df.to_sql(
             name='fighter_details',
             con=engine,
             if_exists="append",
             index=False
         )
+
     
 
     #rankings_details Table----------------------------------------------------------------------------------
@@ -196,7 +229,7 @@ with engine.connect() as connection:
     """
     result = connection.execute(text("Select id, name From fighter_details"))
     fighterName_to_fighterId = {row[1]:row[0] for row in result.fetchall()}
-    dsPath = './Data/CombDB/Media_Rankings.csv'
+    dsPath = '../Data/CombDB/Media_Rankings.csv'
     rankings_df = pd.read_csv(dsPath)
     rankings_df = rankings_df.iloc[:,1:]
     rankings_df['name'] = rankings_df['name'].map(fighterName_to_fighterId)
@@ -218,7 +251,7 @@ with engine.connect() as connection:
         event_details.date = DATE
         event_details.location = LOCATION
     """
-    dsPath = './Data/CombDB/ufc_event_details.csv'
+    dsPath = '../Data/CombDB/ufc_event_details.csv'
     event_df = pd.read_csv(dsPath)
     event_df = event_df.drop(columns='URL')
     event_df.rename(columns={'EVENT': 'event', 'DATE': 'date', 'LOCATION': 'location'}, inplace=True)
@@ -256,7 +289,7 @@ with engine.connect() as connection:
         match_details.referee = REFEREE
         match_details.details = DETAILS
     """
-    dsPath = './Data/CombDB/ufc_fight_results.csv'
+    dsPath = '../Data/CombDB/ufc_fight_results.csv'
     matchResults_df = pd.read_csv(dsPath)
     matchResults_df = matchResults_df.drop(columns='URL')
     matchResults_df.rename(columns={'EVENT': 'event_id', 'BOUT':'bout', 
@@ -301,7 +334,7 @@ with engine.connect() as connection:
         """
     result = connection.execute(text("Select id, event_id, bout from match_details"))
     bout_to_id = {(row[1],row[2]):row[0] for row in result.fetchall()}
-    dsPath = './Data/CombDB/ufc_fight_stats.csv'
+    dsPath = '../Data/CombDB/ufc_fight_stats.csv'
     round_df = pd.read_csv(dsPath)
     round_df.rename(columns={'EVENT':'match_id','BOUT':'bout','ROUND':'round',
                             'FIGHTER':'fighter_id','KD':'kd','SIG.STR.':'sig_str','SIG.STR. %':'sig_str_pct','TOTAL STR.':'total_str',

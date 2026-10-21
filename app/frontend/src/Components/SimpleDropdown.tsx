@@ -8,6 +8,7 @@ interface SimpleDropdownItems<T> {
   onDataRec: (data: T) => void;
   currSelect: (select: string) => void;
   excludeStr: string
+  
 }
 
 /** SimpleDropdown
