@@ -25,30 +25,24 @@ def get_rankings(db: Session, division: str):
     
 # Returns All Needed Data for the Profile
 def get_profile(db: Session, fighter: str):
-    return (
-        db.query(
-            Fighters.nickname,
-            Fighters.height,
-            Fighters.reach,
-            (
-                (Events.date,
-                Matches.bout,
-                Fighters.name)
-                .join(
-                    Rounds,
-                    Rounds.fighter_id == Fighters.id,
-                    Rounds.match_id == Matches.id,
-                    Matches,
-                    Matches.event_id == Events.id
-                    
-                )
-                .filter(Fighters.name == fighter)
-                .all()
-            )
-        )
-        .filter(Fighters.name == fighter)
-        .all()
-    )
+    firstHalf =  db.query(
+        Fighters.nickname,
+        Fighters.height,
+        Fighters.reach
+    ).filter(Fighters.name == fighter).all()
+
+    pastFights = db.query(
+        Events.date,
+        Matches.bout,
+        Matches.outcome
+    ).select_from(Fighters
+    ).distinct(
+    ).join(Rounds, Fighters.id == Rounds.fighter_id
+    ).join(Matches, Matches.id == Rounds.match_id
+    ).join(Events, Matches.event_id == Events.id
+    ).filter((Fighters.name == fighter)).all()
+    
+    return firstHalf, pastFights
 
 # Returns the names of all fighters
 def get_fighter_names(db: Session) -> list[str]:

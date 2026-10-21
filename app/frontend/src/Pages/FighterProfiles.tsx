@@ -5,13 +5,13 @@ import { useState } from "react"
 
 interface PastFights{
     date: string;
-    fighters: string;
-    winner: string;
+    bout: string;
+    outcome: string;
 }
 interface Fighter{
-    nickname: string;
-    height: number;
-    reach: number;
+    nickname: string | null;
+    height: number | null;
+    reach: number | null;
     //More info
 
     pastFightData: PastFights[];
@@ -19,6 +19,7 @@ interface Fighter{
 
 function FighterProfiles(){
     const [inFight, setInFight] = useState<Fighter>()
+    const fighterData = inFight
 
 
 
@@ -27,10 +28,11 @@ function FighterProfiles(){
         <div className='FighterProfilesMain'>
             <div className='ProfileBackground'>
                 <div className='FighterSearch'>
-                    {<SimpleDropdown itemNamesFunc="http://localhost:8000/fighters/names" url="http://localhost:8000/fighters/rankings" onDataRec={setInFight} currSelect={setSelectedValue} excludeStr={""}></SimpleDropdown>}
+                    {<SimpleDropdown itemNamesFunc="http://localhost:8000/fighters/names" url="http://localhost:8000/fighters/profiles" onDataRec={setInFight} currSelect={setSelectedValue} excludeStr={""}></SimpleDropdown>}
                 </div>
                 <div className='FighterInfo'>
                     <div className='ImageNicknameContainer'>
+                        <p>{fighterData?.nickname || "Funny Name"}</p>
                     </div>
                     <div className='ContentContainer'>
                     </div>

@@ -1,4 +1,6 @@
+from typing import List
 from pydantic import BaseModel 
+
 
 # Returns the id and name of all fighters
 class FighterInfo(BaseModel):
@@ -17,7 +19,13 @@ class RankingInfo(BaseModel):
         from_attributes = True
 
 
-
+class PastFight(BaseModel):
+    date: str
+    bout: str 
+    outcome: str
+        
+    class fromConfig:
+        from_attributes = True
 
 
 class ProfileInfo(BaseModel):
@@ -25,12 +33,8 @@ class ProfileInfo(BaseModel):
     height: int 
     reach: int 
     
-    class PastFight(BaseModel):
-        date: str
-        fighters: str 
-        winner: str
     
-    pastFightData: PastFight
+    pastFightData: List[PastFight]
     
     class fromConfig:
         from_attributes = True

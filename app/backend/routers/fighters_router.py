@@ -1,9 +1,10 @@
 from fastapi import APIRouter, Depends 
 from sqlalchemy.orm import Session
+import urllib.parse
 
 from backend.dependencies import get_db
-from backend.services.fighters_service import get_all_fighters, get_rankings, get_fighter_names, get_division_names
-from backend.schemas.fighters_schema import FighterInfo, RankingInfo, ProfileInfo
+from backend.services.fighters_service import get_all_fighters, get_rankings, get_fighter_names, get_division_names,get_profile
+from backend.schemas.fighters_schema import FighterInfo, RankingInfo, ProfileInfo, PastFight
 
 router = APIRouter()
 @router.get("/fighters", response_model=list[FighterInfo])
@@ -15,7 +16,28 @@ def fighters(db: Session = Depends(get_db)):
 def rankings(division: str, db: Session = Depends(get_db)):
     return get_rankings(db, division)
 
-@router.get("/fighters/profiles/{fighters}", response_model=list[ProfileInfo])
+@router.get("/fighters/profiles/{fighters}", response_model=ProfileInfo)
+def profiles(fighters: str, db: Session = Depends(get_db)):
+    firstHalf , pastFights = get_profile(db, urllib.parse.unquote(fighters))
+    
+    stats = firstHalf[0]
+    
+    stringedDates = [ 
+        PastFight(
+            date = str(row.date),
+            bout = row.bout,
+            outcome = row.bout.split("vs.")[0].strip() if row.outcome == 'W' else row.bout.split("vs.")[1].strip()
+        ) for row in pastFights
+    ]
+    
+    
+    
+    return ProfileInfo(
+        nickname=stats.nickname,
+        height=stats.height,
+        reach=stats.reach,
+        pastFightData=stringedDates
+    )
 
 @router.get("/fighters/names", response_model=list[str])
 def fighters(db: Session = Depends(get_db)) -> list[str]:
