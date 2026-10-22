@@ -32,7 +32,7 @@ function Predictor(){
         // console.log("Predicting:", fighterA, "vs", fighterB)
       fetch("http://localhost:8000/predict", {
             method:"POST", //defines the type of request method
-            body:JSON.stringify({fighter_a_id: fighterA, fighter_b_id:fighterB}), //what the client(browser) is sending to the server(backend)
+            body:JSON.stringify({fighter_a: fighterA, fighter_b:fighterB}), //what the client(browser) is sending to the server(backend)
             headers: {"Content-Type": "application/json"} //give the server info about the type of request, in this case the request is of a json type
         })
         .then(res => res.json())

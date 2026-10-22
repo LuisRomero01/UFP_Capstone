@@ -24,24 +24,19 @@ def get_ids(db: Session, fighter_name: str):
                FighterDetails.id,
                FighterDetails.name
             )
-            .where(FighterDetails.name == fighter_name)
+            .filter(FighterDetails.name == fighter_name)
+            .all()
         )
 
 
 
 #Will return the fighters row, or None
 def get_fighter_stats(db: Session, fighter_id: int):
-    return db.get(FighterSnapshots, fighter_id)
+    return db.get(FighterDetails, fighter_id)
 
 #Turn fetched row into a dict
 def fighter_vals(row) -> dict:
-    # values = {col.name: getattr(row, col.name) for col in FighterSnapshots.__table__.columns} #Turns the cols and their vals into a dict
-    # today = date.today() #Used to calc curr age and number of days since last fight
-    # values["age"] = (today - row.dob).days / 365.25 if row.dob else None
-    # values["days_since_last"] = (today - row.last_fight_date).days if row.last_fight_date else None
-    # values["Ape_index"] = row.reach_in / row.height_in if row.reach_in and row.height_in else None
-
-
+    values = {col.name: getattr(row, col.name) for col in FighterDetails.__table__.columns} #Turns the cols and their vals into a dict
 
     return {k: (np.nan if v is None else v) for k, v in values.items()} #Turns None vals into nans, Nones raise errors :(
 
@@ -53,15 +48,36 @@ def build_features(fighter_a: dict, fighter_b:dict) -> pd.DataFrame:
     model = get_model()
     feats = {}
 
-    for col in model.feature_names_in_:
-        if col.startswith("diff_"):
-            stat = col.removeprefix("diff_")
-            feats[col] = fighter_a[stat] - fighter_b[stat]
+    # for col in model.feature_names_in_:
+    #     if col.startswith("carreer_"):
+    #         stat = col.removeprefix("diff_")
+    #         feats[col] = fighter_a[stat] - fighter_b[stat]
 
+    feats['diff_height_in'] = fighter_a['height'] - fighter_b['height']
+    feats['diff_reach_in'] = fighter_a['reach'] - fighter_b['reach']
+    feats['diff_weight_lbs'] = fighter_a['weight'] - fighter_b['weight']
 
-    feats['title_bout'] = 0
-    feats['scheduled_rounds'] = 3
-    feats["womens"] = int(max(fighter_a["womens"], fighter_b["womens"]))
+    today = date.today()
+    feats['diff_age'] = ((today - fighter_a['dob'] ).days - (today - fighter_b['dob'] ).days) / 365
+    feats['diff_pre_losses'] = fighter_a['career_losses'] - fighter_b['career_losses']
+    feats['diff_pre_win_pct'] = fighter_a['career_win_pct'] - fighter_b['career_win_pct']
+    feats['diff_pre_slpm'] = fighter_a['slpm'] - fighter_b['slpm']
+    feats['diff_pre_sapm'] = fighter_a['sapm'] - fighter_b['sapm']
+    feats['diff_pre_str_acc'] = fighter_a['str_acc'] - fighter_b['str_acc']
+    feats['diff_pre_str_def'] = fighter_a['str_def'] - fighter_b['str_def']
+    feats['diff_pre_td_avg'] = fighter_a['td_avg'] - fighter_b['td_avg']
+    feats['diff_pre_sub_avg'] = fighter_a['sub_avg'] - fighter_b['sub_avg']
+    feats['diff_pre_kd_avg'] = fighter_a['kd_avg'] - fighter_b['kd_avg']
+    feats['diff_pre_ctrl_pct'] = fighter_a['ctrl_pct'] - fighter_b['ctrl_pct']
+
+    # feats['avg_sig_str_landed_diff']
+    # feats['avg_sig_str_pct_diff']
+    # feats['avg_sub_att_diff']
+    # feats['rounds_per_fight_diff']
+    # feats['total_rounds_fought_diff'] =. (fighter_a['career_wins'] + fighter)
+    feats['diff_Ape_index'] = (fighter_a['reach'] / fighter_a['height']) - (fighter_b['reach'] / fighter_b['height'])
+    
+
 
     X = pd.DataFrame([feats])[model.feature_names_in_].astype(float)
 
