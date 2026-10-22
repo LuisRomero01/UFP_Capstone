@@ -18,7 +18,8 @@ def rankings(division: str, db: Session = Depends(get_db)):
 
 @router.get("/fighters/profiles/{fighters}", response_model=ProfileInfo)
 def profiles(fighters: str, db: Session = Depends(get_db)):
-    firstHalf , pastFights = get_profile(db, urllib.parse.unquote(fighters))
+    simpleFighter = urllib.parse.unquote(fighters)
+    firstHalf , pastFights = get_profile(db, simpleFighter)
     
     stats = firstHalf[0]
     
@@ -26,7 +27,8 @@ def profiles(fighters: str, db: Session = Depends(get_db)):
         PastFight(
             date = str(row.date),
             bout = row.bout,
-            outcome = row.bout.split("vs.")[0].strip() if row.outcome == 'W' else row.bout.split("vs.")[1].strip()
+            # outcome = row.bout.split("vs.")[0].strip() if row.outcome == 'W' else row.bout.split("vs.")[1].strip()
+            outcome = row.outcome if row.bout.split("vs.")[0].strip() == simpleFighter else 'L' if row.outcome == 'W' else 'W'
         ) for row in pastFights
     ]
     

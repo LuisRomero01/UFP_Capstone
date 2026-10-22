@@ -72,7 +72,7 @@ function SimpleDropdown<T>({ itemNamesFunc, url, onDataRec, currSelect, excludeS
       <Dropdown.Menu className='dropdownMenu'>
           
             <input type='text' placeholder='Search...' 
-            onChange={(e) => setFilteredItems(allItems.filter((item : string) => !item.includes(e.target.value.charAt(0).toUpperCase() + e.target.value.slice(1))))}>
+            onChange={(e) => setFilteredItems(allItems.filter((item : string) => !item.toLowerCase().includes(e.target.value.toLowerCase())))}>
             </input>
 
             {itemNames.map((text, index) => (

@@ -40,7 +40,8 @@ def get_profile(db: Session, fighter: str):
     ).join(Rounds, Fighters.id == Rounds.fighter_id
     ).join(Matches, Matches.id == Rounds.match_id
     ).join(Events, Matches.event_id == Events.id
-    ).filter((Fighters.name == fighter)).all()
+    ).filter((Fighters.name == fighter)
+    ).order_by(Events.date.desc()).all()
     
     return firstHalf, pastFights
 

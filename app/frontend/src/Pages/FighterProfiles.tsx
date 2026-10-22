@@ -18,9 +18,11 @@ interface Fighter{
 }
 
 function FighterProfiles(){
+    const cutoff = 3
     const [inFight, setInFight] = useState<Fighter>()
     const fighterData = inFight
-
+    const pastFight = inFight?.pastFightData.slice(0,cutoff)
+    
 
 
     const [selectedValue, setSelectedValue] = useState("");
@@ -31,10 +33,50 @@ function FighterProfiles(){
                     {<SimpleDropdown itemNamesFunc="http://localhost:8000/fighters/names" url="http://localhost:8000/fighters/profiles" onDataRec={setInFight} currSelect={setSelectedValue} excludeStr={""}></SimpleDropdown>}
                 </div>
                 <div className='FighterInfo'>
+
                     <div className='ImageNicknameContainer'>
-                        <p>{fighterData?.nickname || "Funny Name"}</p>
+                        <div className='fighterImageContainer'>
+                            <img className='fighterImage' src={ `DownloadedImages/${selectedValue}.png` ? `DownloadedImages/${selectedValue}.png`: "NoFighter.png"}></img>
+                        </div>
+                        <div className='nicknameContainer'>
+                            <p>{fighterData?.nickname || "Funny Name"}</p>
+                        </div>
                     </div>
                     <div className='ContentContainer'>
+                        <div className='StatsContainer'>
+                            
+                        </div>
+                        <div className='PastFightContainer'>
+                            <div className='HeaderContainer'>
+                                <div className='DateHeader'>
+                                    <p>Date</p>
+                                </div>
+                                <div className='BoutHeader'>
+                                    <p>Bout</p>
+                                </div>
+                                <div className='OutcomeHeader'>
+                                    <p>Outcome</p>
+                                </div>
+                            </div>
+                            <div className='DataContainer'>
+                                {pastFight?.map((item) => (
+                                    <div className='SingleFightContainer'>
+                                        <div className='DateData'>
+                                            <p>{item.date}</p>
+                                        </div>
+                                        <div className='BoutData'>
+
+                                            <p>{item.bout}</p>
+                                        </div>
+                                    <div className='OutcomeData'>
+                                            <p>{item.outcome}</p>
+                                    </div>
+                                </div>
+                                ))}
+                            </div>
+                            
+                
+                        </div>
                     </div>
                 </div>
 
