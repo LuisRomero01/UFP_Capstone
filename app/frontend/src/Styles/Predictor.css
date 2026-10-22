@@ -313,7 +313,7 @@
 
 .FighterABar{
     /* border: 2px solid red; */
-    width: 80%;
+    /* width: 53.05%; */
     height: 100%;
     /* border-radius: 14px; */
     background-color: rgb(205, 82, 70);
@@ -322,7 +322,7 @@
 .FighterBBar{
     /* border: 2px solid blue; */
     height: 100%;
-    width: 20%;
+    /* width: 46.95%; */
     background-color: rgb(47,47,189);
     border-radius: 11px;
 }

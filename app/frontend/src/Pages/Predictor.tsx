@@ -111,8 +111,14 @@ function Predictor(){
                         </div>
                         <div className='GraphImage'>
                             <div className = 'ResultsBar'>
-                                <div className='FighterABar'></div> 
-                                <div className='FighterBBar'></div>
+                                <div className='FighterABar' 
+                                    style={{
+                                        width : `${prediction ? `${(prediction.fighter_a_prob * 100)}%` : "0%"}`
+                                        }}></div> 
+                                <div className='FighterBBar'
+                                    style={{
+                                        width : `${prediction ? `${(prediction.fighter_b_prob * 100)}%` : "0%"}`
+                                    }}></div>
                             </div>
                         </div>
 
