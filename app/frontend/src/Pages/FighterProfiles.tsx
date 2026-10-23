@@ -10,17 +10,25 @@ interface PastFights{
 }
 interface Fighter{
     nickname: string | null;
+    record: string | null;
+        
     height: number | null;
+    weight: number | null;
     reach: number | null;
-    //More info
+    stance: number | null;
+    dob: string | null; 
+    
 
     pastFightData: PastFights[];
 }
 
 function FighterProfiles(){
+    const [selectedValue, setSelectedValue] = useState("");
+
     const cutoff = 3
     const [inFight, setInFight] = useState<Fighter>()
     const fighterNick = inFight?.nickname
+    const fighterRec = inFight?.record
 
     if(inFight){
         const fighterValues = Object.values(inFight);
@@ -29,16 +37,14 @@ function FighterProfiles(){
     }
     const fighterValues = Object.values(inFight ?? {});
     const fighterKeys = Object.keys(inFight ?? {}) as (keyof Fighter)[];
-    const fighterArray = Object.entries(inFight ?? {}).slice(1,-1);
+    const fighterArray = Object.entries(inFight ?? {}).slice(2,-1);
     
 
 
 
     const pastFight = inFight?.pastFightData.slice(0,cutoff)
     
-
-
-    const [selectedValue, setSelectedValue] = useState("");
+    
     return (
         <div className='FighterProfilesMain'>
             <div className='ProfileBackground'>
@@ -50,17 +56,17 @@ function FighterProfiles(){
                     <div className='ImageNicknameContainer'>
                         <div className='fighterImageContainer'>
                             {/* <img className='fighterImage' src={ `NoFighter.png`}></img> */}
-                            <img className='fighterImage' src={ `DownloadedImages/${selectedValue}.png`}></img>
+                            <img className='fighterImage' src={ selectedValue && (selectedValue !== "--No Selection--") ? `DownloadedImages/${selectedValue}.png` : "NoFighter.png"} alt={"NoFighter.png"}></img>
                         </div>
                         <div className='nicknameContainer'>
-                            <p>{fighterNick ?? "Funny Name"}</p>
+                            <p>{fighterNick ?? "Funny Name"}{"\n"}{fighterRec?.split(" ")[0]}</p>
                         </div>
                     </div>
                     <div className='ContentContainer'>
                         <div className='StatsContainer'>
                             {fighterArray?.map(([key, value]) => (
                                 <div className='SingularStat'>
-                                    <p>{key}{": "}{value || "None"}</p>
+                                    <p><b>{key.toUpperCase()}{":\n"}</b>{value || "None"}</p>
                                 </div>
                             ))}
                         </div>
@@ -78,7 +84,7 @@ function FighterProfiles(){
                             </div>
                             <div className='DataContainer'>
                                 {pastFight?.map((item) => (
-                                    <div className='SingleFightContainer'>
+                                    <div className='SingleFightContainer' style={{backgroundColor: (item.outcome == 'W') ? 'green' : 'red', opacity: 0.5}}>
                                         <div className='DateData'>
                                             <p>{item.date}</p>
                                         </div>

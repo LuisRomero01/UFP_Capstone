@@ -30,8 +30,15 @@ class PastFight(BaseModel):
 
 class ProfileInfo(BaseModel):
     nickname: str | None
+    record: str
+        
     height: int | None
+    weight: int | None
     reach: int  | None
+    stance: str | None
+    dob: str | None 
+    
+    
     
     
     pastFightData: List[PastFight]

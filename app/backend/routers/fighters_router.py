@@ -36,8 +36,12 @@ def profiles(fighters: str, db: Session = Depends(get_db)):
     
     return ProfileInfo(
         nickname=stats.nickname,
+        record=stats.record,
         height=stats.height,
+        weight=stats.weight,
         reach=stats.reach,
+        stance=stats.stance,
+        dob=str(stats.dob),
         pastFightData=stringedDates
     )
 

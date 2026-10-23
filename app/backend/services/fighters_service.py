@@ -27,8 +27,12 @@ def get_rankings(db: Session, division: str):
 def get_profile(db: Session, fighter: str):
     firstHalf =  db.query(
         Fighters.nickname,
+        Fighters.record,
         Fighters.height,
-        Fighters.reach
+        Fighters.weight,
+        Fighters.reach,
+        Fighters.stance,
+        Fighters.dob
     ).filter(Fighters.name == fighter).all()
 
     pastFights = db.query(
