@@ -107,12 +107,17 @@
 .restSide{
     width: 50%;
     height: 100%;
-    display: flex;
+    /* display: flex; */
     border: 2px solid red;
+}
+.SingleRow{
+    height: auto;
+    display: flex;
+    border:2px solid white;
 }
 .RankSide, .NameSide, .RecordSide {
     height: 100%;
-    border:2px solid white;
+    /* border:2px solid white; */
 }
 .RankSide{
     width: 20%;

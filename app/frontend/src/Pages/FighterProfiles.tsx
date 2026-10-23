@@ -20,7 +20,20 @@ interface Fighter{
 function FighterProfiles(){
     const cutoff = 3
     const [inFight, setInFight] = useState<Fighter>()
-    const fighterData = inFight
+    const fighterNick = inFight?.nickname
+
+    if(inFight){
+        const fighterValues = Object.values(inFight);
+        const fighterKeys = Object.keys(inFight) as (keyof Fighter)[];
+        
+    }
+    const fighterValues = Object.values(inFight ?? {});
+    const fighterKeys = Object.keys(inFight ?? {}) as (keyof Fighter)[];
+    const fighterArray = Object.entries(inFight ?? {}).slice(1,-1);
+    
+
+
+
     const pastFight = inFight?.pastFightData.slice(0,cutoff)
     
 
@@ -36,15 +49,20 @@ function FighterProfiles(){
 
                     <div className='ImageNicknameContainer'>
                         <div className='fighterImageContainer'>
-                            <img className='fighterImage' src={ `DownloadedImages/${selectedValue}.png` ? `DownloadedImages/${selectedValue}.png`: "NoFighter.png"}></img>
+                            {/* <img className='fighterImage' src={ `NoFighter.png`}></img> */}
+                            <img className='fighterImage' src={ `DownloadedImages/${selectedValue}.png`}></img>
                         </div>
                         <div className='nicknameContainer'>
-                            <p>{fighterData?.nickname || "Funny Name"}</p>
+                            <p>{fighterNick ?? "Funny Name"}</p>
                         </div>
                     </div>
                     <div className='ContentContainer'>
                         <div className='StatsContainer'>
-                            
+                            {fighterArray?.map(([key, value]) => (
+                                <div className='SingularStat'>
+                                    <p>{key}{": "}{value || "None"}</p>
+                                </div>
+                            ))}
                         </div>
                         <div className='PastFightContainer'>
                             <div className='HeaderContainer'>

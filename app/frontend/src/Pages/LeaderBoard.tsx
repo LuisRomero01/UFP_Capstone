@@ -56,21 +56,19 @@ function LeaderBoard(){
                     </div>
                 </div>
                 <div className='restSide'>
-                    <div className='RankSide'>
-                        {tempFighters.map((item) => (
-                            <p>{item.rank}</p>
-                        ))}
-                    </div>
-                    <div className='NameSide'>
-                        {tempFighters.map((item) => (
-                            <p>{item.name}</p>
-                        ))}
-                    </div>
-                    <div className='RecordSide'>
-                        {tempFighters.map((item) => (
-                            <p>{item.record.split(" ")[0]}</p>
-                        ))}
-                    </div>
+                    {tempFighters.map((item) => (
+                        <div className='SingleRow'>
+                            <div className='RankSide'>
+                                <p>{item.rank}</p>
+                            </div>
+                            <div className='NameSide'>
+                                <p>{item.name}</p>
+                            </div>
+                            <div className='RecordSide'>
+                                <p>{item.record.split(" ")[0]}</p>
+                            </div>
+                        </div>
+                    ))}
                 </div>
             </div>
             <Footer />
