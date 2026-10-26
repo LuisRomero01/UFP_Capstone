@@ -73,28 +73,39 @@ CREATE TABLE "fighter_details" (
   "reach" int,
   "stance" varchar(20),
   "dob" date,
-  "last_fight_date" date,
-  "career_minutes" int,
-  "career_fights" int, 
-  "career_wins" int,
-  "career_losses" int,
-  "career_ko_wins" int,
-  "career_sub_wins" int,
-  "career_dec_wins" int, 
-  "career_ko_losses" int, 
-  "career_sub_losses" int, 
-  "career_title_fights" int, 
-  "career_win_pct" int, 
-  "slpm" int,
-  "sapm" int,
-  "str_acc" int, 
-  "str_def" int, 
-  "td_avg" int, 
-  "td_acc" int, 
-  "td_def" int, 
-  "sub_avg" int, 
-  "kd_avg" int, 
-  "ctrl_pct" int
+  "pre_fights" int,
+  "pre_wins" int,
+  "pre_losses" int,
+  "pre_ko_wins" int,
+  "pre_sub_wins" int, 
+  "pre_dec_wins" int, 
+  "pre_ko_losses" int, 
+  "pre_sub_losses" int, 
+  "pre_title_fights" int, 
+  "pre_win_pct" int, 
+  "pre_streak" int, 
+  "pre_slpm" int, 
+  "pre_sapm" int, 
+  "pre_str_acc" int, 
+  "pre_str_def" int, 
+  "pre_td_avg" int, 
+  "pre_td_acc" int, 
+  "pre_td_def" int, 
+  "pre_sub_avg" int, 
+  "pre_kd_avg" int,
+  "pre_ctrl_pct" int, 
+  "pre_head_share" int, 
+  "pre_body_share" int, 
+  "pre_leg_share" int,
+  "pre_distance_share" int, 
+  "pre_clinch_share" int, 
+  "pre_ground_share" int, 
+  "pre_avg_fight_min" int,
+  "pre_avg_rounds" int, 
+  "pre_last3_win_pct" int, 
+  "pre_last3_slpm" int, 
+  "last_fight_date" date, 
+  "womens" int
 );
 
 CREATE TABLE "round_details" (
@@ -200,11 +211,11 @@ with engine.connect() as connection:
     fighterTott_df['reach'] = [row if pd.isna(row) else int(row.replace('"','')) for row in fighterTott_df['reach']]
     fighterComb_df = pd.merge(profile_df, fighterTott_df, on='name', how='inner')
     """
-        ufc_fighter_profiles
+        ufc_fighter_snapshots (Curr stats of ufc fighters, to get, run )
     """
-    dsPath='../Data/CombDB/ufc_fighter_profiles.csv'
+    dsPath='../Data/CombDB/ufc_fighter_snapshots.csv'
     fighter_prof_df = pd.read_csv(dsPath)
-    fighter_prof_df = fighter_prof_df.drop(columns=['fighter_url', 'NICKNAME', 'height_in', 'weight_lbs', 'reach_in', 'stance', 'dob'])
+    fighter_prof_df = fighter_prof_df.drop(columns=['fighter_url', 'height_in', 'weight_lbs', 'reach_in', 'dob'])
     fighter_prof_df = fighter_prof_df.replace({np.nan: None})
     fighterComb_df = pd.merge(fighterComb_df, fighter_prof_df, on='name', how='inner')
     
