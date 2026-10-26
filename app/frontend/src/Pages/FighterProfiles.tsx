@@ -12,10 +12,10 @@ interface Fighter{
     nickname: string | null;
     record: string | null;
         
-    height: number | null;
-    weight: number | null;
+    height: string | null;
+    weight: string | null;
     reach: number | null;
-    stance: number | null;
+    stance: string | null;
     dob: string | null; 
     
 
@@ -27,6 +27,7 @@ function FighterProfiles(){
 
     const cutoff = 3
     const [inFight, setInFight] = useState<Fighter>()
+    
     const fighterNick = inFight?.nickname
     const fighterRec = inFight?.record
 
@@ -43,6 +44,7 @@ function FighterProfiles(){
 
 
     const pastFight = inFight?.pastFightData.slice(0,cutoff)
+    
     
     
     return (

@@ -9,11 +9,11 @@
     text-shadow: none;
     /* border: 2px solid red; */
 
-
 }
 /* Changes the actual button*/
 .BasicDropdown button {
     background-color: gray !important;
+    border-color: black !important;
 }
 /* Changes the button when hovering on it*/
 .BasicDropdown:hover button,

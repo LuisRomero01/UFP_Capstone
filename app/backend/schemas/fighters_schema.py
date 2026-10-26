@@ -32,8 +32,8 @@ class ProfileInfo(BaseModel):
     nickname: str | None
     record: str
         
-    height: int | None
-    weight: int | None
+    height: str | None
+    weight: str | None
     reach: int  | None
     stance: str | None
     dob: str | None 

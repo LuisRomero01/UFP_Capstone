@@ -32,13 +32,25 @@ def profiles(fighters: str, db: Session = Depends(get_db)):
         ) for row in pastFights
     ]
     
+    if(stats.height != None):
+        feet, inches = divmod(stats.height, 12)
+        
+        filteredHeight = f"{feet}'{inches}\""
+    else:
+        filteredHeight = None
+    if(stats.weight != None):
+        filteredWeight = f"{stats.weight}lbs"
+    else:
+        filteredWeight = None
     
+    
+        
     
     return ProfileInfo(
         nickname=stats.nickname,
         record=stats.record,
-        height=stats.height,
-        weight=stats.weight,
+        height=(filteredHeight),
+        weight=(filteredWeight),
         reach=stats.reach,
         stance=stats.stance,
         dob=str(stats.dob),
