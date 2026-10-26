@@ -1,9 +1,10 @@
 from fastapi import APIRouter, Depends 
 from sqlalchemy.orm import Session
+import urllib.parse
 
 from backend.dependencies import get_db
-from backend.services.fighters_service import get_all_fighters, get_rankings, get_fighter_names, get_division_names
-from backend.schemas.fighters_schema import FighterInfo, RankingInfo
+from backend.services.fighters_service import get_all_fighters, get_rankings, get_fighter_names, get_division_names,get_profile
+from backend.schemas.fighters_schema import FighterInfo, RankingInfo, ProfileInfo, PastFight
 
 router = APIRouter()
 @router.get("/fighters", response_model=list[FighterInfo])
@@ -14,6 +15,47 @@ def fighters(db: Session = Depends(get_db)):
 @router.get("/fighters/rankings/{division}", response_model=list[RankingInfo])
 def rankings(division: str, db: Session = Depends(get_db)):
     return get_rankings(db, division)
+
+@router.get("/fighters/profiles/{fighters}", response_model=ProfileInfo)
+def profiles(fighters: str, db: Session = Depends(get_db)):
+    simpleFighter = urllib.parse.unquote(fighters)
+    firstHalf , pastFights = get_profile(db, simpleFighter)
+    
+    stats = firstHalf[0]
+    
+    stringedDates = [ 
+        PastFight(
+            date = str(row.date),
+            bout = row.bout,
+            # outcome = row.bout.split("vs.")[0].strip() if row.outcome == 'W' else row.bout.split("vs.")[1].strip()
+            outcome = row.outcome if row.bout.split("vs.")[0].strip() == simpleFighter else 'L' if row.outcome == 'W' else 'W'
+        ) for row in pastFights
+    ]
+    
+    if(stats.height != None):
+        feet, inches = divmod(stats.height, 12)
+        
+        filteredHeight = f"{feet}'{inches}\""
+    else:
+        filteredHeight = None
+    if(stats.weight != None):
+        filteredWeight = f"{stats.weight}lbs"
+    else:
+        filteredWeight = None
+    
+    
+        
+    
+    return ProfileInfo(
+        nickname=stats.nickname,
+        record=stats.record,
+        height=(filteredHeight),
+        weight=(filteredWeight),
+        reach=stats.reach,
+        stance=stats.stance,
+        dob=str(stats.dob),
+        pastFightData=stringedDates
+    )
 
 @router.get("/fighters/names", response_model=list[str])
 def fighters(db: Session = Depends(get_db)) -> list[str]:

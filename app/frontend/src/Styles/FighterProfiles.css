@@ -3,4 +3,149 @@
     border: 2px solid red;
     width: 100%;
     height: 100%;
+    gap: 10;
+    color: white;
+}
+
+.ProfileBackground{
+    height: 80%;
+    width: 100%;
+    border: 2px solid blue;
+}
+
+
+.FighterSearch,
+.FighterInfo{
+    margin-top: 1%;
+    margin-left: 1%;
+    width: 98%;
+    border: 2px solid teal;
+}
+
+.FighterSearch{
+    height: 10%;
+
+}
+.FighterInfo{
+    height: 85%;
+    display: flex;
+    align-items: center;
+    align-content: center;
+}
+
+
+.ImageNicknameContainer,
+.ContentContainer{
+    height: 98%;
+    margin-top: 1%;
+    margin-bottom: 1%;
+    border: 2px solid yellow;
+
+}
+
+.ImageNicknameContainer{
+    width: 39%;
+    margin-left: 1%;
+}
+.fighterImageContainer,
+.nicknameContainer{
+    width: 100%;
+    border: 2px solid red;
+}
+
+.fighterImageContainer{
+    height: 90%;
+    width: 90%;
+    margin-left: 5%;
+    display: flex;
+    align-items: center;
+}
+.fighterImage{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background-color: lightslategray;
+    /* border: 2px solid white; */
+    box-shadow: 0px 4px 10px rgb(0 0 0 / 100%);
+}
+.nicknameContainer{
+    height: 10%;
+
+}
+
+.ContentContainer{
+    width: 59%;
+}
+.StatsContainer,
+.PastFightContainer{
+    width: 100%;
+    
+    border: 2px solid red;
+}
+
+
+.StatsContainer{
+    height: 60%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    align-content: space-evenly;
+    gap: 1%;
+}
+.SingularStat{
+    height: 25%;
+    width: 25%;
+    justify-content: center;
+    align-content: center;
+    background: gray;
+    border: 2px solid white;
+}
+
+
+.PastFightContainer{
+    height:40%
+}
+
+.HeaderContainer{
+    border: 2px solid blue;
+    height: 20%;
+    display: flex;
+    
+}
+.DateHeader,
+.BoutHeader,
+.OutcomeHeader{
+    height: 100%;
+    border: 2px solid white;
+}
+
+.DataContainer{
+    border: 2px solid blue;
+    height: 80%;
+    
+    /* display: flex; */
+}
+.SingleFightContainer{
+    height: auto;
+    display: flex;
+    border: 2px solid white;
+}
+.DateData,
+.BoutData,
+.OutcomeData{
+    height: 100%;
+}
+
+.DateHeader,
+.DateData{
+    width: 30%;
+}
+.BoutHeader,
+.BoutData{
+    width: 50%;
+}
+.OutcomeHeader,
+.OutcomeData{
+    width: 20%;
 }

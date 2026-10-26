@@ -1,6 +1,6 @@
 from sqlalchemy import String, Integer, func
 from sqlalchemy.orm import Session
-from backend.models.fighters_model import Fighters, Rankings
+from backend.models.fighters_model import Fighters, Rankings, Events, Matches, Rounds
 
 # Returns all fighters
 def get_all_fighters(db: Session):
@@ -22,6 +22,32 @@ def get_rankings(db: Session, division: str):
         .order_by(Rankings.rank)
         .all()
     )
+    
+# Returns All Needed Data for the Profile
+def get_profile(db: Session, fighter: str):
+    firstHalf =  db.query(
+        Fighters.nickname,
+        Fighters.record,
+        Fighters.height,
+        Fighters.weight,
+        Fighters.reach,
+        Fighters.stance,
+        Fighters.dob
+    ).filter(Fighters.name == fighter).all()
+
+    pastFights = db.query(
+        Events.date,
+        Matches.bout,
+        Matches.outcome
+    ).select_from(Fighters
+    ).distinct(
+    ).join(Rounds, Fighters.id == Rounds.fighter_id
+    ).join(Matches, Matches.id == Rounds.match_id
+    ).join(Events, Matches.event_id == Events.id
+    ).filter((Fighters.name == fighter)
+    ).order_by(Events.date.desc()).all()
+    
+    return firstHalf, pastFights
 
 # Returns the names of all fighters
 def get_fighter_names(db: Session) -> list[str]:
@@ -34,3 +60,4 @@ def get_division_names(db: Session) -> list[str]:
     
     qdb = db.query(Rankings.division).distinct().order_by(Rankings.division)
     return db.scalars(qdb).all()
+
