@@ -105,19 +105,19 @@ function Predictor(){
                 
                     <div className='GraphContainer'>
                         <div className='PercentContainters'>
-                            <div className='FighterAPercentContainer'><h1>{prediction ? `${(prediction.fighter_a_prob * 100).toFixed(2)}%`: "--"}</h1></div>
+                            <div className='FighterAPercentContainer'><h1>{prediction ? `${(prediction.fighter_a_prob * 100).toFixed(2)}%`: noSelection}</h1></div>
 
-                            <div className='FighterBPercentContainer'><h1>{prediction ? `${(prediction.fighter_b_prob * 100).toFixed(2)}%`: "--"}</h1></div>
+                            <div className='FighterBPercentContainer'><h1>{prediction ? `${(prediction.fighter_b_prob * 100).toFixed(2)}%`: noSelection}</h1></div>
                         </div>
                         <div className='GraphImage'>
                             <div className = 'ResultsBar'>
                                 <div className='FighterABar' 
                                     style={{
-                                        width : `${prediction ? `${(prediction.fighter_a_prob * 100)}%` : "0%"}`
+                                        width : `${prediction ? `${(prediction.fighter_a_prob * 100)}%` : "50%"}`
                                         }}></div> 
                                 <div className='FighterBBar'
                                     style={{
-                                        width : `${prediction ? `${(prediction.fighter_b_prob * 100)}%` : "0%"}`
+                                        width : `${prediction ? `${(prediction.fighter_b_prob * 100)}%` : "50%"}`
                                     }}></div>
                             </div>
                         </div>
