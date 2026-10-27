@@ -12,6 +12,8 @@ function Predictor(){
 
 
 
+
+
     //Doesnt current do anything will need to make its use state an interface that gets queries
     const [inFight, setInFight] = useState<void>()
 
@@ -54,8 +56,9 @@ function Predictor(){
                     <div className='FighterBoxA'>
                         {/* <p>fighterBoxA</p> */}
                         <div className='FighterAImageContainer'>
-                            <img className='FighterImageA' src='JonJones.jpeg'></img> 
+                            <img className='FighterImageA' src={ fighterA !== noSelection ? `DownloadedImages/${fighterA}.png` : 'NoFighter.png'}></img> 
                             {/* src='JonJones.jpeg' */}
+                            
                         </div>    
                         
                         <div className='SelectorContainer'>
@@ -81,7 +84,7 @@ function Predictor(){
                     <div className='FighterBoxB'>
                         {/*<p>fighterBoxB</p>*/}
                         <div className='FighterBImageContainer'>
-                            <img className='FighterImageB' src='TomAspinall.jpeg'></img>
+                            <img className='FighterImageB' src={ fighterB !== noSelection ? `DownloadedImages/${fighterB}.png` : 'NoFighter.png'}></img>
                         </div>
 
                         <div className='SelectorContainer'>
