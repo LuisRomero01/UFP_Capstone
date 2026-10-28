@@ -10,13 +10,21 @@ from backend.models.predict_model import FighterDetails
 
 
 PATH_TO_ROOT = Path(__file__).resolve().parents[3]
-MODEL_PATH = PATH_TO_ROOT / "ML_Process" / "rf_Winner_model.pkl"
+WINNER_MODEL_PATH = PATH_TO_ROOT / "ML_Process" / "rf_Winner_model.pkl"
+METHOD_MODEL_PATH = PATH_TO_ROOT / "ML_Process" / "rf_Method_model.pkl"
 
 #Load the model into mem
 @lru_cache 
-def get_model():
-    with open(MODEL_PATH, "rb") as f:
+def get_winner_model():
+    with open(WINNER_MODEL_PATH, "rb") as f:
         return pickle.load(f)
+
+
+# @lru_cache
+# def get_method_model():
+#     with open(METHOD_MODEL_PATH, "rb") as f:
+#         return pickle.load(f)
+
 
 def get_ids(db: Session, fighter_name: str):
     return (
@@ -44,8 +52,8 @@ def fighter_vals(row) -> dict:
 
 #Build models inputs
 #Need to build diff in age, hegiht, wieght, avg_sig str, avg_sig_str_pct
-def build_features(fighter_a: dict, fighter_b:dict) -> pd.DataFrame:
-    model = get_model()
+def winner_build_features(fighter_a: dict, fighter_b:dict) -> pd.DataFrame:
+    model = get_winner_model()
     feats = {}
 
     feats['diff_height_in'] = fighter_a['height'] - fighter_b['height']
@@ -90,9 +98,19 @@ def build_features(fighter_a: dict, fighter_b:dict) -> pd.DataFrame:
     return X.fillna(0)
 
 
+# def build_features(fighter_a: dict, fighter_b:dict) -> pd.DataFrame:
+#     model = get_method_model()
+#     feats = {}
+
+#     # Build feats for method model
+
+#     X = pd.DataFrame([feats])[model.feature_names_in_].astype(float)
+#     return X.fillna(0)
+
+
 
 def predict_fight(fighter_a, fighter_b) -> float:
-    model = get_model()
+    model = get_winner_model()
     a = fighter_vals(fighter_a)
     b = fighter_vals(fighter_b)
 
@@ -100,4 +118,15 @@ def predict_fight(fighter_a, fighter_b) -> float:
     prob_a_swapped = model.predict_proba(build_features(b,a))[0,1]
 
     return float((prob_a + (1 - prob_a_swapped)) / 2)
+
+
+# def get_method(db , fighter_a, fighter_b, winner_id) -> int:
+#     # model = get_method_model()
+
+#     # a = fighter_vals(fighter_a)
+#     # b = fighter_vals(fighter_b)
+
+#     # winner = db.get(FighterDetails, winner_id)
+
+#     return 1
 

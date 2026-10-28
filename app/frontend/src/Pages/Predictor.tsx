@@ -25,6 +25,7 @@ function Predictor(){
         winner: string
         fighter_a_prob: number
         fighter_b_prob: number
+        method: number
     }
 
     const [prediction, setPrediction] = useState<PredictionResult | null>(null)
