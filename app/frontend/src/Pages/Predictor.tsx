@@ -25,7 +25,7 @@ function Predictor(){
         winner: string
         fighter_a_prob: number
         fighter_b_prob: number
-        method: number
+        method: string
     }
 
     const [prediction, setPrediction] = useState<PredictionResult | null>(null)
@@ -129,7 +129,7 @@ function Predictor(){
                     </div>
                     <div className='StatSummaryContainer'>
                         <div className='PredictedWinnerContainer'><h1>{prediction ? prediction.winner: "---"}</h1></div>
-                        <div className='MethodContainer'><h1>Method</h1></div>
+                        <div className='MethodContainer'><h1>{prediction ? prediction.method : "---"}</h1></div>
                         <div className='ConfidenceScoreContainer'><h1>Confidence Score</h1></div>
                     </div>
                 </div>

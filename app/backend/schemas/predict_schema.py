@@ -11,4 +11,5 @@ class PredictResponse(BaseModel):
         winner: str
         fighter_a_prob: float
         fighter_b_prob: float
+        method: str
 

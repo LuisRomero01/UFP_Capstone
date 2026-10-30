@@ -20,10 +20,10 @@ def get_winner_model():
         return pickle.load(f)
 
 
-# @lru_cache
-# def get_method_model():
-#     with open(METHOD_MODEL_PATH, "rb") as f:
-#         return pickle.load(f)
+@lru_cache
+def get_method_model():
+    with open(METHOD_MODEL_PATH, "rb") as f:
+        return pickle.load(f)
 
 
 def get_ids(db: Session, fighter_name: str):
@@ -98,14 +98,117 @@ def winner_build_features(fighter_a: dict, fighter_b:dict) -> pd.DataFrame:
     return X.fillna(0)
 
 
-# def build_features(fighter_a: dict, fighter_b:dict) -> pd.DataFrame:
-#     model = get_method_model()
-#     feats = {}
+def method_build_features(fighter_a: dict, fighter_b:dict) -> pd.DataFrame:
+    model = get_method_model()
+    feats = {}
 
-#     # Build feats for method model
+    # Build feats for method model
 
-#     X = pd.DataFrame([feats])[model.feature_names_in_].astype(float)
-#     return X.fillna(0)
+    # feats['womens'] = fighter_a['womens'] & fighter_b['womens']
+    feats['a_pre_fights'] = fighter_a['pre_fights']
+    feats['a_pre_ko_wins'] = fighter_a['pre_ko_wins']
+    feats['a_pre_sub_wins'] = fighter_a['pre_sub_wins']
+    feats['a_pre_dec_wins'] = fighter_a['pre_dec_wins']
+    feats['a_pre_ko_losses'] = fighter_a['pre_ko_losses']
+    feats['a_pre_sub_losses'] = fighter_a['pre_sub_losses']
+    feats['a_pre_title_fights'] = fighter_a['pre_sub_losses']
+    feats['a_pre_win_pct'] = fighter_a['pre_win_pct']
+    feats['a_pre_slpm'] = fighter_a['pre_slpm']
+    feats['a_pre_sapm'] = fighter_a['pre_sapm']
+    feats['a_pre_str_acc'] = fighter_a['pre_str_acc']
+    feats['a_pre_str_def'] = fighter_a['pre_str_def']
+    feats['a_pre_td_avg'] = fighter_a['pre_td_avg']
+    feats['a_pre_td_acc'] = fighter_a['pre_td_acc']
+    feats['a_pre_td_def'] = fighter_a['pre_td_def']
+    feats['a_pre_sub_avg'] = fighter_a['pre_sub_avg']
+    feats['a_pre_kd_avg'] = fighter_a['pre_kd_avg']
+    feats['a_pre_ctrl_pct'] = fighter_a['pre_ctrl_pct']
+    feats['a_pre_head_share'] = fighter_a['pre_head_share']
+    feats['a_pre_body_share'] = fighter_a['pre_body_share']
+    feats['a_pre_leg_share'] = fighter_a['pre_leg_share']
+    feats['a_pre_distance_share'] = fighter_a['pre_distance_share']
+    feats['a_pre_clinch_share'] = fighter_a['pre_clinch_share']
+    feats['a_pre_ground_share'] = fighter_a['pre_ground_share']
+    feats['a_pre_avg_fight_min'] = fighter_a['pre_avg_fight_min']
+    feats['a_pre_avg_rounds'] = fighter_a['pre_avg_rounds']
+
+    feats['b_pre_fights'] = fighter_b['pre_fights']
+    feats['b_pre_ko_wins'] = fighter_b['pre_ko_wins']
+    feats['b_pre_sub_wins'] = fighter_b['pre_sub_wins']
+    feats['b_pre_dec_wins'] = fighter_b['pre_dec_wins']
+    feats['b_pre_ko_losses'] = fighter_b['pre_ko_losses']
+    feats['b_pre_sub_losses'] = fighter_b['pre_sub_losses']
+    feats['b_pre_title_fights'] = fighter_b['pre_sub_losses']
+    feats['b_pre_win_pct'] = fighter_b['pre_win_pct']
+    feats['b_pre_slpm'] = fighter_b['pre_slpm']
+    feats['b_pre_sapm'] = fighter_b['pre_sapm']
+    feats['b_pre_str_acc'] = fighter_b['pre_str_acc']
+    feats['b_pre_str_def'] = fighter_b['pre_str_def']
+    feats['b_pre_td_avg'] = fighter_b['pre_td_avg']
+    feats['b_pre_td_acc'] = fighter_b['pre_td_acc']
+    feats['b_pre_td_def'] = fighter_b['pre_td_def']
+    feats['b_pre_sub_avg'] = fighter_b['pre_sub_avg']
+    feats['b_pre_kd_avg'] = fighter_b['pre_kd_avg']
+    feats['b_pre_ctrl_pct'] = fighter_b['pre_ctrl_pct']
+    feats['b_pre_head_share'] = fighter_b['pre_head_share']
+    feats['b_pre_body_share'] = fighter_b['pre_body_share']
+    feats['b_pre_leg_share'] = fighter_b['pre_leg_share']
+    feats['b_pre_distance_share'] = fighter_b['pre_distance_share']
+    feats['b_pre_clinch_share'] = fighter_b['pre_clinch_share']
+    feats['b_pre_ground_share'] = fighter_b['pre_ground_share']
+    feats['b_pre_avg_fight_min'] = fighter_b['pre_avg_fight_min']
+    feats['b_pre_avg_rounds'] = fighter_b['pre_avg_rounds']
+
+    if ((fighter_a['pre_wins'] == 0) & (fighter_a['pre_losses'] == 0)) & ((fighter_b['pre_wins'] == 0) & (fighter_b['pre_losses'] == 0)):
+        feats['ab_debut_fight'] = 1
+    else: 
+        feats['ab_debut_fight'] = 0
+
+
+    if fighter_a['stance'] == 'Orthodox':
+        feats['a_stance_Orthodox'] = 1
+        feats['a_stance_Switch'] = 0
+        feats['a_stance_Southpaw'] = 0
+        feats['a_stance_Open Stance'] = 0
+    elif fighter_a['stance'] == 'Switch':
+        feats['a_stance_Orthodox'] = 0
+        feats['a_stance_Switch'] = 1
+        feats['a_stance_Southpaw'] = 0
+        feats['a_stance_Open Stance'] = 0
+    elif fighter_a['stance'] == 'Southpaw':
+        feats['a_stance_Orthodox'] = 0
+        feats['a_stance_Switch'] = 0
+        feats['a_stance_Southpaw'] = 1
+        feats['a_stance_Open Stance'] = 0
+    else:
+        feats['a_stance_Orthodox'] = 0
+        feats['a_stance_Switch'] = 0
+        feats['a_stance_Southpaw'] = 0
+        feats['a_stance_Open Stance'] = 1
+
+    if fighter_b['stance'] == 'Orthodox':
+            feats['b_stance_Orthodox'] = 1
+            feats['b_stance_Switch'] = 0
+            feats['b_stance_Southpaw'] = 0
+            feats['b_stance_Open Stance'] = 0
+    elif fighter_b['stance'] == 'Switch':
+            feats['b_stance_Orthodox'] = 0
+            feats['b_stance_Switch'] = 1
+            feats['b_stance_Southpaw'] = 0
+            feats['b_stance_Open Stance'] = 0
+    elif fighter_b['stance'] == 'Southpaw':
+            feats['b_stance_Orthodox'] = 0
+            feats['b_stance_Switch'] = 0
+            feats['b_stance_Southpaw'] = 1
+            feats['b_stance_Open Stance'] = 0
+    else:
+            feats['b_stance_Orthodox'] = 0
+            feats['b_stance_Switch'] = 0
+            feats['b_stance_Southpaw'] = 0
+            feats['b_stance_Open Stance'] = 1
+    
+    X = pd.DataFrame([feats])[model.feature_names_in_].astype(float)
+    return X.fillna(0)
 
 
 
@@ -114,19 +217,30 @@ def predict_fight(fighter_a, fighter_b) -> float:
     a = fighter_vals(fighter_a)
     b = fighter_vals(fighter_b)
 
-    prob_a = model.predict_proba(build_features(a,b))[0,1]
-    prob_a_swapped = model.predict_proba(build_features(b,a))[0,1]
+    prob_a = model.predict_proba(winner_build_features(a,b))[0,1]
+    prob_a_swapped = model.predict_proba(winner_build_features(b,a))[0,1]
 
     return float((prob_a + (1 - prob_a_swapped)) / 2)
 
 
-# def get_method(db , fighter_a, fighter_b, winner_id) -> int:
-#     # model = get_method_model()
+def get_method(fighter_a, fighter_b) -> str:
+    model = get_method_model()
 
-#     # a = fighter_vals(fighter_a)
-#     # b = fighter_vals(fighter_b)
+    a = fighter_vals(fighter_a)
+    b = fighter_vals(fighter_b)
 
-#     # winner = db.get(FighterDetails, winner_id)
+    feats = method_build_features(a, b)
 
-#     return 1
+    predicted_meth = model.predict(feats)
+
+    meth = 'None'
+
+    if predicted_meth == 0:
+         meth = 'Decision'
+    elif predicted_meth == 1:
+         meth = 'KO/TKO'
+    else:
+         meth = 'Submission'
+
+    return meth
 

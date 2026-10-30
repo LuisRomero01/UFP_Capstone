@@ -22,7 +22,7 @@ def predict(req: PredictRequest, db: Session = Depends(get_db)):
 
     win = db.get(FighterDetails, winner_id)
 
-    meth = get_method(db, fighterA, fighterB, winner_id)
+    meth = get_method(fighterA, fighterB)
 
 
     return PredictResponse(winner=win.name, fighter_a_prob=prob_a, fighter_b_prob=(1-prob_a), method=meth)
