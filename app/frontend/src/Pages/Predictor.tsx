@@ -26,6 +26,8 @@ function Predictor(){
         fighter_a_prob: number
         fighter_b_prob: number
         method: string
+        winner_slpm: number
+        // fighter_b_slpm: number
     }
 
     const [prediction, setPrediction] = useState<PredictionResult | null>(null)
@@ -140,7 +142,14 @@ function Predictor(){
 
             <div className='StatsPredictionContainer'>
                 <div className='TopRowStats'>
-                    <div className='Box1'></div>
+                    <div className='Box1'>
+                     <div className='SLPM-title'>
+                        <h1 className='title'>SLPM</h1>
+                     </div>
+                     <div className='SLPM-value'>
+                        <h1 className='value'>{prediction ? (prediction.winner_slpm).toFixed(2)  : "0"}</h1>
+                     </div>
+                    </div>
                     <div className='Box2'></div>
                     <div className='Box3'></div>
                     <div className='Box4'></div>
