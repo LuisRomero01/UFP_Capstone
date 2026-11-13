@@ -349,11 +349,10 @@
 }
 
 .PredictedWinnerContainer,
-.MethodContainer,
-.ConfidenceScoreContainer{
+.MethodContainer{
     /* border: 2px solid red; */
     height: 80%;
-    width: 30%;
+    width: 50%;
 
     margin-left: 2%;
     margin-right: 2%;

@@ -3,6 +3,7 @@ import SimpleDropdown from "../Components/SimpleDropdown.tsx"
 import PredictButton from "../Components/SimpleButton.tsx"
 import Footer from '../Components/Footer.tsx'
 import { useState} from "react"
+import SLPMHistChart from '../Components/SLPM_histChart.tsx'
 
 
 function Predictor(){
@@ -27,7 +28,8 @@ function Predictor(){
         fighter_b_prob: number
         method: string
         winner_slpm: number
-        // fighter_b_slpm: number
+        fighter_a_slpm: number
+        fighter_b_slpm: number
     }
 
     const [prediction, setPrediction] = useState<PredictionResult | null>(null)
@@ -132,7 +134,6 @@ function Predictor(){
                     <div className='StatSummaryContainer'>
                         <div className='PredictedWinnerContainer'><h1>{prediction ? prediction.winner: "---"}</h1></div>
                         <div className='MethodContainer'><h1>{prediction ? prediction.method : "---"}</h1></div>
-                        <div className='ConfidenceScoreContainer'><h1>Confidence Score</h1></div>
                     </div>
                 </div>
 
@@ -160,7 +161,15 @@ function Predictor(){
 
                 <div className='ContentRow'>
                     <div className='GraphOneContainer'>
-                        <div className='GraphOneImage'></div>
+                        <div className='GraphOneImage'>
+                            <SLPMHistChart 
+                                title="Predicted SLPM"
+                                fighterA_name={fighterA}
+                                fighterB_name={fighterB}
+                                valueA={prediction ? prediction.fighter_a_slpm : null}
+                                valueB={prediction ? prediction.fighter_b_slpm : null}
+                            />      
+                        </div>
                     </div>
                     <div className='GraphTwoContainer'>
                         <div className='GraphTwoImage'></div>
