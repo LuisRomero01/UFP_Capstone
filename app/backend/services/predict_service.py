@@ -7,6 +7,12 @@ from sqlalchemy.orm import Session
 from functools import lru_cache
 from pathlib import Path
 from backend.models.predict_model import FighterDetails
+import io
+import matplotlib
+matplotlib.use("Agg")  # Required: Use non-GUI backend for servers
+import matplotlib.pyplot as plt
+from fastapi import Response
+
 
 
 PATH_TO_ROOT = Path(__file__).resolve().parents[3]
@@ -361,5 +367,28 @@ def get_slpm(fighter_a, fighter_b) -> float:
       slpm = model.predict(feats)
 
       return slpm[0]
+
+
+def get_slpm_plot(winner_slpm, loser_slpm): 
+    fig, ax = plt.subplot()
+    ax.hist(winner_slpm, bins=5, label='Winner SLPM', color='red')
+    ax.hist(loser_slpm, bins=5, label='Loser SLPM', color='blue')
+
+    ax.set_title("SLPM")
+    ax.set_xlabel("FighterA SLPM vs FighterB SLPM")
+    ax.set_ylabel("Strikes Landed per Minute")
+    ax.legend()
+
+    plt.tight_layout
+
+    buf = io.BytesIO()
+    fig.savefig(buf, format="png", bbox_inches="tight")
+    plt.close(fig)  # Free memory immediately
+    buf.seek(0)
+
+    return Response(content=buf.getvalue(), media_type="image/png")
+
+
+    
 
 

@@ -25,13 +25,14 @@ def predict(req: PredictRequest, db: Session = Depends(get_db)):
     meth = get_method(fighterA, fighterB)
     # fighter_a_slpm = get_slpm(fighterA, fighterB)
     # fighter_b_slpm = get_slpm(fighterB, fighterA)
+    a_slpm = get_slpm(fighterA, fighterB)
+    b_slpm = get_slpm(fighterB, fighterA)
+    win_slpm = a_slpm if winner_id == fighter_a_id else b_slpm
 
-    winner_dict = get_fighter_stats(db, winner_id)
-    loser_dict = fighterB if req.fighter_b != win.name else fighterA
+    return PredictResponse(winner=win.name, fighter_a_prob=prob_a, fighter_b_prob=(1-prob_a), method=meth, winner_slpm=win_slpm, fighter_a_slpm = a_slpm, fighter_b_slpm=b_slpm)
 
-    win_slpm =  get_slpm(winner_dict, loser_dict)
 
-    return PredictResponse(winner=win.name, fighter_a_prob=prob_a, fighter_b_prob=(1-prob_a), method=meth, winner_slpm=win_slpm)
+
 
 
     
