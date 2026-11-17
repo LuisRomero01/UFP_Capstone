@@ -5,7 +5,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi import FastAPI, HTTPException, Depends
 from pydantic import BaseModel
 from typing import List, Annotated 
-from backend.routers import fighters_router, predict_router
+from app.backend.routers import predict_router2
+from backend.routers import fighters_router
 
 
 """ 
@@ -41,7 +42,7 @@ class Fighters(BaseModel): #Allows a user to add said person to a list of Fighte
 
 app = FastAPI() #Creates the app itself
 app.include_router(fighters_router.router) #mounts db to app, commented out for example testing
-app.include_router(predict_router.router)
+app.include_router(predict_router2.router)
 
 #Defines endpoint(URL) for the frontend server
 origins = [

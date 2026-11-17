@@ -18,8 +18,8 @@ import joblib
 PATH_TO_ROOT = Path(__file__).resolve().parents[3]
 MODELS_DIR = PATH_TO_ROOT / "ML_Process" / "LSTM" / "Models"
 MODEL_PATH = MODELS_DIR / "model2.keras"
-SCALER_A_PATH = MODELS_DIR / "scaler_A.pkl"
-SCALER_B_PATH = MODELS_DIR / "scaler_B.pkl"
+SCALER_A_PATH = MODELS_DIR / "scalerA.pkl"
+SCALER_B_PATH = MODELS_DIR / "scalerB.pkl"
 FF_PATH = PATH_TO_ROOT / "Data" / "train_ff_set.csv"
 
 WINDOW_SIZE = 5
@@ -34,12 +34,16 @@ NUM_FEATURES = len(STAT_COLS)
 #load the model in 
 @lru_cache
 def get_model():
-    return tf.keras.models.load_models(MODEL_PATH, compile=False)
+    return tf.keras.models.load_model(MODEL_PATH, compile=False)
 
 #load the scalers in
 @lru_cache
-def get_scalers():
-    return joblib.load(SCALER_A_PATH), joblib.load(SCALER_B_PATH)
+def get_scaler_a():
+    return joblib.load(SCALER_A_PATH)
+
+@lru_cache
+def get_scaler_b():
+    return joblib.load(SCALER_B_PATH)
 
 #load the ff_df, can skip this if we include 
 @lru_cache
@@ -68,18 +72,28 @@ def get_last_num_fights(fighter_name: str, fight_date: pd.Timestamp) -> np.ndarr
 
     return np.flip(recent_fights, axis=0).copy()
 
+def scale_features(seq_a: np.ndarray, seq_b: np.ndarray) -> list[np.ndarray]:
+    scaler_a = get_scaler_a()
+    scaler_b = get_scaler_b()
+
+    a = scaler_a.transform(seq_a).reshape(1, WINDOW_SIZE, NUM_FEATURES)
+    b = scaler_b.transform(seq_b).reshape(1, WINDOW_SIZE, NUM_FEATURES)
+
+    return [a,b]
+
 
 def predict_fight(fighter_a, fighter_b) -> float:
-    a = fighter_vals(fighter_a)
-    b = fighter_vals(fighter_b)
-
-    #Scale using pipline
-    pipe = Pipeline(
-        'scaler', StandardScaler()
-    )
+    model = get_model()
+    fight_date = pd.Timestamp.today()
 
 
-    prob_a = MODEL.predict(build_features(a,b))[0,1]
-    prob_a_swapped = MODEL.predict_proba(build_features(b,a))[0,1]
+    seq_a = get_last_num_fights(fighter_a, fight_date)
+    seq_b = get_last_num_fights(fighter_b, fight_date)
 
-    return float((prob_a + (1 - prob_a_swapped)) / 2)
+    a_first = scale_features(seq_a, seq_b)
+    b_first = scale_features(seq_b, seq_a)
+    batch = [np.concatenate([a_first[0], b_first[0]]), np.concatenate([a_first[1], b_first[1]])]
+
+    probs = model.predict(batch, verbose=0).flatten()  
+    return float((probs[0] + (1 - probs[1])) / 2)
+
