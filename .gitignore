@@ -10,3 +10,5 @@ Db/*.csv
 Db/*.html
 app/frontend/public/DownloadedImages
 
+*.keras
+*.csv

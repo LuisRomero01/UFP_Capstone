@@ -103,9 +103,46 @@ def winner_build_features(fighter_a: dict, fighter_b:dict) -> pd.DataFrame:
     feats['diff_pre_avg_fight_min'] = fighter_a['pre_avg_fight_min'] - fighter_b['pre_avg_fight_min']
     feats['diff_Ape_index'] = (fighter_a['reach'] / fighter_a['height']) - (fighter_b['reach'] / fighter_b['height'])
 
+    if fighter_a['pre_wins'] == 0 and fighter_b['pre_wins'] == 0:
+        feats['diff_pre_ko_win_pct'] = 0
+        feats['diff_pre_sub_win_pct'] = 0
+        feats['diff_pre_dec_win_pct'] = 0
+    elif fighter_a['pre_wins'] == 0:
+        feats['diff_pre_ko_win_pct'] =(fighter_b['pre_ko_wins'] / fighter_b['pre_wins'])
+        feats['diff_pre_sub_win_pct'] = (fighter_b['pre_sub_wins'] / fighter_b['pre_wins'])
+        feats['diff_pre_dec_win_pct'] =((fighter_b['pre_wins'] - (fighter_b['pre_sub_wins'] + fighter_b['pre_ko_wins'])) / fighter_b['pre_wins'])
+    elif fighter_b['pre_wins'] == 0:
+        feats['diff_pre_ko_win_pct'] = (fighter_a['pre_ko_wins'] / fighter_a['pre_wins'])
+        feats['diff_pre_sub_win_pct'] = (fighter_a['pre_sub_wins'] / fighter_a['pre_wins'])
+        feats['diff_pre_dec_win_pct'] =((fighter_a['pre_wins'] - (fighter_a['pre_sub_wins'] + fighter_a['pre_ko_wins'])) / fighter_a['pre_wins'])
+    else:
+        feats['diff_pre_ko_win_pct'] = (fighter_a['pre_ko_wins'] / fighter_a['pre_wins']) - (fighter_b['pre_ko_wins'] / fighter_b['pre_wins'])
+        
+        feats['diff_pre_sub_win_pct'] = (fighter_a['pre_sub_wins'] / fighter_a['pre_wins']) - (fighter_b['pre_sub_wins'] / fighter_b['pre_wins'])
+
+        feats['diff_pre_dec_win_pct'] = ((fighter_a['pre_wins'] - (fighter_a['pre_sub_wins'] + fighter_a['pre_ko_wins'])) / fighter_a['pre_wins']) - ((fighter_b['pre_wins'] - (fighter_b['pre_sub_wins'] + fighter_b['pre_ko_wins'])) / fighter_b['pre_wins'])
+
+    if fighter_a['pre_losses'] == 0 and fighter_b['pre_losses'] == 0:
+        feats['diff_pre_ko_loss_pct'] = 0
+        feats['diff_pre_sub_loss_pct'] = 0
+        feats['diff_pre_dec_loss_pct'] = 0
+    elif fighter_a['pre_losses'] == 0:
+        feats['diff_pre_ko_loss_pct'] = (fighter_b['pre_ko_losses'] / fighter_b['pre_losses'])
+        feats['diff_pre_sub_loss_pct'] =(fighter_b['pre_sub_losses'] / fighter_b['pre_losses'])
+        feats['diff_pre_dec_loss_pct'] = ((fighter_b['pre_losses'] - (fighter_b['pre_sub_losses'] + fighter_b['pre_ko_losses'])) / fighter_b['pre_losses'])
+    elif fighter_b['pre_losses'] == 0:
+        feats['diff_pre_ko_loss_pct'] = (fighter_a['pre_ko_losses'] / fighter_a['pre_losses'])
+        feats['diff_pre_sub_loss_pct'] =(fighter_a['pre_sub_losses'] / fighter_a['pre_losses'])
+        feats['diff_pre_dec_loss_pct'] = ((fighter_a['pre_losses'] - (fighter_a['pre_sub_losses'] + fighter_a['pre_ko_losses'])) / fighter_a['pre_losses'])
+    else:
+        feats['diff_pre_ko_loss_pct'] = (fighter_a['pre_ko_losses'] / fighter_a['pre_losses']) - (fighter_b['pre_ko_losses'] / fighter_b['pre_losses'])
+        
+        feats['diff_pre_sub_loss_pct'] = (fighter_a['pre_sub_losses'] / fighter_a['pre_losses']) - (fighter_b['pre_sub_losses'] / fighter_b['pre_losses'])
+
+        feats['diff_pre_dec_loss_pct'] = ((fighter_a['pre_losses'] - (fighter_a['pre_sub_losses'] + fighter_a['pre_ko_losses'])) / fighter_a['pre_losses']) - ((fighter_b['pre_losses'] - (fighter_b['pre_sub_losses'] + fighter_b['pre_ko_losses'])) / fighter_b['pre_losses'])
 
     X = pd.DataFrame([feats])[model.feature_names_in_].astype(float)
-
+    
     # Missing stats are treated as no difference
     return X.fillna(0)
 
