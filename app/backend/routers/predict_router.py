@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 from backend.schemas.predict_schema import PredictResponse, PredictRequest
 from backend.dependencies import get_db
-from backend.services.predict_service import get_ids, get_fighter_stats, predict_fight, get_method
+from backend.services.predict_service import get_ids, get_fighter_stats, predict_fight, get_method, get_slpm
 from backend.models.predict_model import FighterDetails
 
 
@@ -23,9 +23,16 @@ def predict(req: PredictRequest, db: Session = Depends(get_db)):
     win = db.get(FighterDetails, winner_id)
 
     meth = get_method(fighterA, fighterB)
+    # fighter_a_slpm = get_slpm(fighterA, fighterB)
+    # fighter_b_slpm = get_slpm(fighterB, fighterA)
+    a_slpm = get_slpm(fighterA, fighterB)
+    b_slpm = get_slpm(fighterB, fighterA)
+    win_slpm = a_slpm if winner_id == fighter_a_id else b_slpm
+
+    return PredictResponse(winner=win.name, fighter_a_prob=prob_a, fighter_b_prob=(1-prob_a), method=meth, winner_slpm=win_slpm, fighter_a_slpm = a_slpm, fighter_b_slpm=b_slpm)
 
 
-    return PredictResponse(winner=win.name, fighter_a_prob=prob_a, fighter_b_prob=(1-prob_a), method=meth)
+
 
 
     

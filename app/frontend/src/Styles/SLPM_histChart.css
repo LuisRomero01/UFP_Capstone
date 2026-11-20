@@ -1,0 +1,21 @@
+.ChartContainer{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.ChartTitle{
+    font-family: "Science Gothic", sans-serif;
+    font-size: 1.2rem;
+    text-align: center;
+    margin: 4px 0;
+}
+
+.ChartEmpty{
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #555;
+}

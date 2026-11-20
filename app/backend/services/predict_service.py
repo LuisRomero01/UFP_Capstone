@@ -7,11 +7,18 @@ from sqlalchemy.orm import Session
 from functools import lru_cache
 from pathlib import Path
 from backend.models.predict_model import FighterDetails
+import io
+import matplotlib
+matplotlib.use("Agg")  # Required: Use non-GUI backend for servers
+import matplotlib.pyplot as plt
+from fastapi import Response
+
 
 
 PATH_TO_ROOT = Path(__file__).resolve().parents[3]
 WINNER_MODEL_PATH = PATH_TO_ROOT / "ML_Process" / "rf_Winner_model.pkl"
 METHOD_MODEL_PATH = PATH_TO_ROOT / "ML_Process" / "rf_Method_model.pkl"
+SLPM_MODEL_PATH = PATH_TO_ROOT / "ML_Process" / "rf_SLPM_model.pkl"
 
 #Load the model into mem
 @lru_cache 
@@ -24,6 +31,11 @@ def get_winner_model():
 def get_method_model():
     with open(METHOD_MODEL_PATH, "rb") as f:
         return pickle.load(f)
+
+@lru_cache
+def get_slpm_model():
+     with open(SLPM_MODEL_PATH, "rb") as f:
+          return pickle.load(f)
 
 
 def get_ids(db: Session, fighter_name: str):
@@ -243,4 +255,140 @@ def get_method(fighter_a, fighter_b) -> str:
          meth = 'Submission'
 
     return meth
+
+def slpm_build_features(a: dict, b: dict) -> pd.DataFrame:
+    feats = {}
+    model = get_slpm_model()
+    weight_rank = {'Strawweight' : 0,'Flyweight': 1, 'Bantamweight': 2,'Featherweight' : 3,
+                   'Lightweight': 4, 'Welterweight': 5, 'Middleweight': 6,  'Light Heavyweight': 7, 'Heavyweight': 8} 
+
+    #'womens', 'a_pre_str_acc', 'a_pre_str_def', 'b_pre_sapm',
+    #    'b_pre_str_def', 'a_pre_last3_slpm', 'a_pre_ctrl_pct', 'b_pre_ctrl_pct',
+    #    'diff_reach_in', 'diff_pre_distance_share', 'weight_rank',
+    #    'a_sig_str_diff', 'b_sig_str_diff', 'a_stance_Orthodox',
+    #    'a_stance_Southpaw', 'a_stance_Switch', 'b_stance_Orthodox',
+    #    'b_stance_Southpaw', 'b_stance_Switch', 'b_stance_Sideways',
+    #    'a_is_debut', 'b_is_debut', 'a_sum_slpm_sapm', 'b_sum_slpm_sapm',
+    #    'a_str_ratio', 'b_str_ratio', 'a_str_eff', 'b_str_eff', 'a_td_press',
+    #    'b_td_press', 'a_td_differential', 'b_td_differential', 'a_td_eff',
+    #    'b_td_eff', 'a_str_td_ratio', 'b_str_td_ratio', 'a_finisher_index',
+    #    'b_finisher_index', 'a_ctrl_efficeincy', 'b_ctrl_efficeincy',
+    #    'a_offensive_leverage', 'b_offensive_leverage', 'a_str_out_rate',
+    #    'b_str_out_rate', 'diff_sum_slpm_sapm', 'diff_str_ratio',
+    #    'diff_str_eff', 'diff_td_press', 'diff_td_differential', 'diff_td_eff',
+    #    'diff_str_td_ratio', 'diff_finisher_index', 'diff_offensive_leverage',
+    #    'diff_str_out_rate', 'diff_ctrl_efficiency', 'diff_grappling_edge',
+    #    'diff_submission_trap', 'diff_finishing_edge'],
+    
+
+    feats['diff_finishing_edge'] = (np.log(a['pre_kd_avg'] + a['pre_sub_avg'] + 1) * (b['pre_slpm'] + b['pre_sapm'])) - np.log(b['pre_sub_avg'] + 1) * (a['pre_slpm'] + a['pre_sapm'])
+    feats['diff_submission_trap'] = (a['pre_ctrl_pct'] * b['pre_sub_avg']) - (b['pre_ctrl_pct'] * a['pre_sub_avg'])
+    feats['diff_grappling_edge'] = (a['pre_td_avg'] * a['pre_td_acc'] * (1 - b['pre_td_def'])) - (b['pre_td_avg'] * b['pre_td_acc'] * (1 - a['pre_td_def']))
+    feats['diff_str_td_ratio'] = a['pre_td_avg'] / (a['pre_slpm'] + 0.01)
+    feats['b_str_out_rate'] = b['pre_slpm'] * (1 - a['pre_str_def'])
+    feats['a_str_out_rate'] = a['pre_slpm'] * (1 - b['pre_str_def'])
+    feats['b_offensive_leverage'] = b['pre_ctrl_pct'] * (np.log(b['pre_kd_avg'] + 1))
+    feats['a_offensive_leverage'] = a['pre_ctrl_pct'] * (np.log(a['pre_kd_avg'] + 1))
+    feats['b_ctrl_efficeincy'] = (b['pre_kd_avg'] + b['pre_sub_avg']) / (b['pre_ctrl_pct'] + 0.01)
+    feats["a_ctrl_efficeincy"] = (a['pre_kd_avg'] + a['pre_sub_avg']) / (a['pre_ctrl_pct'] + 0.01)
+    feats['b_finisher_index'] = (b['pre_kd_avg'] + b['pre_sub_avg'])
+    feats['a_finisher_index'] = (a['pre_kd_avg'] + a['pre_sub_avg'])
+    feats['b_str_td_ratio'] = a['pre_td_avg'] / (a['pre_slpm'] + 0.01)
+    feats['a_str_td_ratio'] = b['pre_td_avg'] / (b['pre_slpm'] + 0.01)
+    feats['womens'] = a['womens'] & b['womens']
+    feats['a_pre_str_acc'] = a['pre_str_acc']
+    feats['a_pre_str_def'] = a['pre_str_def']
+    feats['b_pre_sapm'] = b['pre_sapm']
+    feats['b_pre_str_def'] = b['pre_str_def']
+    feats['a_pre_last3_slpm'] = a['pre_last3_slpm']
+    feats['a_pre_ctrl_pct'] = a['pre_ctrl_pct']
+    feats['b_pre_ctrl_pct'] = b['pre_ctrl_pct']
+    feats['diff_reach_in'] = a['reach'] - b['reach']
+    feats['diff_pre_distance_share'] = a['pre_distance_share'] - b['pre_distance_share']
+
+    # feats['weight_rank'] = 
+
+    feats['a_sig_str_diff'] = a['pre_slpm'] - a['pre_sapm']
+    feats['b_sig_str_diff'] = b['pre_slpm'] - b['pre_sapm']
+
+    feats['a_stance_Orthodox'] = 1 if a['stance'] == 'Orthodox' else 0
+    feats['a_stance_Southpaw'] = 1 if a['stance'] == 'Southpaw' else 0
+    feats['a_stance_Switch'] = 1 if a['stance'] == 'Switch' else 0
+    feats['b_stance_Orthodox'] = 1 if b['stance'] == 'Ortodox' else 0
+    feats['b_stance_Southpaw'] = 1 if b['stance'] == 'Southpaw' else 0
+    feats['b_stance_Switch'] = 1 if b['stance'] == 'Switch' else 0
+    feats['b_stance_Sideways'] = 1 if b['stance'] == 'Sideways' else 0
+
+
+    feats['a_is_debut'] = 1 if ((a['pre_wins'] == 0) & (a['pre_losses'] == 0)) else 0
+    feats['b_is_debut'] = 1 if ((b['pre_wins'] == 0) & (b['pre_losses'] == 0)) else 0
+
+    feats['a_sum_slpm_sapm'] = a['pre_slpm'] + a['pre_sapm']
+    feats['b_sum_slpm_sapm'] = b['pre_slpm'] + b['pre_sapm']
+    feats['a_str_ratio'] = a['pre_slpm'] / (a['pre_sapm'] + 0.01)
+    feats['b_str_ratio'] = b['pre_slpm'] / (b['pre_sapm'] + 0.01)
+    feats['a_str_eff'] = ( a['pre_slpm'] * a['pre_str_acc'] ) - (a['pre_sapm'] * (1 - a['pre_str_def']))
+    feats['b_str_eff'] = ( b['pre_slpm'] * b['pre_str_acc'] ) - (b['pre_sapm'] * (1 - b['pre_str_def']))
+    feats['a_td_press'] = a['pre_td_avg'] * a['pre_td_acc']
+    feats['b_td_press'] = b['pre_td_avg'] * b['pre_td_acc']
+    feats['a_td_differential'] = a['pre_td_avg'] - a['pre_td_acc']
+    feats['b_td_differential'] = b['pre_td_avg'] - b['pre_td_acc']
+    feats['a_td_eff'] = a['pre_td_acc'] / (1 - a['pre_td_def'] + 0.01)
+    feats['b_td_eff'] = b['pre_td_acc'] / (1 - b['pre_td_def'] + 0.01)
+    feats['a_str_td_ratio'] = a['pre_td_avg'] / (a['pre_slpm'] + 0.01)
+
+    feats['diff_ctrl_efficiency'] = feats['a_ctrl_efficeincy'] - feats['b_ctrl_efficeincy']
+    feats['diff_td_eff'] = feats['a_td_eff'] - feats['b_td_eff']
+    feats['diff_td_differential'] = feats['a_td_differential'] - feats['b_td_differential']
+    feats['diff_td_press'] = feats['a_td_press'] - feats['b_td_press']
+    feats['diff_str_eff'] = feats['a_str_eff'] - feats['b_str_eff']
+    feats['diff_str_ratio'] = feats['a_str_ratio'] - feats['b_str_ratio']
+    feats['diff_sum_slpm_sapm'] = feats['a_sum_slpm_sapm'] - feats['b_sum_slpm_sapm']
+    feats['diff_finisher_index'] = feats['a_finisher_index'] - feats['b_finisher_index']
+    feats['diff_offensive_leverage'] = feats['a_offensive_leverage'] - feats['b_offensive_leverage']
+    feats['diff_str_out_rate'] = feats['a_str_out_rate'] = feats['b_str_out_rate']
+
+
+
+    X = pd.DataFrame([feats])[model.feature_names_in_].astype(float)
+    return X.fillna(0)
+
+
+
+def get_slpm(fighter_a, fighter_b) -> float:
+     
+      model = get_slpm_model()
+
+      a = fighter_vals(fighter_a)
+      b = fighter_vals(fighter_b)
+
+      feats = slpm_build_features(a, b)
+
+      slpm = model.predict(feats)
+
+      return slpm[0]
+
+
+def get_slpm_plot(winner_slpm, loser_slpm): 
+    fig, ax = plt.subplot()
+    ax.hist(winner_slpm, bins=5, label='Winner SLPM', color='red')
+    ax.hist(loser_slpm, bins=5, label='Loser SLPM', color='blue')
+
+    ax.set_title("SLPM")
+    ax.set_xlabel("FighterA SLPM vs FighterB SLPM")
+    ax.set_ylabel("Strikes Landed per Minute")
+    ax.legend()
+
+    plt.tight_layout
+
+    buf = io.BytesIO()
+    fig.savefig(buf, format="png", bbox_inches="tight")
+    plt.close(fig)  # Free memory immediately
+    buf.seek(0)
+
+    return Response(content=buf.getvalue(), media_type="image/png")
+
+
+    
+
 

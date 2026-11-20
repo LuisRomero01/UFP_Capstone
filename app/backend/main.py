@@ -29,12 +29,12 @@ fastapi dev
 #TO RUN TEST FOR BACKEND, MAKE SURE YOU ARE IN SRC FOLDER, THEN RUN 'python ./main.py'
 
 #Defining data models: validates data coming in and formats data going out based on pydantic models
-class Person(BaseModel): #Allows a user to create a 'Person' with a name of type String
-    name : str
+# class Person(BaseModel): #Allows a user to create a 'Person' with a name of type String
+#     name : str
 
 
-class Fighters(BaseModel): #Allows a user to add said person to a list of Fighters
-    fighters: List[Person] 
+# class Fighters(BaseModel): #Allows a user to add said person to a list of Fighters
+#     fighters: List[Person] 
 
 
 
