@@ -19,6 +19,7 @@ PATH_TO_ROOT = Path(__file__).resolve().parents[3]
 WINNER_MODEL_PATH = PATH_TO_ROOT / "ML_Process" / "rf_Winner_model.pkl"
 METHOD_MODEL_PATH = PATH_TO_ROOT / "ML_Process" / "rf_Method_model.pkl"
 SLPM_MODEL_PATH = PATH_TO_ROOT / "ML_Process" / "rf_SLPM_model.pkl"
+SHARE_MODEL_PATH = PATH_TO_ROOT / "ML_Process" / "rf_Share_model.pkl"
 
 #Load the model into mem
 @lru_cache 
@@ -35,6 +36,11 @@ def get_method_model():
 @lru_cache
 def get_slpm_model():
      with open(SLPM_MODEL_PATH, "rb") as f:
+          return pickle.load(f)
+
+@lru_cache
+def get_share_model():
+     with open(SHARE_MODEL_PATH, "rb") as f:
           return pickle.load(f)
 
 
@@ -392,3 +398,77 @@ def get_slpm_plot(winner_slpm, loser_slpm):
     
 
 
+def share_build_features(win: dict, loss: dict, slpm, meth) -> pd.DataFrame:
+    feats = {}
+    model = get_share_model()
+    weight_rank = {'Strawweight' : 0,'Flyweight': 1, 'Bantamweight': 2,'Featherweight' : 3,
+                    'Lightweight': 4, 'Welterweight': 5, 'Middleweight': 6,  'Light Heavyweight': 7, 'Heavyweight': 8} 
+    
+    feats['slpm'] = slpm
+    
+    feats['womens'] = win['womens'] & loss['womens']
+    feats['ko_win'] = 0
+    feats['sub_win'] = 0
+    feats['dec_win'] = 0
+    if meth == 'Decision':
+        feats['dec_win'] = 1
+    elif meth == 'KO/TKO':
+        feats['ko_win'] = 1
+    else:
+        feats['sub_win'] = 1
+    feats['pre_slpm'] = win['pre_slpm']
+    feats['pre_head_share'] = win['pre_head_share']
+    feats['pre_leg_share'] = win['pre_leg_share']
+    feats['pre_body_share'] = win['pre_body_share']
+    feats['pre_kd_avg'] = win['pre_kd_avg']
+    feats['pre_td_avg'] = win['pre_td_avg']
+    feats['pre_str_acc'] = win['pre_str_acc']
+    
+    feats['stance_orthodox'] = 1 if win['stance'] == 'Ortodox' else 0
+    feats['stance_southpaw'] = 1 if win['stance'] == 'Southpaw' else 0
+    feats['stance_switch'] = 1 if win['stance'] == 'Switch' else 0
+    feats['stance_other'] = 1 if win['stance'] == 'Switch' else 0
+    
+    feats['diff_height_in'] = win['height'] - loss['height']
+    today = date.today()
+    feats['diff_age'] = ((today - win['dob'] ).days - (today - win['dob'] ).days) / 365
+    feats['diff_reach_in'] = win['reach'] - loss['reach']
+    
+    feats['diff_pre_slpm'] = win['pre_slpm'] - loss['pre_slpm']
+    feats['diff_pre_ctrl_pct'] = win['pre_ctrl_pct'] - loss['pre_ctrl_pct']
+    feats['diff_pre_str_def'] = win['pre_str_def'] - loss['pre_str_def']
+
+    feature_names = [
+    'womens', 'pre_slpm', 'pre_str_acc', 'pre_td_avg',
+    'pre_kd_avg', 'pre_head_share', 'pre_body_share',
+    'pre_leg_share', 'diff_height_in', 'diff_reach_in',
+    'diff_age', 'diff_pre_slpm', 'diff_pre_str_def',
+    'diff_pre_ctrl_pct', 
+    # 'weight_rank', 
+    'stance_orthodox',
+    'stance_southpaw', 'stance_switch', 'stance_other',
+    'ko_win', 'sub_win', 'dec_win', 'slpm'
+]
+
+    X = pd.DataFrame([feats])[feature_names].astype(float)
+
+    return X.fillna(0)
+        
+    
+    
+
+    
+    
+
+def get_share(win_fighter, loss_fighter, slpm, meth) -> list[float]:
+    
+    model = get_share_model()
+
+    winF = fighter_vals(win_fighter)
+    lossF = fighter_vals(loss_fighter)
+
+    feats = share_build_features(winF, lossF, slpm, meth)
+
+    share = model.predict(feats)
+
+    return share[0]
