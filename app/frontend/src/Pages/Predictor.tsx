@@ -4,6 +4,8 @@ import PredictButton from "../Components/SimpleButton.tsx"
 import Footer from '../Components/Footer.tsx'
 import { useState} from "react"
 import SLPMHistChart from '../Components/SLPM_histChart.tsx'
+import ShareHeatMap from '../Components/Share_heatmap.tsx'
+
 
 
 function Predictor(){
@@ -194,7 +196,14 @@ function Predictor(){
                         </div>
                     </div>
                     <div className='GraphTwoContainer'>
-                        <div className='GraphTwoImage'></div>
+                        <div className='GraphTwoImage'>
+                            <ShareHeatMap
+                                title="Winner Share"
+                                headShare={prediction ? prediction.share[0] : null}
+                                bodyShare={prediction ? prediction.share[1] : null}
+                                legShare={prediction ? prediction.share[2] : null}
+                            />
+                        </div>
                     </div>
                 </div>
 
