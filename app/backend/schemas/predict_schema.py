@@ -12,7 +12,7 @@ class PredictResponse(BaseModel):
         fighter_a_prob: float
         fighter_b_prob: float
         method: str
-        winner_slpm: float #used to be fighter_a_slpm
-        fighter_b_slpm: float
-        fighter_a_slpm: float
+        winner_tottstr: float #used to be fighter_a_slpm
+        fighter_b_tottstr: float
+        fighter_a_tottstr: float
 

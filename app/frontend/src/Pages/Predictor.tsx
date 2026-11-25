@@ -27,9 +27,9 @@ function Predictor(){
         fighter_a_prob: number
         fighter_b_prob: number
         method: string
-        winner_slpm: number
-        fighter_a_slpm: number
-        fighter_b_slpm: number
+        winner_tottstr: number
+        fighter_a_tottstr: number
+        fighter_b_tottstr: number
     }
 
     const [prediction, setPrediction] = useState<PredictionResult | null>(null)
@@ -61,7 +61,7 @@ function Predictor(){
                     <div className='FighterBoxA'>
                         {/* <p>fighterBoxA</p> */}
                         <div className='FighterAImageContainer'>
-                            <img className='FighterImageA' src={ fighterA !== noSelection ? `DownloadedImages/${fighterA}.png` : 'NoFighter.png'}></img> 
+                            <img className='FighterImageA' src={ fighterA !== noSelection  ?  `DownloadedImages/${fighterA}.png` : 'NoFighter.png'}></img> 
                             {/* src='JonJones.jpeg' */}
                             
                         </div>    
@@ -145,10 +145,10 @@ function Predictor(){
                 <div className='TopRowStats'>
                     <div className='Box1'>
                      <div className='SLPM-title'>
-                        <h1 className='title'>SLPM</h1>
+                        <h1 className='title'>Total Strikes</h1>
                      </div>
                      <div className='SLPM-value'>
-                        <h1 className='value'>{prediction ? (prediction.winner_slpm).toFixed(2)  : "0"}</h1>
+                        <h1 className='value'>{prediction ? (prediction.winner_tottstr).toFixed(2)  : "0"}</h1>
                      </div>
                     </div>
                     <div className='Box2'></div>
@@ -163,11 +163,11 @@ function Predictor(){
                     <div className='GraphOneContainer'>
                         <div className='GraphOneImage'>
                             <SLPMHistChart 
-                                title="Predicted SLPM"
+                                title="Predicted Total Strikes"
                                 fighterA_name={fighterA}
                                 fighterB_name={fighterB}
-                                valueA={prediction ? prediction.fighter_a_slpm : null}
-                                valueB={prediction ? prediction.fighter_b_slpm : null}
+                                valueA={prediction ? prediction.fighter_a_tottstr : null}
+                                valueB={prediction ? prediction.fighter_b_tottstr : null}
                             />      
                         </div>
                     </div>
