@@ -1,0 +1,14 @@
+
+/* .ShareImg {
+    position: absolute;
+    width: fit-content;
+    height: auto;
+    z-index: 1;
+    border: 2px solid blue;
+} */
+.ScatterC {
+    background-color: transparent;
+    position: fixed;
+
+    z-index: 100;
+}

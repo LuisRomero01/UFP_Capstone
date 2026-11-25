@@ -4,6 +4,8 @@ import PredictButton from "../Components/SimpleButton.tsx"
 import Footer from '../Components/Footer.tsx'
 import { useState} from "react"
 import SLPMHistChart from '../Components/SLPM_histChart.tsx'
+import ShareHeatMap from '../Components/Share_heatmap.tsx'
+
 
 
 function Predictor(){
@@ -30,6 +32,7 @@ function Predictor(){
         winner_slpm: number
         fighter_a_slpm: number
         fighter_b_slpm: number
+        share: number[]
     }
 
     const [prediction, setPrediction] = useState<PredictionResult | null>(null)
@@ -152,9 +155,30 @@ function Predictor(){
                      </div>
                     </div>
                     <div className='Box2'></div>
-                    <div className='Box3'></div>
-                    <div className='Box4'></div>
-                    <div className='Box5'></div>
+                    <div className='Box3'>
+                        <div className='HeadShare-title'>
+                            <h1 className='title'>Head Share</h1>
+                        </div>
+                        <div className='HeadShare-value'>
+                            <h1 className='value'>{prediction ? (prediction.share[0] * 100).toFixed(0) + "%"  : "0"}</h1>
+                        </div>
+                    </div>
+                    <div className='Box4'>
+                        <div className='BodyShare-title'>
+                            <h1 className='title'>Body Share</h1>
+                        </div>
+                        <div className='BodyShare-value'>
+                            <h1 className='value'>{prediction ? (prediction.share[1] * 100).toFixed(0) + '%'  : "0"}</h1>
+                        </div>
+                    </div>
+                    <div className='Box5'>
+                        <div className='LegShare-title'>
+                            <h1 className='title'>Leg Share</h1>
+                        </div>
+                        <div className='LegShare-value'>
+                            <h1 className='value'>{prediction ? (prediction.share[2] * 100).toFixed(0) + '%'  : "0"}</h1>
+                        </div>
+                    </div>
                     
                 </div>
 
@@ -172,7 +196,14 @@ function Predictor(){
                         </div>
                     </div>
                     <div className='GraphTwoContainer'>
-                        <div className='GraphTwoImage'></div>
+                        <div className='GraphTwoImage'>
+                            <ShareHeatMap
+                                title="Winner Share"
+                                headShare={prediction ? prediction.share[0] : null}
+                                bodyShare={prediction ? prediction.share[1] : null}
+                                legShare={prediction ? prediction.share[2] : null}
+                            />
+                        </div>
                     </div>
                 </div>
 

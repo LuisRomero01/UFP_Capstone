@@ -15,4 +15,5 @@ class PredictResponse(BaseModel):
         winner_slpm: float #used to be fighter_a_slpm
         fighter_b_slpm: float
         fighter_a_slpm: float
+        share: list[float]
 

@@ -422,6 +422,15 @@
     height:96%;
     margin: 2% 2% 2% 2%;
 }
+.GraphTwoImage {
+    color: black;
+    border: 2px solid blue;
+    background-image: url("FOut.jpg");
+    background-size: 150% 150%;
+    background-repeat: no-repeat;
+    /* background-position-y: top; */
+    background-position: center ;
+}
 
 .Box1,
 .Box2,
@@ -457,3 +466,4 @@
     align-items: center;
     justify-content: center;
 }
+
