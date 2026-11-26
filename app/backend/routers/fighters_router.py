@@ -3,8 +3,8 @@ from sqlalchemy.orm import Session
 import urllib.parse
 
 from backend.dependencies import get_db
-from backend.services.fighters_service import get_all_fighters, get_rankings, get_fighter_names, get_division_names,get_profile
-from backend.schemas.fighters_schema import FighterInfo, RankingInfo, ProfileInfo, PastFight
+from backend.services.fighters_service import get_all_fighters, get_rankings, get_fighter_names, get_division_names,get_profile, get_fighter_names_gender
+from backend.schemas.fighters_schema import FighterInfo, RankingInfo, ProfileInfo, PastFight, FighterGender
 
 router = APIRouter()
 @router.get("/fighters", response_model=list[FighterInfo])
@@ -60,6 +60,11 @@ def profiles(fighters: str, db: Session = Depends(get_db)):
 @router.get("/fighters/names", response_model=list[str])
 def fighters(db: Session = Depends(get_db)) -> list[str]:
     return  (get_fighter_names(db))
+
+# Names + womens flag, used by the predictor to keep both selectors in the same gender
+@router.get("/fighters/names_gender", response_model=list[FighterGender])
+def fighter_names_gender(db: Session = Depends(get_db)) -> list[FighterGender]:
+    return [FighterGender(name=row.name, womens=bool(row.womens)) for row in get_fighter_names_gender(db)]
 
 @router.get("/rankings/divisions", response_model=list[str])
 def rankings(db: Session = Depends(get_db)) -> list[str]:

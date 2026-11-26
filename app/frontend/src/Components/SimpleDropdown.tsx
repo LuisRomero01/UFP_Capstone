@@ -3,7 +3,8 @@ import Dropdown from 'react-bootstrap/Dropdown';
 import React, { useState, useEffect } from "react";
 
 interface SimpleDropdownItems<T> {
-  itemNamesFunc: String
+  itemNamesFunc?: String
+  items?: string[]
   url: String
   onDataRec: (data: T) => void;
   currSelect: (select: string) => void;
@@ -13,22 +14,29 @@ interface SimpleDropdownItems<T> {
 
 /** SimpleDropdown
  * 
- * @itemNamesFunc - Gives the url for a function that gives the items
+ * @itemNamesFunc - Gives the url for a function that gives the items (ignored if items is given)
+ * @items - Optional list of items passed in directly by the parent instead of being fetched
  * @url - Gives the first part of the url for the data collection function we want to use
  * @onDataRec - Gives the useState variable that will get filled with the data from the previous url
  * @currSelect - UseState variable that will hold the dropdowns current selection 
  * @excludeStr - A string to exclude from the dropdown selection
  * @returns 
  */
-function SimpleDropdown<T>({ itemNamesFunc, url, onDataRec, currSelect, excludeStr }: SimpleDropdownItems<T>) {
+function SimpleDropdown<T>({ itemNamesFunc, items, url, onDataRec, currSelect, excludeStr }: SimpleDropdownItems<T>) {
   const defaultWords = "--No Selection--"
   const [itemNames, setItemNames] = useState([""])
   const [allItems, setAllItems] = useState([""])
   const [selectedValue, setSelectedValue] = useState(defaultWords);
   const [filteredItems, setFilteredItems] = useState([""])
 
-  // Updates once at the creation of the dropdown
+  // If the parent passes items directly, use those (updates whenever the list changes)
   useEffect(() => {
+    if (items) setAllItems([defaultWords, ...items]);
+  }, [items]);
+
+  // Otherwise fetch the items once at the creation of the dropdown
+  useEffect(() => {
+    if (items || !itemNamesFunc) return;
     fetch(`${itemNamesFunc}`)
     .then(result => {
           console.log("RESULT:", result)
@@ -45,7 +53,7 @@ function SimpleDropdown<T>({ itemNamesFunc, url, onDataRec, currSelect, excludeS
   useEffect(() => {
     console.log("excludeString:", excludeStr)
     currSelect(selectedValue);
-    const filtered_String = allItems.filter((item : string) => (!excludeStr.includes(item) || item == defaultWords) && (item != selectedValue) && !filteredItems.includes(item));
+    const filtered_String = allItems.filter((item : string) => (item !== excludeStr || item == defaultWords) && (item != selectedValue) && !filteredItems.includes(item));
     setItemNames(filtered_String);
   }, [selectedValue, excludeStr, allItems, filteredItems]);
   // Sets selectedValue and calls function(if applicable) whenever something is selected for the dropdown

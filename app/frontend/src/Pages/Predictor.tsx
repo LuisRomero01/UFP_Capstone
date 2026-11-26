@@ -2,7 +2,7 @@ import '../Styles/Predictor.css'
 import SimpleDropdown from "../Components/SimpleDropdown.tsx"
 import PredictButton from "../Components/SimpleButton.tsx"
 import Footer from '../Components/Footer.tsx'
-import { useState} from "react"
+import { useState, useEffect, useMemo } from "react"
 import SLPMHistChart from '../Components/SLPM_histChart.tsx'
 import ShareHeatMap from '../Components/Share_heatmap.tsx'
 
@@ -22,6 +22,31 @@ function Predictor(){
 
 
     const noSelection = "--No Selection--"
+
+    // All fighter names + whether they're a women's fighter, fetched once
+    const [fighterGenders, setFighterGenders] = useState<{name: string, womens: boolean}[]>([])
+    useEffect(() => {
+        fetch("http://localhost:8000/fighters/names_gender")
+        .then(res => res.json())
+        .then(data => setFighterGenders(data))
+        .catch(error => console.error("ERROR:", error))
+    }, [])
+
+    // Splits the names into women's / men's lists (memoized so the dropdowns don't re-filter every render)
+    const { allNames, womensNames, mensNames, womensSet } = useMemo(() => ({
+        allNames: fighterGenders.map(f => f.name),
+        womensNames: fighterGenders.filter(f => f.womens).map(f => f.name),
+        mensNames: fighterGenders.filter(f => !f.womens).map(f => f.name),
+        womensSet: new Set(fighterGenders.filter(f => f.womens).map(f => f.name)),
+    }), [fighterGenders])
+
+    // Each dropdown only shows fighters of the same gender as the fighter picked in the OTHER dropdown
+    const namesMatching = (other: string) => {
+        if (!other || other === noSelection) return allNames
+        return womensSet.has(other) ? womensNames : mensNames
+    }
+    const fighterAOptions = namesMatching(fighterB)
+    const fighterBOptions = namesMatching(fighterA)
     const bothSelected = (fighterA !== noSelection) && (fighterB !== noSelection)
 
     interface PredictionResult { 
@@ -75,7 +100,7 @@ function Predictor(){
                         <div className='SelectorContainer'>
                             {/* <p>Selector goes here</p> */}
                             <div className = 'DropDownSelector'>
-                                {<SimpleDropdown itemNamesFunc="http://localhost:8000/fighters/names" url="http://localhost:8000/fighters/rankings" onDataRec={setInFight} currSelect={setFighterA} excludeStr={fighterB}></SimpleDropdown>}
+                                {<SimpleDropdown items={fighterAOptions} url="http://localhost:8000/fighters/rankings" onDataRec={setInFight} currSelect={setFighterA} excludeStr={fighterB}></SimpleDropdown>}
                             </div>
                         </div>
                     </div>
@@ -102,7 +127,7 @@ function Predictor(){
                             {/* <p>Selector goes here</p> */}
                             <div className = 'DropDownSelector'>
                                 {/* <SimpleDropdown itemNames={itemList}></SimpleDropdown> */}
-                                {<SimpleDropdown itemNamesFunc="http://localhost:8000/fighters/names" url="http://localhost:8000/fighters/rankings" onDataRec={setInFight} currSelect={setFighterB} excludeStr={fighterA}></SimpleDropdown>}
+                                {<SimpleDropdown items={fighterBOptions} url="http://localhost:8000/fighters/rankings" onDataRec={setInFight} currSelect={setFighterB} excludeStr={fighterA}></SimpleDropdown>}
                             </div>
                         </div>
                     </div>

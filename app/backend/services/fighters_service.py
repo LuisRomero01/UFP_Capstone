@@ -55,6 +55,10 @@ def get_fighter_names(db: Session) -> list[str]:
     qdb = db.query(Fighters.name).order_by(Fighters.name)
     return (db.scalars(qdb).all())
 
+# Returns the names of all fighters along with their womens flag (1 = women's, 0/NULL = men's)
+def get_fighter_names_gender(db: Session):
+    return db.query(Fighters.name, Fighters.womens).order_by(Fighters.name).all()
+
 # Returns the names of all divisions
 def get_division_names(db: Session) -> list[str]:
     

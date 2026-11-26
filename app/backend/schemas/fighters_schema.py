@@ -10,6 +10,10 @@ class FighterInfo(BaseModel):
     class fromConfig:
         from_attributes = True
 
+class FighterGender(BaseModel):
+    name: str
+    womens: bool
+
 class RankingInfo(BaseModel):
     rank: int 
     name: str
