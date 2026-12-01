@@ -1,6 +1,6 @@
 import '../Styles/SimpleDropdown.css'
 import Dropdown from 'react-bootstrap/Dropdown';
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 
 interface SimpleDropdownItems<T> {
   itemNamesFunc?: String
@@ -88,6 +88,7 @@ function SimpleDropdown<T>({ itemNamesFunc, items, url, onDataRec, currSelect, e
               <Dropdown.Item key={index} eventKey={text}>
                 {text}
               </Dropdown.Item>
+              
             ))
           }
 

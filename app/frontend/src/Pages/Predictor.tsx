@@ -68,6 +68,8 @@ function Predictor(){
     //When predict is clicked, will get a POST Response from the backend routers
     const handelPredict = () => {
         // console.log("Predicting:", fighterA, "vs", fighterB)
+        
+
       fetch("http://localhost:8000/predict", {
             method:"POST", //defines the type of request method
             body:JSON.stringify({fighter_a: fighterA, fighter_b:fighterB}), //what the client(browser) is sending to the server(backend)
