@@ -27,6 +27,7 @@ class PastFight(BaseModel):
     date: str
     bout: str 
     outcome: str
+    method: str
         
     class fromConfig:
         from_attributes = True
@@ -38,11 +39,14 @@ class ProfileInfo(BaseModel):
         
     height: str | None
     weight: str | None
-    reach: int  | None
+    reach: str  | None
     stance: str | None
     dob: str | None 
     
-    
+    slpm: str | None 
+    strAcc: str | None 
+    tdAcc: str | None 
+    subAvg: str | None
     
     
     pastFightData: List[PastFight]

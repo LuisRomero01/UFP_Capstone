@@ -8,7 +8,7 @@
 } */
 .ScatterC {
     background-color: transparent;
-    position: fixed;
 
-    z-index: 100;
+    justify-content: center;
+
 }
