@@ -25,13 +25,13 @@ interface SimpleDropdownItems<T> {
 function SimpleDropdown<T>({ itemNamesFunc, items, url, onDataRec, currSelect, excludeStr }: SimpleDropdownItems<T>) {
   const defaultWords = "--No Selection--"
   const [itemNames, setItemNames] = useState([""])
-  const [allItems, setAllItems] = useState([""])
+  const [allItems, setAllItems] = useState(["Custom Fighter"])
   const [selectedValue, setSelectedValue] = useState(defaultWords);
   const [filteredItems, setFilteredItems] = useState([""])
 
   // If the parent passes items directly, use those (updates whenever the list changes)
   useEffect(() => {
-    if (items) setAllItems([defaultWords, ...items]);
+    if (items) setAllItems([defaultWords, ...items, 'Custom Fighter']);
   }, [items]);
 
   // Otherwise fetch the items once at the creation of the dropdown
@@ -53,9 +53,12 @@ function SimpleDropdown<T>({ itemNamesFunc, items, url, onDataRec, currSelect, e
   useEffect(() => {
     console.log("excludeString:", excludeStr)
     currSelect(selectedValue);
+    // console.log("selected : ", selectedValue)
+
     const filtered_String = allItems.filter((item : string) => (item !== excludeStr || item == defaultWords) && (item != selectedValue) && !filteredItems.includes(item));
     setItemNames(filtered_String);
   }, [selectedValue, excludeStr, allItems, filteredItems]);
+
   // Sets selectedValue and calls function(if applicable) whenever something is selected for the dropdown
   const handleSelect = (eventKey: string | null) => {
       if (eventKey){
@@ -89,8 +92,15 @@ function SimpleDropdown<T>({ itemNamesFunc, items, url, onDataRec, currSelect, e
                 {text}
               </Dropdown.Item>
               
+              
             ))
+
+            
+          
           }
+          {/* <Dropdown.Item key='CustomFighter' eventKey='Custom Fighter'>
+            Custom Fighter
+          </Dropdown.Item> */}
 
       </Dropdown.Menu>
     </Dropdown>

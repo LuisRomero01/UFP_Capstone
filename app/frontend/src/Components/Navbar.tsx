@@ -39,11 +39,6 @@ function Navbar() {
                 </NavLink>
               </div>
 
-              <div className='FighterCreator'>
-                <NavLink to='/fightercreator' className={({ isActive }) => isActive ? "app-nav-link selected" : "app-nav-link"}>
-                  Fighter Creator
-                </NavLink>
-              </div>
 
           </div>
         </div>
