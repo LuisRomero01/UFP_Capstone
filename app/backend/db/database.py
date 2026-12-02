@@ -8,7 +8,7 @@ load_dotenv()
 DEFAULTDB = "DEFAULTDB_URL"
 TESTDB = "TESTDB_URL"
 
-db_url = os.getenv(TESTDB)
+db_url = os.getenv(DEFAULTDB)
 
 engine = create_engine(db_url)
 

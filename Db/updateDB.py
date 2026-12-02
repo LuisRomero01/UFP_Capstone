@@ -49,16 +49,16 @@ runC = False
 choiceRun = input("Which Section do you want to run?(Run any selection of a,b,c for what you want)")
 if 'a' in choiceRun:
     runA = True 
-elif 'b' in choiceRun:
+if 'b' in choiceRun:
     runB = True 
-elif 'c' in choiceRun:
+if 'c' in choiceRun:
     runC = True
     downloadImages = False
     choice = input("Would you like to download images?(y/n)").strip().lower()
     if choice == 'y':
         downloadImages = True
     
-else:
+if not (runA or runB or runC):
     print("You didn't do anything nothing runs")
     exit()
 
@@ -165,7 +165,7 @@ if runB:
             
             new_data = {
                     'Division' : division.get_text(strip=True),
-                    'Position' : index,
+                    'Rank' : index,
                     'Name' : data
                     }
             allData.append(new_data)
@@ -176,116 +176,141 @@ if runB:
     mediaDf.to_csv(COMBDB_DIR + "Media_Rankings.csv")
     metaDf.to_csv(COMBDB_DIR + "Meta_Rankings.csv")
     
+import os
+import requests
+import pandas as pd
+from bs4 import BeautifulSoup
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.common.action_chains import ActionChains
+from selenium.common.exceptions import NoSuchElementException, TimeoutException, StaleElementReferenceException
+
 
 if runC:
-    # C Part 1: Get the Data 
-    """ C. Scrape the Profiles
-    Scrape the UFC website for all current fighters
-    Will Get:
-        ProfileData.csv
-    """
+    # ==========================================
+    # C Part 1: Get the Data with Headless Selenium
+    # ==========================================
     website = 'https://www.ufc.com/athletes/all'
-    from selenium import webdriver
-    from selenium.webdriver.common.by import By
-    from selenium.webdriver.support.ui import WebDriverWait
-    from selenium.webdriver.support import expected_conditions as EC
-    from selenium.webdriver.common.action_chains import ActionChains
-    from selenium.common.exceptions import NoSuchElementException, StaleElementReferenceException, TimeoutException
-    driver = webdriver.Chrome()
+    
+    options = webdriver.ChromeOptions()
+    options.add_argument('--headless')  # Improves speed and resource consumption
+    driver = webdriver.Chrome(options=options)
     driver.get(website)
 
-    driver.implicitly_wait(1)
+    # Handle cookie dialog privacy choices cleanly
+    try:
+        reject_btn = WebDriverWait(driver, 5).until(
+            EC.element_to_be_clickable((By.XPATH, "//button[contains(text(), 'Reject All') or contains(text(), 'Cookie Settings')]"))
+        )
+        reject_btn.click()
+    except Exception:
+        pass  # Dialog didn't block or wasn't present
 
-    rejectB = driver.find_element(By.XPATH, "//button[contains(text(), 'Reject All')]")
-    rejectB.click()
-
-
-
-    while  True:
+    # Dynamic scroll and load loop
+    while True:
         try:
-            wait = WebDriverWait(driver, 10)
+            wait = WebDriverWait(driver, 8)
+            # Find the load more button anchor precisely
+            button = wait.until(EC.presence_of_element_located((By.XPATH, "//a[contains(@class, 'button') and contains(text(), 'Load More')]")))
             
-            button = wait.until(EC.visibility_of_element_located((By.XPATH, "//a[contains(text(), 'Load More')]")))
-
-            ActionChains(driver)\
-                .move_to_element(button)\
-                .perform()
+            # Scroll element into direct view
+            ActionChains(driver).move_to_element(button).perform()
+            
+            # Re-verify and securely execute click using JS engine
             button = wait.until(EC.element_to_be_clickable((By.XPATH, "//a[contains(text(), 'Load More')]")))
             driver.execute_script("arguments[0].click();", button)
             
-
-        except TimeoutException:
+        except (TimeoutException, NoSuchElementException):
+            # Break safely when all pages have fully populated
             break
-        
         except StaleElementReferenceException:
             continue
-        
 
     pageSource = driver.page_source
-
-
     driver.quit()
 
     hDest = COMBDB_DIR + "ufcFighterProf.html"
     with open(hDest, "w", encoding="utf-8") as file:
         file.write(pageSource)
     
-    # C Part 2: Translate html to Csv 
+    # ==========================================
+    # C Part 2: Translate HTML to CSV Structure
+    # ==========================================
     with open(hDest, "r", encoding="utf-8") as file:
         html_content = file.read()
-    soup = BeautifulSoup(html_content, "html.parser")
     
+    soup = BeautifulSoup(html_content, "html.parser")
     allData = []
+    
+    # Matches the standard athletic view layout container list
     singleDivs = soup.find_all("li", class_="l-flex__item")
 
     for div in singleDivs:
-        
+        # Extract Image Source Link
         img = div.find("img")
-        imgUrl = img["src"] if img else "No Image"
+        imgUrl = img["src"] if img and img.has_attr("src") else "No Image"
         
-        name = div.find("span", class_="c-listing-athlete__name")
-        nameFixed = name.get_text(strip=True) if name else "No Name"
+        # Extract Name Element Block
+        name_span = div.find("span", class_="c-listing-athlete__name")
+        nameFixed = name_span.get_text(strip=True) if name_span else "No Name"
         
-        record = div.find("span", class_="c-listing-athlete__record")
-        recordFixed = record.get_text(strip=True) if record else "No Record"
+        # Extract Weight Division Class details if available
+        weight_span = div.find("span", class_="c-listing-athlete__title")
+        weightFixed = weight_span.get_text(strip=True) if weight_span else ""
         
-        nn = div.find("span", class_="c-listing-athlete__nickname")
-        nickname = nn.find("div", class_="field__item") if nn else None
-        nicknameFixed = nickname.get_text(strip=True) if nickname else ""
+        # Extract Win-Loss Record block
+        record_span = div.find("span", class_="c-listing-athlete__record")
+        recordFixed = record_span.get_text(strip=True) if record_span else "0-0-0"
         
+        # Parse Optional Fighter Nickname fields cleanly
+        nn_span = div.find("span", class_="c-listing-athlete__nickname")
+        nicknameFixed = nn_span.get_text(strip=True).replace('"', '') if nn_span else ""
+
+        # Skip boilerplate components that do not represent fighters
+        if nameFixed == "No Name" and recordFixed == "0-0-0":
+            continue
         
         new_data = {
-            'Name' : nameFixed,
-            'Image' : imgUrl,
-            'Record' : recordFixed,
-            'Nickname' : nicknameFixed
+            'Name': nameFixed,
+            'Nickname': nicknameFixed,
+            'Division': weightFixed,
+            'Record': recordFixed,
+            'Image': imgUrl
         }
         allData.append(new_data)
         
-        
+    # ==========================================
+    # C Part 3: Content Storage and Image Asset Retrieval
+    # ==========================================
     if downloadImages:
         outputFolder = "DownloadedImages"
         os.makedirs(outputFolder, exist_ok=True)
 
         for data in allData:
-            name = data.get("Name")
+            name = data.get("Name").replace(" ", "_").replace("/", "")
             url = data.get("Image")
-            extension = ".png"
             
-            filename = os.path.join(outputFolder, f"{name}{extension}")
+            # Ignore placeholder templates to preserve bandwidth
+            if "no-profile-image.png" in url or url == "No Image":
+                continue
+                
+            filename = os.path.join(outputFolder, f"{name}.png")
             
             try:
                 response = requests.get(url, timeout=10)
-                with open(filename, "wb") as file:
-                    file.write(response.content)
-            except:
-                print("None")
+                if response.status_code == 200:
+                    with open(filename, "wb") as file:
+                        file.write(response.content)
+            except Exception as e:
+                print(f"Skipping download image asset for {name}: {e}")
                 
-    
+    # Build complete profile manifest database output
     df = pd.DataFrame(allData)
     df.to_csv("ProfileData.csv", index=False)
+    print(f"Successfully tracked and parsed {len(df)} UFC Athlete profiles.")
 
-    
 
 
 """ Insert into DB
@@ -293,23 +318,30 @@ if runC:
     This does first wipe the database but due to the relatively low number of data it's easier to do this then make mass upsert work
     
     Runs combIn.py from this folder
-    Runs leaderboardIn.py from this folder
 """
+db_url = os.getenv(CURRDB)
+engine = create_engine(
+            db_url,
+            connect_args={"sslmode": "require"}
+            )
+metadata = MetaData()
+
+filePath = workingDir + '\\Db\\FinalDB.sql'
+with open(filePath, "r", encoding="utf-8") as file:
+    sql_script = file.read()
+with engine.connect() as connection:
+    connection.execute(text(sql_script))
+    connection.commit()
+
+
 # Part 1: combIn.py
 subprocess.run(
-    [sys.executable, 'combIn.py'],
-    cwd=workingDir,
+    [sys.executable, 'combIn.py', workingDir],
+    cwd=workingDir + ("\\Db\\"),
     env=env,
     check=True
 )
 
-# Part 2: leaderboardIn.py
-subprocess.run(
-    [sys.executable, 'leaderboardIn.py'],
-    cwd=workingDir,
-    env=env,
-    check=True
-)
 
 
 
