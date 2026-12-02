@@ -25,10 +25,10 @@ function Predictor(){
 
 
 
-   const [fighterAHeight, setFighterAHeight] = useState("");
-    const [fighterAReach, setFighterAReach] = useState("");
-    const [fighterAWeight, setFighterAWeight] = useState("");
-    const [fighterAAge, setFighterAAge] = useState("");
+   const [fighterAHeight, setFighterAHeight] = useState(0);
+    const [fighterAReach, setFighterAReach] = useState(0);
+    const [fighterAWeight, setFighterAWeight] = useState(0);
+    const [fighterAAge, setFighterAAge] = useState(0);
     const [isTitleFight, setIsTitleFight] = useState(false);
     const [gender, setGender] = useState(false)
     const [fighterAWins, setFighterAWins] = useState(0)
@@ -42,6 +42,38 @@ function Predictor(){
     const [fighterASubLosses, setFighterASubLosses] = useState(0)
     const [fighterADecLosses, setFighterADecLosses] = useState(0)
     const [fighterAStreak, setFighterAStreak] = useState(0);
+    const [fighterALast3, setFighterALast3] = useState(0);
+    const [fighterAAvgRoundTime, setFighterAAvgRoundTime] = useState(0);
+    const [fighterASLPM, setFighterASLPM] = useState(0);
+    const [fighterASAPM, setFighterASAPM] = useState(0);
+    const [fighterAStrAcc, setFighterAStrAcc] = useState(0);
+    const [fighterAStrDef, setFighterAStrDef] = useState(0);
+    const [fighterAKdAvg, setFighterAKdAvg] = useState(0);
+    const [fighterAHeadPct, setFighterAHeadPct] = useState(0);
+    const [fighterABodyPct, setFighterABodyPct] = useState(0);
+    const [fighterADistanceStrPct, setFighterADistanceStrPct] = useState(0);
+    const [fighterAClinchPct, setFighterAClinchPct] = useState(0);
+    const [fighterATDAvg, setFighterATDAvg] = useState(0);
+    const [fighterATDACC, setFighterATDAcc] = useState(0);
+    const [fighterATDDef, setFighterATDDef] = useState(0);
+    const [fighterASubAvg, setFighterASubAvg] = useState(0);
+    const [fighterACntrlPct, setFighterACntrlPct] = useState(0);
+    const opponent = fighterA === 'Custom Fighter' ? fighterB : fighterA;
+
+    const values = [fighterAHeight, fighterAReach, fighterAWeight, fighterAAge, 
+                    isTitleFight, gender, fighterAWins, fighterALosses, fighterADraws, 
+                    fighterAStance, fighterAKOWins, fighterASubWins, fighterADecWins, 
+                    fighterAKOLosses, fighterASubLosses, fighterADecLosses, fighterAStreak, 
+                    fighterALast3, fighterAAvgRoundTime, fighterASLPM, fighterASAPM, fighterAStrAcc, 
+                    fighterAStrDef, fighterAKdAvg, fighterAHeadPct, fighterABodyPct, fighterADistanceStrPct, 
+                    fighterAClinchPct, fighterATDAvg, fighterATDACC, fighterATDDef,fighterASubAvg ,
+                    fighterACntrlPct, opponent]
+
+    
+
+
+
+    
     const handleSelect = (eventKey : string | null) => {
         
         if (eventKey != null) {
@@ -76,6 +108,7 @@ function Predictor(){
 
     // Each dropdown only shows fighters of the same gender as the fighter picked in the OTHER dropdown
     const namesMatching = (other: string) => {
+        if(other === 'Custom Fighter') return gender ? womensNames : mensNames
         if (!other || other === noSelection) return allNames
         return womensSet.has(other) ? womensNames : mensNames
     }
@@ -107,21 +140,86 @@ function Predictor(){
                 // console.log('Custom Fightr Selected')
                 setShow(true);
                 // modalTest(show);
-               
+                
 
+                
         }
         else {
 
             fetch("http://localhost:8000/predict", {
-                    method:"POST", //defines the type of request method
-                    body:JSON.stringify({fighter_a: fighterA, fighter_b:fighterB}), //what the client(browser) is sending to the server(backend)
-                    headers: {"Content-Type": "application/json"} //give the server info about the type of request, in this case the request is of a json type
-                })
-                .then(res => res.json())
-                .then(data => setPrediction(data))
+                        method:"POST", //defines the type of request method
+                        body:JSON.stringify({fighter_a: fighterA, fighter_b:fighterB}), //what the client(browser) is sending to the server(backend)
+                        headers: {"Content-Type": "application/json"} //give the server info about the type of request, in this case the request is of a json type
+                    })
+                    .then(res => res.json())
+                    .then(data => setPrediction(data))
+
+            
         }
 
     }
+
+    const handelCustomPredict = () =>
+        {
+            // if (values.some( v => isNaN(v))) {
+            //     alert("Fill in every feild!"); 
+            //     return;
+            // }
+
+            if (fighterAKOWins + fighterASubWins + fighterADecWins > fighterAWins) { 
+                    alert("Win methods add up to more than total wins!"); 
+                    return;
+                }
+
+            setShow(false);
+
+            fetch("http://localhost:8000/predict_custom", {
+                    method:"POST", //defines the type of request method
+                    body:JSON.stringify({
+                        a_reach: fighterAReach,
+                        a_height: fighterAHeight, 
+                        a_weight:  fighterAWeight,
+                        a_age: fighterAAge,
+                        title_fight: isTitleFight,
+                        a_gender: gender,
+                        a_total_wins: fighterAWins,
+                        a_total_losses: fighterALosses,
+                        a_draws: fighterADraws,
+                        a_stance: fighterAStance,
+                        a_KO_wins: fighterAKOWins,
+                        a_Sub_wins: fighterASubWins,
+                        a_Dec_wins: fighterADecWins,
+                        a_KO_losses: fighterAKOLosses,
+                        a_Sub_losses: fighterASubLosses,
+                        a_Dec_losses: fighterADecLosses,
+                        a_streak: fighterAStreak,
+                        a_winsLast3 : fighterALast3,
+                        a_avgTime : fighterAAvgRoundTime,
+                        a_slpm : fighterASLPM,
+                        a_sapm : fighterASAPM,
+                        a_str_acc: fighterAStrAcc,
+                        a_str_def: fighterAStrDef,
+                        a_kd_avg: fighterAKdAvg,
+                        a_head_share: fighterAHeadPct,
+                        a_body_share: fighterABodyPct,
+                        a_distance_share: fighterADistanceStrPct,
+                        a_clinch_share: fighterAClinchPct,
+                        a_td_avg: fighterATDAvg,
+                        a_td_acc: fighterATDACC,
+                        a_td_def: fighterATDDef,
+                        a_sub_avg: fighterASubAvg,
+                        a_cntrl_time_pct: fighterACntrlPct,
+                        fighter_b:opponent
+                    }), //what the client(browser) is sending to the server(backend)
+                    headers: {"Content-Type": "application/json"} //give the server info about the type of request, in this case the request is of a json type
+                })
+                .then(res => res.json())
+                .then(data =>  {if (fighterB === 'Custom Fighter') {
+                        data = {...data, fighter_a_prob: data.fighter_b_prob, fighter_b_prob: data.fighter_a_prob}
+                        }
+                    setPrediction(data)}
+                )
+        }
 
     return(
         
@@ -161,224 +259,425 @@ function Predictor(){
                             <PredictButton onClick={handelPredict} disabled={!bothSelected}/>
 
                             <Modal className='CustomFighterPopUp' show={show} onHide={setClose}>
-                                <Modal.Dialog>
                                     <Modal.Title>
                                         Modal Test
                                     </Modal.Title>
 
                                     <Modal.Body>
                                         <div className='heightQ'>
-                             <label htmlFor="height-input">Height:</label>
-                            <input
-                                id="height-input"
-                                type="number"
-                                value={fighterAHeight}
-                                onChange={(e) => setFighterAHeight(e.target.value)}
-                                placeholder="Enter height (in inches)"
-                                min= "60"
-                            />
-                        </div>
+                                            <label htmlFor="height-input">Height:</label>
+                                            <input
+                                                id="height-input"
+                                                type="number"
+                                                value={fighterAHeight}
+                                                onChange={(e) => setFighterAHeight(e.target.valueAsNumber)}
+                                                placeholder="Enter height (in inches)"
+                                                min= "60"
+                                            />
+                                        </div>
 
-                        <div className='reachQ'>
-                           <label htmlFor="reach-input">Reach:</label>
-                            <input
-                                id="reach-input"
-                                type="number"
-                                value={fighterAReach}
-                                onChange={(e) => setFighterAReach(e.target.value)}
-                                placeholder="Enter Reach (in inches)"
-                                min="58"
-                                
-                            />
+                                        <div className='reachQ'>
+                                            <label htmlFor="reach-input">Reach:</label>
+                                                <input
+                                                    id="reach-input"
+                                                    type="number"
+                                                    value={fighterAReach}
+                                                    onChange={(e) => setFighterAReach(e.target.valueAsNumber)}
+                                                    placeholder="Enter Reach (in inches)"
+                                                    min="58"
+                                                    
+                                                />
+                                        </div>
 
-                        </div>
-                        <div className='weightQ'>
-                            <label htmlFor="weigh-input">Weight:</label>
-                            <input
-                                id="weight-input"
-                                type="number"
-                                value={fighterAWeight}
-                                onChange={(e) => setFighterAWeight(e.target.value)}
-                                placeholder="Enter Weight (in lbs)"
-                                min="80"
-                                
-                            />
-                        </div>
-                        
-                        <div className='ageQ'>
-                            <label htmlFor="age-input">Age:</label>
-                            <input
-                                id="age-input"
-                                type="number"
-                                value={fighterAAge}
-                                onChange={(e) => setFighterAAge(e.target.value)}
-                                placeholder="Enter Age"
-                                min="18"
-                                
-                            />
-                        </div>
-                        <div className='titlefightQ'>
-                             <Form.Check 
-                                type="switch"
-                                id="TitleFight-switch"
-                                label={isTitleFight ? "Title Fight" : "Not a Title Fight"}
-                                checked={isTitleFight}
-                                onChange={(e) => setIsTitleFight(e.target.checked)}
-                            />
-                        </div>
-                        <div className='genderQ'>
-                            <Form.Check 
-                                type="switch"
-                                id="Gender-switch"
-                                label={gender ? "Female" : "Male"}
-                                checked={gender}
-                                onChange={(e) => setGender(e.target.checked)}
-                            />
-                        </div>
+                                        <div className='weightQ'>
+                                            <label htmlFor="weigh-input">Weight:</label>
+                                            <input
+                                                id="weight-input"
+                                                type="number"
+                                                value={fighterAWeight}
+                                                onChange={(e) => setFighterAWeight(e.target.valueAsNumber)}
+                                                placeholder="Enter Weight (in lbs)"
+                                                min="80"
+                                                
+                                            />
+                                        </div>
+                                        
+                                        <div className='ageQ'>
+                                            <label htmlFor="age-input">Age:</label>
+                                            <input
+                                                id="age-input"
+                                                type="number"
+                                                value={fighterAAge}
+                                                onChange={(e) => setFighterAAge(e.target.valueAsNumber)}
+                                                placeholder="Enter Age"
+                                                min="18"
+                                                
+                                            />
+                                        </div>
+                                        <div className='titlefightQ'>
+                                            <Form.Check 
+                                                type="switch"
+                                                id="TitleFight-switch"
+                                                label={isTitleFight ? "Title Fight" : "Not a Title Fight"}
+                                                checked={isTitleFight}
+                                                onChange={(e) => setIsTitleFight(e.target.checked)}
+                                            />
+                                        </div>
+                                        <div className='genderQ'>
+                                            <Form.Check 
+                                                type="switch"
+                                                id="Gender-switch"
+                                                label={gender ? "Female" : "Male"}
+                                                checked={gender}
+                                                onChange={(e) => setGender(e.target.checked)}
+                                            />
+                                        </div>
 
 
-                        <div className='histQ'>Enter fight history:  
-                            <br></br>
-                            <label htmlFor="wins-input">Wins:</label>
-                            <input
-                                id="wins-input"
-                                type="number"
-                                value={fighterAWins}
-                                onChange={(e) => setFighterAWins(e.target.valueAsNumber)}
-                                placeholder="Enter Total Wins"
-                                min="0"
-                                
-                            />
-                            <br></br>
-                            <label htmlFor="losses-input">Losses:</label>
-                            <input
-                                id="losses-input"
-                                type="number"
-                                value={fighterALosses}
-                                onChange={(e) => setFighterALosses(e.target.valueAsNumber)}
-                                placeholder="Enter Total Losses"
-                                min="0"
-                                
-                            />
-                            <br />
-                            <label htmlFor="draws-input">Draws: </label>
-                            <input
-                                id="draws-input"
-                                type="number"
-                                value={fighterADraws}
-                                onChange={(e) => setFighterADraws(e.target.valueAsNumber)}
-                                placeholder="Enter Total Draws"
-                                min="0"
-                                
-                            />
-                        </div>
+                                        <div className='histQ'>Enter fight history:  
+                                            <br></br>
+                                            <label htmlFor="wins-input">Wins:</label>
+                                            <input
+                                                id="wins-input"
+                                                type="number"
+                                                value={fighterAWins}
+                                                onChange={(e) => setFighterAWins(e.target.valueAsNumber)}
+                                                placeholder="Enter Total Wins"
+                                                min="0"
+                                                
+                                            />
+                                            <br></br>
+                                            <label htmlFor="losses-input">Losses:</label>
+                                            <input
+                                                id="losses-input"
+                                                type="number"
+                                                value={fighterALosses}
+                                                onChange={(e) => setFighterALosses(e.target.valueAsNumber)}
+                                                placeholder="Enter Total Losses"
+                                                min="0"
+                                                
+                                            />
+                                            <br />
+                                            <label htmlFor="draws-input">Draws: </label>
+                                            <input
+                                                id="draws-input"
+                                                type="number"
+                                                value={fighterADraws}
+                                                onChange={(e) => setFighterADraws(e.target.valueAsNumber)}
+                                                placeholder="Enter Total Draws"
+                                                min="0"
+                                                
+                                            />
+                                        </div>
 
-                        <div className='StanceQ'>Select Stance: 
-                            <Dropdown onSelect={handleSelect}>
-                            <Dropdown.Toggle variant="primary" id="dropdown-basic">
-                                {fighterAStance}
-                            </Dropdown.Toggle>
+                                        <div className='StanceQ'>Select Stance: 
+                                            <Dropdown onSelect={handleSelect}>
+                                            <Dropdown.Toggle variant="primary" id="dropdown-basic">
+                                                {fighterAStance}
+                                            </Dropdown.Toggle>
 
-                            <Dropdown.Menu>
-                                <Dropdown.Item eventKey="Southpaw">Southpaw</Dropdown.Item>
-                                <Dropdown.Item eventKey="Switch">Switch</Dropdown.Item>
-                                <Dropdown.Item eventKey="Other">Other</Dropdown.Item>
-                            </Dropdown.Menu>
-                            </Dropdown>
-                        </div>
-                        
-                        {/* <div className='winsQ'> Total wins</div>
-                        <div className='lossesQ'> Total Losses</div> */}
-                        <div className='kowinsQ'> KO wins :
-                            <input
-                                id="koWins-input"
-                                type="number"
-                                value={fighterAKOWins} 
-                                onChange={(e) => setFighterAKOWins(e.target.valueAsNumber)}
-                                placeholder="Enter number of KO wins"
-                                min="0"
-                                max={fighterAWins - fighterASubWins - fighterADecWins}
-                                
-                            />
-                        </div>
-                        <div className='subwinsQ'>Sub wins : 
-                            <input
-                                id="subWins-input"
-                                type="number"
-                                value={fighterASubWins} 
-                                onChange={(e) => setFighterASubWins(e.target.valueAsNumber)}
-                                placeholder="Enter number of Sub wins"
-                                min="0"
-                                max={fighterAWins - fighterAKOWins - fighterADecWins}
-                                
-                            />
-                        </div>
-                        <div className='decwinsQ'> Dec wins : 
-                            <input
-                                id="decWins-input"
-                                type="number"
-                                value={fighterADecWins} 
-                                onChange={(e) => setFighterADecWins(e.target.valueAsNumber)}
-                                placeholder="Enter number of Dec wins"
-                                min="0"
-                                max={fighterAWins - fighterAKOWins - fighterASubWins}
-                                
-                            />
-                        </div>
-                        <div className='kolossesQ'>KO Losses : 
-                            <input
-                                id="koLosses-input"
-                                type="number"
-                                value={fighterAKOLosses} 
-                                onChange={(e) => setFighterAKOLosses(e.target.valueAsNumber)}
-                                placeholder="Enter number of KO Losses"
-                                min="0"
-                                max={fighterALosses - fighterASubLosses - fighterADecLosses}
-                                
-                            />
-                        </div>
-                        <div className='sublossesQ'>Sub Losses : 
-                            <input
-                                id="subLosses-input"
-                                type="number"
-                                value={fighterASubLosses} 
-                                onChange={(e) => setFighterASubLosses(e.target.valueAsNumber)}
-                                placeholder="Enter number of Sub Losses"
-                                min="0"
-                                max={fighterALosses - fighterAKOLosses - fighterADecLosses}
-                                
-                            />
-                        </div>
-                        <div className='declossesQ'> Dec Losses : 
-                            <input
-                                id="decLosses-input"
-                                type="number"
-                                value={fighterADecLosses} 
-                                onChange={(e) => setFighterADecLosses(e.target.valueAsNumber)}
-                                placeholder="Enter number of Dec Losses"
-                                min="0"
-                                max={fighterALosses - fighterAKOLosses - fighterASubLosses}
-                                
-                            />
-                        </div>
+                                            <Dropdown.Menu>
+                                                <Dropdown.Item eventKey="Orthodox">Orthodox</Dropdown.Item>
+                                                <Dropdown.Item eventKey="Southpaw">Southpaw</Dropdown.Item>
+                                                <Dropdown.Item eventKey="Switch">Switch</Dropdown.Item>
+                                                <Dropdown.Item eventKey="Other">Other</Dropdown.Item>
+                                            </Dropdown.Menu>
+                                            </Dropdown>
+                                        </div>
+                                        
+                                        {/* <div className='winsQ'> Total wins</div>
+                                        <div className='lossesQ'> Total Losses</div> */}
+                                        <div className='kowinsQ'> KO wins :
+                                            <input
+                                                id="koWins-input"
+                                                type="number"
+                                                value={fighterAKOWins} 
+                                                onChange={(e) => setFighterAKOWins(e.target.valueAsNumber)}
+                                                placeholder="Enter number of KO wins"
+                                                min="0"
+                                                max={fighterAWins - fighterASubWins - fighterADecWins}
+                                                
+                                            />
+                                        </div>
+                                        <div className='subwinsQ'>Sub wins : 
+                                            <input
+                                                id="subWins-input"
+                                                type="number"
+                                                value={fighterASubWins} 
+                                                onChange={(e) => setFighterASubWins(e.target.valueAsNumber)}
+                                                placeholder="Enter number of Sub wins"
+                                                min="0"
+                                                max={fighterAWins - fighterAKOWins - fighterADecWins}
+                                                
+                                            />
+                                        </div>
+                                        <div className='decwinsQ'> Dec wins : 
+                                            <input
+                                                id="decWins-input"
+                                                type="number"
+                                                value={fighterADecWins} 
+                                                onChange={(e) => setFighterADecWins(e.target.valueAsNumber)}
+                                                placeholder="Enter number of Dec wins"
+                                                min="0"
+                                                max={fighterAWins - fighterAKOWins - fighterASubWins}
+                                                
+                                            />
+                                        </div>
+                                        <div className='kolossesQ'>KO Losses : 
+                                            <input
+                                                id="koLosses-input"
+                                                type="number"
+                                                value={fighterAKOLosses} 
+                                                onChange={(e) => setFighterAKOLosses(e.target.valueAsNumber)}
+                                                placeholder="Enter number of KO Losses"
+                                                min="0"
+                                                max={fighterALosses - fighterASubLosses - fighterADecLosses}
+                                                
+                                            />
+                                        </div>
+                                        <div className='sublossesQ'>Sub Losses : 
+                                            <input
+                                                id="subLosses-input"
+                                                type="number"
+                                                value={fighterASubLosses} 
+                                                onChange={(e) => setFighterASubLosses(e.target.valueAsNumber)}
+                                                placeholder="Enter number of Sub Losses"
+                                                min="0"
+                                                max={fighterALosses - fighterAKOLosses - fighterADecLosses}
+                                                
+                                            />
+                                        </div>
+                                        <div className='declossesQ'> Dec Losses : 
+                                            <input
+                                                id="decLosses-input"
+                                                type="number"
+                                                value={fighterADecLosses} 
+                                                onChange={(e) => setFighterADecLosses(e.target.valueAsNumber)}
+                                                placeholder="Enter number of Dec Losses"
+                                                min="0"
+                                                max={fighterALosses - fighterAKOLosses - fighterASubLosses}
+                                                
+                                            />
+                                        </div>
 
-                        <div className='currentstreakQ'>Current Streak : 
-                            <input
-                                id="streak-input"
-                                type="number"
-                                value={fighterAStreak} 
-                                onChange={(e) => setFighterAStreak(e.target.valueAsNumber)}
-                                placeholder="Enter Streak"
-                                min="0"
-                                max={fighterAWins}
-                                
-                            />
-                        </div>
+                                        <div className='currentstreakQ'>Current Streak : 
+                                            <input
+                                                id="streak-input"
+                                                type="number"
+                                                value={fighterAStreak} 
+                                                onChange={(e) => setFighterAStreak(e.target.valueAsNumber)}
+                                                placeholder="Enter Streak"
+                                                min={-fighterALosses}
+                                                max={fighterAWins}
+                                                
+                                            />
+                                        </div>
+                                        
+                                         <div className='last3Wins'> How many wins in last fights? 
+                                            <input
+                                                id="last3-input"
+                                                type="number"
+                                                value={fighterALast3} 
+                                                onChange={(e) => setFighterALast3(e.target.valueAsNumber)}
+                                                // placeholder="Enter Streak"
+                                                min="0"
+                                                max="3"
+                                            />
+                                         </div>
 
+                                         <div className='avgRoundTimeQ'>
+                                            Average Round Time (in min): 
+                                            <input
+                                                id="avgRoundTime-input"
+                                                type="number"
+                                                value={fighterAAvgRoundTime} 
+                                                onChange={(e) => setFighterAAvgRoundTime(e.target.valueAsNumber)}
+                                                // placeholder="Enter Streak"
+                                                min="1"
+                                                max="25"
+                                            />
+                                         </div>
+
+                                         <div className='aSlpmQ'> SLPM: 
+                                            <input
+                                                id="slpm-input"
+                                                type="number"
+                                                value={fighterASLPM} 
+                                                onChange={(e) => setFighterASLPM(e.target.valueAsNumber)}
+                                                // placeholder="Enter Streak"
+                                                min="0"
+        
+                                            />
+                                         </div>
+
+                                         <div className='aSAPMQ'> SAPM: 
+                                            <input
+                                                id="sapm-input"
+                                                type="number"
+                                                value={fighterASAPM} 
+                                                onChange={(e) => setFighterASAPM(e.target.valueAsNumber)}
+                                                // placeholder="Enter Streak"
+                                                min="0"
+                                            />
+
+                                         </div>
+
+                                            <div className='aStrAcc'> Strike Accuracy: 
+                                                <input
+                                                id="strAcc-input"
+                                                type="number"
+                                                value={fighterAStrAcc} 
+                                                onChange={(e) => setFighterAStrAcc(e.target.valueAsNumber)}
+                                                // placeholder="Enter Streak"
+                                                min="0"
+                                                max="1"
+                                              
+                                            />
+                                            </div>
+
+                                            <div className='aStrDef'> Strike Defense: 
+                                                <input
+                                                id="strDef-input"
+                                                type="number"
+                                                value={fighterAStrDef} 
+                                                onChange={(e) => setFighterAStrDef(e.target.valueAsNumber)}
+                                                min="0"
+                                                max="1"
+                                            />
+                                            </div>
+
+                                            <div className='kdAvg'>
+                                                KnockDown average:
+                                                <input
+                                                id="kdAvg-input"
+                                                type="number"
+                                                value={fighterAKdAvg} 
+                                                onChange={(e) => setFighterAKdAvg(e.target.valueAsNumber)}
+                                                min="0"
+                                            />
+
+                                            <div className=''>
+
+                                            </div>
+
+                                            </div>
+
+                                            <div className='head_shareQ'>
+                                                Head Pct:
+                                                <input
+                                                id="headShare-input"
+                                                type="number"
+                                                value={fighterAHeadPct} 
+                                                onChange={(e) => setFighterAHeadPct(e.target.valueAsNumber)}
+                                                min="0"
+                                                max='1'
+                                            />
+                                            </div>
+
+                                            <div className='bodyshareQ'>
+                                                Body Pct: 
+                                                <input
+                                                id="bodyShare-input"
+                                                type="number"
+                                                value={fighterABodyPct} 
+                                                onChange={(e) => setFighterABodyPct(e.target.valueAsNumber)}
+                                                min="0"
+                                                max='1'
+                                            />
+                                            </div>
+
+                                            <div className='ditanceStrikeQ'>
+                                                Distance Strike pct: 
+                                                <input
+                                                id="distanceShare-input"
+                                                type="number"
+                                                value={fighterADistanceStrPct} 
+                                                onChange={(e) => setFighterADistanceStrPct(e.target.valueAsNumber)}
+                                                min="0"
+                                                max='1'
+                                            />
+                                            </div>
+
+                                            <div className='clinchShareQ'>
+                                                Clinch Pct: 
+                                                <input
+                                                id="clinchShare-input"
+                                                type="number"
+                                                value={fighterAClinchPct} 
+                                                onChange={(e) => setFighterAClinchPct(e.target.valueAsNumber)}
+                                                min="0"
+                                                max='1'
+                                            />
+                                            </div>
+
+                                            <div className='aTDAvgQ'>
+                                                TakeDown Avg: 
+                                                <input
+                                                id="tdAvgQ-input"
+                                                type="number"
+                                                value={fighterATDAvg} 
+                                                onChange={(e) => setFighterATDAvg(e.target.valueAsNumber)}
+                                                min="0"
+                                            />
+                                            </div>
+
+                                            <div className='aTDAcc'> 
+                                                TakeDown Acc: 
+                                                <input
+                                                id="tdAcc-input"
+                                                type="number"
+                                                value={fighterATDACC} 
+                                                onChange={(e) => setFighterATDAcc(e.target.valueAsNumber)}
+                                                min="0"
+                                                max="1"
+                                            />
+                                            </div>
+
+                                            <div className='aTdDef'>
+                                                TakeDown def: 
+                                                <input
+                                                id="tdDef-input"
+                                                type="number"
+                                                value={fighterATDDef} 
+                                                onChange={(e) => setFighterATDDef(e.target.valueAsNumber)}
+                                                min="0"
+                                                max="1"
+                                            />
+                                            </div>
+
+                                            <div className='aSubAvg'>
+                                                Submission Avg:
+                                                <input
+                                                id="subAvg-input"
+                                                type="number"
+                                                value={fighterASubAvg} 
+                                                onChange={(e) => setFighterASubAvg(e.target.valueAsNumber)}
+                                                min="0"
+                                            />
+                                            </div>
+
+                                            <div className='aCntrlPctQ'>
+                                                Control Pct:
+                                                <input
+                                                id="cntrlPct-input"
+                                                type="number"
+                                                value={fighterACntrlPct} 
+                                                onChange={(e) => setFighterACntrlPct(e.target.valueAsNumber)}
+                                                min="0"
+                                                max='1'
+                                            />
+                                            </div>
 
                                     </Modal.Body>
-                                </Modal.Dialog>
+
+                                    <Modal.Footer>
+                                        <PredictButton onClick={handelCustomPredict} disabled={!bothSelected} />
+                                    </Modal.Footer>
                             </Modal>
+
+
+
+
 
                         </div>
                     </div>
