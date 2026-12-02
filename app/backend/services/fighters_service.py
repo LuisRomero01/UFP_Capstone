@@ -32,13 +32,18 @@ def get_profile(db: Session, fighter: str):
         Fighters.weight,
         Fighters.reach,
         Fighters.stance,
-        Fighters.dob
+        Fighters.dob,
+        Fighters.pre_slpm,
+        Fighters.pre_str_acc,
+        Fighters.pre_td_acc,
+        Fighters.pre_sub_avg
     ).filter(Fighters.name == fighter).all()
 
     pastFights = db.query(
         Events.date,
         Matches.bout,
-        Matches.outcome
+        Matches.outcome,
+        Matches.method,
     ).select_from(Fighters
     ).distinct(
     ).join(Rounds, Fighters.id == Rounds.fighter_id

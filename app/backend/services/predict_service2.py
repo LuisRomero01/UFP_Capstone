@@ -17,7 +17,6 @@ from fastapi import Response
 
 
 
-
 PATH_TO_ROOT = Path(__file__).resolve().parents[3]
 MODELS_DIR = PATH_TO_ROOT / "ML_Process" / "LSTM" / "Models"
 ENSEMBLE_PATH = MODELS_DIR / "lstm3_1_ensemble.keras"
@@ -488,13 +487,13 @@ def tottstr_build_features(a: dict, b: dict, a_wins: int) -> pd.DataFrame:
     feats['a_str_out_rate'] = a['pre_slpm'] * (1 - b['pre_str_def'])
     feats['a_pre_slpm'] = a['pre_slpm']
     feats['a_pre_kd_avg'] = a['pre_kd_avg']
-    feats['b_str_ratio'] = b['pre_slpm'] / (b['pre_sapm'] + 0.01)
-    feats['b_str_td_ratio'] = a['pre_td_avg'] / (a['pre_slpm'] + 0.01)
+    feats['b_str_ratio'] =float(b['pre_slpm']) / (float(b['pre_sapm']) + 0.01)
+    feats['b_str_td_ratio'] = float(b['pre_td_avg']) / (float(b['pre_slpm']) + 0.01)
     feats['b_pre_slpm'] = b['pre_slpm']
     feats['b_sum_slpm_sapm'] = b['pre_slpm'] + b['pre_sapm']
     feats['b_pre_last3_slpm'] = b['pre_last3_slpm']
     feats['b_pre_sapm'] = b['pre_sapm']
-    feats['a_str_ratio'] = (a['pre_slpm'] / (a['pre_sapm'] + 0.01))
+    feats['a_str_ratio'] = (float(a['pre_slpm']) / (float(a['pre_sapm']) + 0.01))
     feats['diff_str_ratio'] = feats['a_str_ratio'] - feats['b_str_ratio']
 
     feats['a_sum_slpm_sapm'] = a['pre_slpm'] + a['pre_sapm']

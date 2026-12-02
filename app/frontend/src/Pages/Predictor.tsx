@@ -232,6 +232,7 @@ function Predictor(){
                     </div>
                     <div className='GraphTwoContainer'>
                         <div className='GraphTwoImage'>
+                            {/* <img className='G2I' src='FOut.jpg'></img> */}
                             <ShareHeatMap
                                 title="Winner Share"
                                 headShare={prediction ? prediction.share[0] : null}

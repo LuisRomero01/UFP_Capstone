@@ -28,7 +28,9 @@ def profiles(fighters: str, db: Session = Depends(get_db)):
             date = str(row.date),
             bout = row.bout,
             # outcome = row.bout.split("vs.")[0].strip() if row.outcome == 'W' else row.bout.split("vs.")[1].strip()
-            outcome = row.outcome if row.bout.split("vs.")[0].strip() == simpleFighter else 'L' if row.outcome == 'W' else 'W'
+            outcome = row.outcome if row.bout.split("vs.")[0].strip() == simpleFighter else 'L' if row.outcome == 'W' else 'W',
+            
+            method = row.method
         ) for row in pastFights
     ]
     
@@ -42,8 +44,26 @@ def profiles(fighters: str, db: Session = Depends(get_db)):
         filteredWeight = f"{stats.weight}lbs"
     else:
         filteredWeight = None
-    
-    
+    if(stats.reach != None):
+        feet, inches = divmod(stats.reach, 12)
+        filteredReach = f"{feet}'{inches}\""
+    else:
+        filteredReach = None
+    if(stats.pre_str_acc != None):
+        fullPct = stats.pre_str_acc * 100
+        filteredStrAcc = f"{fullPct}%"
+    else:
+        filteredStrAcc = None
+    if(stats.pre_td_acc != None):
+        fullPct = stats.pre_td_acc * 100
+        filteredTdAcc = f"{fullPct}%"
+    else:
+        filteredTdAcc = None
+    if(stats.pre_sub_avg != None):
+        fullPct = stats.pre_sub_avg
+        filteredSubAvg = f"{fullPct}"
+    else:
+        filteredSubAvg = None
         
     
     return ProfileInfo(
@@ -51,9 +71,14 @@ def profiles(fighters: str, db: Session = Depends(get_db)):
         record=stats.record,
         height=(filteredHeight),
         weight=(filteredWeight),
-        reach=stats.reach,
+        reach=(filteredReach),
         stance=stats.stance,
         dob=str(stats.dob),
+        slpm=str(stats.pre_slpm),
+        strAcc=(filteredStrAcc),
+        tdAcc=(filteredTdAcc),
+        subAvg=(filteredSubAvg),
+        
         pastFightData=stringedDates
     )
 

@@ -1,5 +1,6 @@
 .BasicDropdown{
     display: block !important;
+    margin: 0 auto !important;
     flex-direction: column;
     justify-content: center;
     align-items: center;
