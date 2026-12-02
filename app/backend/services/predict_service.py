@@ -12,6 +12,7 @@ import matplotlib
 matplotlib.use("Agg")  # Required: Use non-GUI backend for servers
 import matplotlib.pyplot as plt
 from fastapi import Response
+from decimal import Decimal
 
 
 
@@ -62,9 +63,18 @@ def get_fighter_stats(db: Session, fighter_id: int):
 
 #Turn fetched row into a dict
 def fighter_vals(row) -> dict:
-    values = {col.name: getattr(row, col.name) for col in FighterDetails.__table__.columns} #Turns the cols and their vals into a dict
+    values = {col.name: getattr(row, col.name) for col in FighterDetails.__table__.columns} # Turns the cols and their vals into a dict
 
-    return {k: (np.nan if v is None else v) for k, v in values.items()} #Turns None vals into nans, Nones raise errors :(
+    cleaned_values = {}
+    for k, v in values.items():
+        if v is None:
+            cleaned_values[k] = np.nan
+        elif isinstance(v, Decimal):
+            cleaned_values[k] = float(v)  # Coerce database Decimals into native floats
+        else:
+            cleaned_values[k] = v
+
+    return cleaned_values
 
 
 

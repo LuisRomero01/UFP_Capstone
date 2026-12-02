@@ -428,9 +428,20 @@
     background-image: url("FOut.jpg");
     background-size: 150% 150%;
     background-repeat: no-repeat;
-    /* background-position-y: top; */
-    background-position: center ;
+    background-position: center;
+    /* justify-content: center;
+    position: relative; */
+
 }
+/* .G2I {
+    
+    width: 100%;
+
+    margin-top: 10%;
+    
+    position: absolute;
+    border: 2px solid blue;
+} */
 
 .Box1,
 .Box2,

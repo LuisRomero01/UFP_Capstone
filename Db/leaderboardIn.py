@@ -15,23 +15,22 @@ start_time = time.perf_counter()
 load_dotenv()
 TESTDB = "TESTDB_URL"
 DEFAULTDB = "DEFAULTDB_URL"
-CURRDB = TESTDB
 
-choice = 'y'
-if(CURRDB == DEFAULTDB):
-    choice = input("This will make changes to Prod are you sure?(y/n)").strip().lower()
-if choice != 'y':
-    print("Insert Cancelled")
-    exit()
-print("Running Code")
+db_selection = os.environ.get("CURRDB_SELECTION", "TESTDB")
+
+if db_selection == "DEFAULTDB":
+    CURRDB = DEFAULTDB
+else:
+    CURRDB = TESTDB
+
 db_url = os.getenv(CURRDB)
 engine = create_engine(
             db_url,
             connect_args={"sslmode": "require"}
             )
 metadata = MetaData()
-
-dsPath = "./Data/Meta_Rankings.csv"
+FOLDER = '.\\Data\\TestGrab\\'
+dsPath = FOLDER + 'Meta_Rankings.csv'
 rankings_df = pd.read_csv(dsPath)
 RANKINGS_COLS = ["division", "rank"]
 rankings_table = Table("rankings", metadata, autoload_with=engine)

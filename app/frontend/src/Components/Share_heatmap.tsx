@@ -20,9 +20,9 @@ function ShareHeatMap({ title, headShare, bodyShare, legShare } : ShareHeatProps
     }
 
     const data = [
-        {x:53, y: 95, value: headShare, bodyPart: 'Head'},
-        {x:53, y: 69, value: bodyShare, bodyPart: 'Body'},
-        {x:53, y: 20, value: legShare, bodyPart: 'Leg'}
+        {x:50, y: 95, value: headShare, bodyPart: 'Head'},
+        {x:50, y: 69, value: bodyShare, bodyPart: 'Body'},
+        {x:50, y: 20, value: legShare, bodyPart: 'Leg'}
     ]
 
     const Color = (share : number): string => {

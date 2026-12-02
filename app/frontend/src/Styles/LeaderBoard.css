@@ -1,10 +1,15 @@
 .LeaderBoardMain{
     flex: 1;
-    /* background: url('/TitleBeltWashington.jpg') no-repeat center center;
-    background-size: cover; */
+
+
+    background-image: url("DC.jpg");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+
     width: 100%;
     /* background-color: white; */
-    background: linear-gradient(to top, rgb(24,24,24), white);
+    /* background: linear-gradient(to top, rgb(24,24,24), white); */
     
     min-height: 0;
     
@@ -33,15 +38,15 @@
     align-content: center;
     justify-content: center;
     gap: 1%;
-    background-color: lightgray;
+    background-color: rgba(125, 125, 125, 0.7);
+
     /* box-shadow: 4px 4px rgb(201, 201, 201) inset; */
     /* border: 2px solid purple; */
 }
 .HotbarContainer{
-    /* position: relative; */
     width: 95%;
     height: 10%;
-    /* margin: 0% 0% 1% 2.5%; */
+
     backdrop-filter: blur(20px);
     display: flex;
     /* border: 2px solid rgb(0, 251, 255);  */
@@ -91,6 +96,11 @@
     display: flex;
     align-items: center;
     justify-content: center;
+
+    background-color: rgba(0, 0, 0, 0.7);
+    box-shadow: 0px 4px 10px rgb(0 0 0 / 100%);
+
+
     /* margin-right: 25%; */
     /* border: 2px solid teal; */
 }
@@ -117,6 +127,8 @@
     height: auto;
     display: flex;
     border:2px solid white;
+    background-color: rgba(0, 0, 0, 0.2);
+
 }
 .RankSide, .NameSide, .RecordSide {
     height: 100%;

@@ -7,6 +7,7 @@ interface PastFights{
     date: string;
     bout: string;
     outcome: string;
+    method: string;
 }
 interface Fighter{
     nickname: string | null;
@@ -14,9 +15,14 @@ interface Fighter{
         
     height: string | null;
     weight: string | null;
-    reach: number | null;
+    reach: string | null;
     stance: string | null;
     dob: string | null; 
+
+    slpm: string | null;
+    strAcc: string | null;
+    tdAcc: string | null;
+    subAvg: string | null;
     
 
     pastFightData: PastFights[];
@@ -51,7 +57,7 @@ function FighterProfiles(){
         <div className='FighterProfilesMain'>
             <div className='ProfileBackground'>
                 <div className='FighterSearch'>
-                    {<SimpleDropdown itemNamesFunc="http://localhost:8000/fighters/names" url="http://localhost:8000/fighters/profiles" onDataRec={setInFight} currSelect={setSelectedValue} excludeStr={""}></SimpleDropdown>}
+                    <SimpleDropdown itemNamesFunc="http://localhost:8000/fighters/names" url="http://localhost:8000/fighters/profiles" onDataRec={setInFight} currSelect={setSelectedValue} excludeStr={""}></SimpleDropdown>
                 </div>
                 <div className='FighterInfo'>
 
@@ -61,14 +67,15 @@ function FighterProfiles(){
                             <img className='fighterImage' src={ selectedValue && (selectedValue !== "--No Selection--") ? `DownloadedImages/${selectedValue}.png` : "NoFighter.png"} alt={"NoFighter.png"}></img>
                         </div>
                         <div className='nicknameContainer'>
-                            <p>{fighterNick ?? "Funny Name"}{"\n"}{fighterRec?.split(" ")[0]}</p>
+                            <p>{fighterNick ?? "Funny Name"}&emsp;&emsp;{fighterRec?.split(" ")[0]}</p>
                         </div>
                     </div>
                     <div className='ContentContainer'>
                         <div className='StatsContainer'>
                             {fighterArray?.map(([key, value]) => (
                                 <div className='SingularStat'>
-                                    <p><b>{key.toUpperCase()}{":\n"}</b>{value || "None"}</p>
+                                    <p><b>{key.toUpperCase()}{":"}</b></p>
+                                    <p>{value || "None"}</p>
                                 </div>
                             ))}
                         </div>
@@ -95,7 +102,7 @@ function FighterProfiles(){
                                             <p>{item.bout}</p>
                                         </div>
                                     <div className='OutcomeData'>
-                                            <p>{item.outcome}</p>
+                                            <p>{item.outcome +'\n'+ item.method}</p>
                                     </div>
                                 </div>
                                 ))}
