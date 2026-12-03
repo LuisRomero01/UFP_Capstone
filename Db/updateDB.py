@@ -189,41 +189,33 @@ from selenium.common.exceptions import NoSuchElementException, TimeoutException,
 
 
 if runC:
-    # ==========================================
-    # C Part 1: Get the Data with Headless Selenium
-    # ==========================================
+    # C Part 1: Get html File form UFC Website
     website = 'https://www.ufc.com/athletes/all'
     
     options = webdriver.ChromeOptions()
-    options.add_argument('--headless')  # Improves speed and resource consumption
+    options.add_argument('--headless')  
     driver = webdriver.Chrome(options=options)
     driver.get(website)
 
-    # Handle cookie dialog privacy choices cleanly
     try:
         reject_btn = WebDriverWait(driver, 5).until(
             EC.element_to_be_clickable((By.XPATH, "//button[contains(text(), 'Reject All') or contains(text(), 'Cookie Settings')]"))
         )
         reject_btn.click()
     except Exception:
-        pass  # Dialog didn't block or wasn't present
+        pass  
 
-    # Dynamic scroll and load loop
     while True:
         try:
             wait = WebDriverWait(driver, 8)
-            # Find the load more button anchor precisely
             button = wait.until(EC.presence_of_element_located((By.XPATH, "//a[contains(@class, 'button') and contains(text(), 'Load More')]")))
             
-            # Scroll element into direct view
             ActionChains(driver).move_to_element(button).perform()
             
-            # Re-verify and securely execute click using JS engine
             button = wait.until(EC.element_to_be_clickable((By.XPATH, "//a[contains(text(), 'Load More')]")))
             driver.execute_script("arguments[0].click();", button)
             
         except (TimeoutException, NoSuchElementException):
-            # Break safely when all pages have fully populated
             break
         except StaleElementReferenceException:
             continue
@@ -235,40 +227,31 @@ if runC:
     with open(hDest, "w", encoding="utf-8") as file:
         file.write(pageSource)
     
-    # ==========================================
-    # C Part 2: Translate HTML to CSV Structure
-    # ==========================================
+    # C Part 2: Turn Html into df 
     with open(hDest, "r", encoding="utf-8") as file:
         html_content = file.read()
     
     soup = BeautifulSoup(html_content, "html.parser")
     allData = []
     
-    # Matches the standard athletic view layout container list
     singleDivs = soup.find_all("li", class_="l-flex__item")
 
     for div in singleDivs:
-        # Extract Image Source Link
         img = div.find("img")
         imgUrl = img["src"] if img and img.has_attr("src") else "No Image"
         
-        # Extract Name Element Block
         name_span = div.find("span", class_="c-listing-athlete__name")
         nameFixed = name_span.get_text(strip=True) if name_span else "No Name"
         
-        # Extract Weight Division Class details if available
         weight_span = div.find("span", class_="c-listing-athlete__title")
         weightFixed = weight_span.get_text(strip=True) if weight_span else ""
         
-        # Extract Win-Loss Record block
         record_span = div.find("span", class_="c-listing-athlete__record")
         recordFixed = record_span.get_text(strip=True) if record_span else "0-0-0"
         
-        # Parse Optional Fighter Nickname fields cleanly
         nn_span = div.find("span", class_="c-listing-athlete__nickname")
         nicknameFixed = nn_span.get_text(strip=True).replace('"', '') if nn_span else ""
 
-        # Skip boilerplate components that do not represent fighters
         if nameFixed == "No Name" and recordFixed == "0-0-0":
             continue
         
@@ -281,9 +264,7 @@ if runC:
         }
         allData.append(new_data)
         
-    # ==========================================
-    # C Part 3: Content Storage and Image Asset Retrieval
-    # ==========================================
+    # C Part 3: (Optional) Download the Fighter Images from the html
     if downloadImages:
         outputFolder = "DownloadedImages"
         os.makedirs(outputFolder, exist_ok=True)
@@ -292,7 +273,6 @@ if runC:
             name = data.get("Name").replace(" ", "_").replace("/", "")
             url = data.get("Image")
             
-            # Ignore placeholder templates to preserve bandwidth
             if "no-profile-image.png" in url or url == "No Image":
                 continue
                 
@@ -306,7 +286,6 @@ if runC:
             except Exception as e:
                 print(f"Skipping download image asset for {name}: {e}")
                 
-    # Build complete profile manifest database output
     df = pd.DataFrame(allData)
     df.to_csv("ProfileData.csv", index=False)
     print(f"Successfully tracked and parsed {len(df)} UFC Athlete profiles.")
@@ -327,6 +306,9 @@ engine = create_engine(
 metadata = MetaData()
 
 filePath = workingDir + '\\Db\\FinalDB.sql'
+
+
+# Removes and Recreates all Tables in the Database
 with open(filePath, "r", encoding="utf-8") as file:
     sql_script = file.read()
 with engine.connect() as connection:
@@ -334,7 +316,6 @@ with engine.connect() as connection:
     connection.commit()
 
 
-# Part 1: combIn.py
 subprocess.run(
     [sys.executable, 'combIn.py', workingDir],
     cwd=workingDir + ("\\Db\\"),
