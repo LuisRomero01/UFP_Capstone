@@ -12,6 +12,8 @@ import matplotlib
 matplotlib.use("Agg")  
 import matplotlib.pyplot as plt
 from fastapi import Response
+from datetime import date, timedelta
+from backend.services.predict_service import get_slpm_model, get_share_model, slpm_build_features, share_build_features
 
 
 
@@ -473,7 +475,11 @@ def get_fighter_stats(db: Session, fighter_id: int):
 
 #Turn fetched row into a dict
 def fighter_vals(row) -> dict:
-    values = {col.name: getattr(row, col.name) for col in FighterDetails.__table__.columns} #Turns the cols and their vals into a dict
+    # A custom fighter is already a dict, so just return it
+    if isinstance(row, dict):
+        return row
+
+    values ={col.name: getattr(row, col.name) for col in FighterDetails.__table__.columns} #Turns the cols and their vals into a dict
 
     return {k: (np.nan if v is None else v) for k, v in values.items()} #Turns None vals into nans, Nones raise errors :(
 
@@ -571,3 +577,340 @@ def get_method(fighter_a, fighter_b) -> str:
          meth = 'Submission'
 
     return meth
+
+
+CUSTOM_NAME = 'Custom Fighter'
+
+
+# Median of every per-fight stat in the training data
+@lru_cache
+def get_stat_medians() -> dict:
+    stat_cols = get_preprocessing()['STAT_COLS']
+    history = get_fight_history()
+    return history[stat_cols].median().to_dict()
+
+
+# Days between fights for a typical fighter (days_gap is stored as log1p(days))
+def typical_days_gap() -> float:
+    return float(np.expm1(get_stat_medians()['days_gap']))
+
+
+# Splits the record into wins/losses by method
+# Decision wins/losses are whatever is left over, so the totals always add up
+def custom_record(req) -> dict:
+    ko_wins = min(req.a_KO_wins, req.a_total_wins)
+    sub_wins = min(req.a_Sub_wins, req.a_total_wins - ko_wins)
+    dec_wins = req.a_total_wins - ko_wins - sub_wins
+
+    ko_losses = min(req.a_KO_losses, req.a_total_losses)
+    sub_losses = min(req.a_Sub_losses, req.a_total_losses - ko_losses)
+    dec_losses = req.a_total_losses - ko_losses - sub_losses
+
+    return {
+        'ko_win': ko_wins, 'sub_win': sub_wins, 'dec_win': dec_wins,
+        'ko_loss': ko_losses, 'sub_loss': sub_losses, 'dec_loss': dec_losses,
+        'draw_nc': req.a_draws,
+    }
+
+
+# The custom fighter as a dict with the same keys as a fighter_details row
+# so get_method / get_tottstr / slpm / share can use it like a real fighter
+def custom_fighter_vals(req) -> dict:
+    record = custom_record(req)
+    total_fights = req.a_total_wins + req.a_total_losses + req.a_draws
+
+    if total_fights > 0:
+        win_pct = req.a_total_wins / total_fights
+        last3_win_pct = req.a_winsLast3 / min(3, total_fights)
+    else:
+        win_pct = 0
+        last3_win_pct = 0
+
+    return {
+        'name': CUSTOM_NAME,
+        'height': req.a_height,
+        'reach': req.a_reach,
+        'weight': req.a_weight,
+        'stance': req.a_stance,
+        'dob': date.today() - timedelta(days=req.a_age * 365.25),
+        'womens': int(req.a_gender),
+        'pre_fights': total_fights,
+        'pre_wins': req.a_total_wins,
+        'pre_losses': req.a_total_losses,
+        'pre_ko_wins': record['ko_win'],
+        'pre_sub_wins': record['sub_win'],
+        'pre_dec_wins': record['dec_win'],
+        'pre_ko_losses': record['ko_loss'],
+        'pre_sub_losses': record['sub_loss'],
+        'pre_title_fights': req.a_title_fights,
+        'pre_win_pct': win_pct,
+        'pre_streak': req.a_streak,
+        'pre_last3_win_pct': last3_win_pct,
+        'pre_slpm': req.a_slpm,
+        'pre_sapm': req.a_sapm,
+        'pre_str_acc': req.a_str_acc,
+        'pre_str_def': req.a_str_def,
+        'pre_kd_avg': req.a_kd_avg,
+        'pre_last3_slpm': req.a_slpm,
+        'pre_td_avg': req.a_td_avg,
+        'pre_td_acc': req.a_td_acc,
+        'pre_td_def': req.a_td_def,
+        'pre_sub_avg': req.a_sub_avg,
+        'pre_ctrl_pct': req.a_cntrl_time_pct,
+        'pre_head_share': req.a_head_share,
+        'pre_body_share': req.a_body_share,
+        'pre_leg_share': max(0, 1 - req.a_head_share - req.a_body_share),
+        'pre_distance_share': req.a_distance_share,
+        'pre_clinch_share': req.a_clinch_share,
+        'pre_ground_share': max(0, 1 - req.a_distance_share - req.a_clinch_share),
+        'pre_avg_fight_min': req.a_avgTime,
+        'pre_avg_rounds': req.a_avgTime / 5,
+    }
+
+
+# Spreads results evenly through the career
+def spread_results(groups):
+    placed = []
+    for group in groups:
+        for i in range(len(group)):
+            position = (i + 0.5) / len(group)
+            placed.append((position, group[i]))
+    placed.sort(key=lambda p: p[0])
+    return [p[1] for p in placed]
+
+
+# Makes up an order for the fighter's past results (oldest -> newest)
+# The current streak goes at the end, and the fight before it breaks the streak
+def custom_results(req) -> list:
+    record = custom_record(req)
+
+    # spread the methods out too, so it's not all KOs then all decisions
+    wins = spread_results([['ko_win'] * record['ko_win'],
+                           ['sub_win'] * record['sub_win'],
+                           ['dec_win'] * record['dec_win']])
+    losses = spread_results([['ko_loss'] * record['ko_loss'],
+                             ['sub_loss'] * record['sub_loss'],
+                             ['dec_loss'] * record['dec_loss']])
+    draws = ['draw_nc'] * record['draw_nc']
+
+    streak = req.a_streak
+    if streak > 0:
+        streak = min(streak, len(wins))
+        recent = wins[len(wins) - streak:]
+        wins = wins[:len(wins) - streak]
+        others = losses + draws
+    elif streak < 0:
+        streak = min(-streak, len(losses))
+        recent = losses[len(losses) - streak:]
+        losses = losses[:len(losses) - streak]
+        others = wins + draws
+    else:
+        recent = []
+        others = []
+
+    # The fight right before the streak has to be a different result
+    breaker = []
+    if len(recent) > 0 and len(others) > 0:
+        breaker = [others[-1]]
+        if others[-1] in losses:
+            losses.remove(others[-1])
+        elif others[-1] in wins:
+            wins.remove(others[-1])
+        else:
+            draws.remove(others[-1])
+
+    older = spread_results([wins, losses, draws])
+    return older + breaker + recent
+
+
+# Builds the LSTM sequence for the custom fighter
+# Every past fight uses the user's averages, only the result changes fight to fight
+def custom_sequence(req):
+    prep = get_preprocessing()
+    window = prep['WINDOW_SIZE']
+    stat_cols = prep['STAT_COLS']
+    medians = get_stat_medians()
+
+    X = np.zeros((window, len(stat_cols)), dtype='float32')
+    mask = np.zeros(window, dtype='float32')
+
+    results = custom_results(req)
+    if len(results) == 0:
+        return X, mask   # debut, all padding
+
+    record = custom_record(req)
+    num_decisions = record['dec_win'] + record['dec_loss'] + record['draw_nc']
+    num_finishes = len(results) - num_decisions
+
+    # Decisions go the full 15 min, finishes get whatever time makes the average match
+    if num_finishes > 0:
+        finish_min = (req.a_avgTime * len(results) - 15 * num_decisions) / num_finishes
+        finish_min = float(np.clip(finish_min, 0.5, 15))
+    else:
+        finish_min = 15
+
+    years_between_fights = typical_days_gap() / 365.25
+
+    stance = req.a_stance
+    leg_share = max(0, 1 - req.a_head_share - req.a_body_share)
+    ground_share = max(0, 1 - req.a_distance_share - req.a_clinch_share)
+
+    fights = []
+    wins_so_far = 0
+    for i in range(len(results)):
+        result = results[i]
+        fights_ago = len(results) - i
+
+        row = dict(medians)   # start from typical values, then fill in what we know
+
+        if result in ['dec_win', 'dec_loss', 'draw_nc']:
+            row['dur_min'] = 15
+            row['end_round_frac'] = 1.0
+        else:
+            row['dur_min'] = finish_min
+            row['end_round_frac'] = np.ceil(finish_min / 5) / 3
+
+        row['has_stats'] = 1
+        row['slpm'] = req.a_slpm
+        row['sapm'] = req.a_sapm
+        row['str_acc'] = req.a_str_acc
+        row['str_def'] = req.a_str_def
+        row['td_per15'] = req.a_td_avg
+        row['td_acc'] = req.a_td_acc
+        row['td_def'] = req.a_td_def
+        row['kd_per15'] = req.a_kd_avg
+        row['sub_att_per15'] = req.a_sub_avg
+        row['ctrl_pct'] = req.a_cntrl_time_pct
+        row['head_share'] = req.a_head_share
+        row['leg_share'] = leg_share
+        row['distance_share'] = req.a_distance_share
+        row['ground_share'] = ground_share
+
+        # win % going into this fight
+        if i > 0:
+            row['pre_win_pct'] = wins_so_far / i
+        else:
+            row['pre_win_pct'] = 0
+
+        row['age'] = req.a_age - fights_ago * years_between_fights
+        row['height_in'] = req.a_height
+        row['reach_in'] = req.a_reach
+        row['weight_lbs'] = req.a_weight
+        row['class_lbs'] = req.a_weight
+
+        row['stance_orthodox'] = 1 if stance == 'Orthodox' else 0
+        row['stance_southpaw'] = 1 if stance == 'Southpaw' else 0
+        row['stance_switch'] = 1 if stance == 'Switch' else 0
+        row['stance_other'] = 1 if stance not in ['Orthodox', 'Southpaw', 'Switch'] else 0
+
+        for col in ['ko_win', 'sub_win', 'dec_win', 'ko_loss', 'sub_loss', 'dec_loss', 'draw_nc']:
+            row[col] = 1 if result == col else 0
+        row['win'] = 1 if result in ['ko_win', 'sub_win', 'dec_win'] else 0
+        row['loss'] = 1 if result in ['ko_loss', 'sub_loss', 'dec_loss'] else 0
+
+        # Title fights are the most recent ones
+        if fights_ago <= req.a_title_fights:
+            row['title'] = 1
+            row['sched_rounds'] = 5
+        else:
+            row['title'] = 0
+            row['sched_rounds'] = 3
+
+        wins_so_far = wins_so_far + row['win']
+        fights.append([row[col] for col in stat_cols])
+
+    # only the last WINDOW_SIZE fights go into the model, padding at the front
+    past_fights = np.array(fights[-window:], dtype='float32')
+    num_past = len(past_fights)
+    X[window - num_past:] = past_fights
+    mask[window - num_past:] = 1
+
+    return X, mask
+
+
+# Career totals for the custom fighter, same layout as side_features()
+def custom_side_features(req) -> np.ndarray:
+    career_cols = get_preprocessing()['CAREER_COLS']
+    num_career = len(career_cols)
+
+    feats = np.full(num_career + 3, np.nan)
+    feats[0] = 0   # n_fights = 0 for a debut
+
+    record = custom_record(req)
+    n_fights = req.a_total_wins + req.a_total_losses + req.a_draws
+    if n_fights == 0:
+        return feats
+
+    wins = req.a_total_wins
+    career = {
+        'n_fights': n_fights,
+        'career_win': wins,
+        'career_loss': req.a_total_losses,
+        'career_ko_win': record['ko_win'],
+        'career_sub_win': record['sub_win'],
+        'career_ko_loss': record['ko_loss'],
+        'career_sub_loss': record['sub_loss'],
+        'career_title': req.a_title_fights,
+        'career_dur_min': n_fights * req.a_avgTime,
+        'streak': req.a_streak,
+        'last3_win': req.a_winsLast3 / min(3, n_fights),
+        'age': req.a_age,
+        'height_in': req.a_height,
+        'reach_in': req.a_reach,
+    }
+
+    for i in range(num_career):
+        feats[i] = career[career_cols[i]]
+    feats[num_career] = typical_days_gap()
+    feats[num_career + 1] = wins / n_fights
+    feats[num_career + 2] = (record['ko_win'] + record['sub_win']) / max(wins, 1)
+
+    return feats
+
+
+# Returns the probability that the custom fighter beats req.fighter_b
+def predict_custom_fight(req) -> float:
+    model = get_model()
+    fight_date = pd.Timestamp.today().normalize()
+    opponent = req.fighter_b
+
+    title_bout = int(req.title_fight)
+    if title_bout:
+        scheduled_rounds = 5
+    else:
+        scheduled_rounds = 3
+
+    # average of the custom fighter's weight and the opponent's last weight class
+    opponent_class = default_class_lbs(CUSTOM_NAME, opponent, fight_date)
+    if np.isnan(opponent_class):
+        class_lbs = req.a_weight
+    else:
+        class_lbs = (req.a_weight + opponent_class) / 2
+
+    womens = int(req.a_gender)
+    context = np.array([class_lbs, title_bout, womens, scheduled_rounds], dtype=float)
+
+    X_a, mask_a = custom_sequence(req)
+    X_b, mask_b = get_sequence(opponent, fight_date)
+    seq_a = scale_sequence(X_a, mask_a)
+    seq_b = scale_sequence(X_b, mask_b)
+
+    side_a = custom_side_features(req)
+    side_b = side_features(opponent, fight_date)
+    static = static_input(side_a, side_b, context)
+    static_swapped = static_input(side_b, side_a, context)
+
+    prediction = model.predict([seq_a, seq_b, static, static_swapped], verbose=0)
+    return float(prediction[0][0])
+
+
+# SLPM / share models from predict_service, but taking dicts so a custom fighter works
+def get_slpm_dicts(a: dict, b: dict) -> float:
+    feats = slpm_build_features(a, b)
+    return float(get_slpm_model().predict(feats)[0])
+
+
+def get_share_dicts(win: dict, loss: dict, slpm, meth) -> list[float]:
+    feats = share_build_features(win, loss, slpm, meth)
+    share = get_share_model().predict(feats)[0]
+    return [float(v) for v in share]
