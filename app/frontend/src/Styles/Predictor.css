@@ -424,7 +424,7 @@
 }
 .GraphTwoImage {
     color: black;
-    border: 2px solid blue;
+    /* border: 2px solid blue; */
     background-image: url("FOut.jpg");
     background-size: 150% 150%;
     background-repeat: no-repeat;
@@ -461,7 +461,7 @@
 .SLPM-title{
     /* border: 2px solid yellow; */
     height: 30%;
-    background-color: rgb(66, 66, 66);
+    /* background-color: rgb(66, 66, 66); */
     /* border-radius: 4px; */
     align-items: center;
     justify-content: center;
