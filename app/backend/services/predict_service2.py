@@ -13,6 +13,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from fastapi import Response
 from datetime import date, timedelta
+from decimal import Decimal
 from backend.services.predict_service import get_slpm_model, get_share_model, slpm_build_features, share_build_features
 
 
@@ -480,9 +481,17 @@ def fighter_vals(row) -> dict:
         return row
 
     values ={col.name: getattr(row, col.name) for col in FighterDetails.__table__.columns} #Turns the cols and their vals into a dict
+    cleaned_values = {}
+    for k, v in values.items():
+        if v is None:
+            cleaned_values[k] = np.nan
+        elif isinstance(v, Decimal):
+            cleaned_values[k] = float(v)  # Coerce database Decimals into native floats
+        else:
+            cleaned_values[k] = v
 
-    return {k: (np.nan if v is None else v) for k, v in values.items()} #Turns None vals into nans, Nones raise errors :(
-
+    # return {k: (np.nan if v is None else v) for k, v in values.items()} #Turns None vals into nans, Nones raise errors :(
+    return cleaned_values
 
 def tottstr_build_features(a: dict, b: dict, a_wins: int) -> pd.DataFrame:
     feats = {}
@@ -490,7 +499,7 @@ def tottstr_build_features(a: dict, b: dict, a_wins: int) -> pd.DataFrame:
 
     feats['a_sig_str_diff'] = a['pre_slpm'] - a['pre_sapm']
     feats['a_pre_last3_slpm'] = a['pre_last3_slpm']
-    feats['a_str_out_rate'] = a['pre_slpm'] * (1 - b['pre_str_def'])
+    feats['a_str_out_rate'] = (float(a['pre_slpm'])) * (float(1 - b['pre_str_def']))
     feats['a_pre_slpm'] = a['pre_slpm']
     feats['a_pre_kd_avg'] = a['pre_kd_avg']
     feats['b_str_ratio'] =float(b['pre_slpm']) / (float(b['pre_sapm']) + 0.01)
@@ -625,6 +634,18 @@ def custom_fighter_vals(req) -> dict:
     else:
         win_pct = 0
         last3_win_pct = 0
+
+        cleaned_values = {}
+        for k, v in record.items():
+                if v is None:
+                    cleaned_values[k] = np.nan
+                elif isinstance(v, Decimal):
+                    cleaned_values[k] = float(v)  # Coerce database Decimals into native floats
+                else:
+                    cleaned_values[k] = v
+        
+        return cleaned_values
+        
 
     return {
         'name': CUSTOM_NAME,

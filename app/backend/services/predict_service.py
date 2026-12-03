@@ -334,7 +334,7 @@ def slpm_build_features(a: dict, b: dict) -> pd.DataFrame:
     #    'diff_submission_trap', 'diff_finishing_edge'],
     
 
-    feats['diff_finishing_edge'] = (np.log(a['pre_kd_avg'] + a['pre_sub_avg'] + 1) * (b['pre_slpm'] + b['pre_sapm'])) - np.log(b['pre_sub_avg'] + 1) * (a['pre_slpm'] + a['pre_sapm'])
+    feats['diff_finishing_edge'] = (np.log(float(a['pre_kd_avg'] + a['pre_sub_avg'] + 1)) * (float(b['pre_slpm'] + b['pre_sapm']))) - (np.log(float(b['pre_sub_avg'] + 1) * (float(a['pre_slpm'] + a['pre_sapm']))))
     feats['diff_submission_trap'] = (a['pre_ctrl_pct'] * b['pre_sub_avg']) - (b['pre_ctrl_pct'] * a['pre_sub_avg'])
     feats['diff_grappling_edge'] = (a['pre_td_avg'] * a['pre_td_acc'] * (1 - b['pre_td_def'])) - (b['pre_td_avg'] * b['pre_td_acc'] * (1 - a['pre_td_def']))
     feats['diff_str_td_ratio'] = a['pre_td_avg'] / (a['pre_slpm'] + 0.01)
