@@ -25,39 +25,39 @@ function Predictor(){
 
 
 
-   const [fighterAHeight, setFighterAHeight] = useState(0);
-    const [fighterAReach, setFighterAReach] = useState(0);
-    const [fighterAWeight, setFighterAWeight] = useState(0);
-    const [fighterAAge, setFighterAAge] = useState(0);
+    const [fighterAHeight, setFighterAHeight] = useState(70);
+    const [fighterAReach, setFighterAReach] = useState(70);
+    const [fighterAWeight, setFighterAWeight] = useState(145);
+    const [fighterAAge, setFighterAAge] = useState(20);
     const [isTitleFight, setIsTitleFight] = useState(false);
     const [gender, setGender] = useState(false)
-    const [fighterAWins, setFighterAWins] = useState(0)
-    const [fighterALosses, setFighterALosses] = useState(0)
+    const [fighterAWins, setFighterAWins] = useState(12)
+    const [fighterALosses, setFighterALosses] = useState(4)
     const [fighterADraws, setFighterADraws] = useState(0)
     const [fighterAStance, setFighterAStance] = useState("Orthodox")
-    const [fighterAKOWins, setFighterAKOWins] = useState(0)
-    const [fighterASubWins, setFighterASubWins] = useState(0)
-    const [fighterADecWins, setFighterADecWins] = useState(0)
-    const [fighterAKOLosses, setFighterAKOLosses] = useState(0)
+    const [fighterAKOWins, setFighterAKOWins] = useState(8)
+    const [fighterASubWins, setFighterASubWins] = useState(2)
+    const [fighterADecWins, setFighterADecWins] = useState(2)
+    const [fighterAKOLosses, setFighterAKOLosses] = useState(4)
     const [fighterASubLosses, setFighterASubLosses] = useState(0)
     const [fighterADecLosses, setFighterADecLosses] = useState(0)
-    const [fighterAStreak, setFighterAStreak] = useState(0);
-    const [fighterALast3, setFighterALast3] = useState(0);
-    const [fighterAAvgRoundTime, setFighterAAvgRoundTime] = useState(0);
-    const [fighterASLPM, setFighterASLPM] = useState(0);
-    const [fighterASAPM, setFighterASAPM] = useState(0);
-    const [fighterAStrAcc, setFighterAStrAcc] = useState(0);
-    const [fighterAStrDef, setFighterAStrDef] = useState(0);
-    const [fighterAKdAvg, setFighterAKdAvg] = useState(0);
-    const [fighterAHeadPct, setFighterAHeadPct] = useState(0);
-    const [fighterABodyPct, setFighterABodyPct] = useState(0);
-    const [fighterADistanceStrPct, setFighterADistanceStrPct] = useState(0);
-    const [fighterAClinchPct, setFighterAClinchPct] = useState(0);
-    const [fighterATDAvg, setFighterATDAvg] = useState(0);
-    const [fighterATDACC, setFighterATDAcc] = useState(0);
-    const [fighterATDDef, setFighterATDDef] = useState(0);
-    const [fighterASubAvg, setFighterASubAvg] = useState(0);
-    const [fighterACntrlPct, setFighterACntrlPct] = useState(0);
+    const [fighterAStreak, setFighterAStreak] = useState(-1);
+    const [fighterALast3, setFighterALast3] = useState(2);
+    const [fighterAAvgRoundTime, setFighterAAvgRoundTime] = useState(5);
+    const [fighterASLPM, setFighterASLPM] = useState(4.3);
+    const [fighterASAPM, setFighterASAPM] = useState(4.3);
+    const [fighterAStrAcc, setFighterAStrAcc] = useState(0.65);
+    const [fighterAStrDef, setFighterAStrDef] = useState(0.65);
+    const [fighterAKdAvg, setFighterAKdAvg] = useState(2);
+    const [fighterAHeadPct, setFighterAHeadPct] = useState(80);
+    const [fighterABodyPct, setFighterABodyPct] = useState(10);
+    const [fighterADistanceStrPct, setFighterADistanceStrPct] = useState(80);
+    const [fighterAClinchPct, setFighterAClinchPct] = useState(10);
+    const [fighterATDAvg, setFighterATDAvg] = useState(1);
+    const [fighterATDACC, setFighterATDAcc] = useState(0.4);
+    const [fighterATDDef, setFighterATDDef] = useState(0.8);
+    const [fighterASubAvg, setFighterASubAvg] = useState(0.3);
+    const [fighterACntrlPct, setFighterACntrlPct] = useState(0.8);
     const opponent = fighterA === 'Custom Fighter' ? fighterB : fighterA;
 
     const values = [fighterAHeight, fighterAReach, fighterAWeight, fighterAAge, 
@@ -260,7 +260,7 @@ function Predictor(){
 
                             <Modal className='CustomFighterPopUp' show={show} onHide={setClose}>
                                     <Modal.Title>
-                                        Modal Test
+                                        Custom Fighter
                                     </Modal.Title>
 
                                     <Modal.Body>

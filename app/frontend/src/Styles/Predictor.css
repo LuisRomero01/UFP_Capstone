@@ -61,7 +61,7 @@
 .VersusIconContainer{
    /* border:2px solid red; */
     height: 45%;
-
+    width: 100%;
     position: absolute;
     bottom: 40%;
     /* left: 20%;
@@ -170,6 +170,7 @@
 .VersusIcon{
     /* border: 2px solid yellow; */
     margin-top: 10%;
+
     height: 100%;
     width: 100%;
 }
