@@ -10,7 +10,7 @@ import Modal from 'react-bootstrap/Modal'
 import Form from 'react-bootstrap/Form';
 import Dropdown from 'react-bootstrap/Dropdown';
 
-
+import FighterImage from '../Components/FighterImage.tsx'
 
 
 
@@ -235,8 +235,9 @@ function Predictor(){
                     <div className='FighterBoxA'>
                         {/* <p>fighterBoxA</p> */}
                         <div className='FighterAImageContainer'>
-                            <img className='FighterImageA' src={ fighterA !== noSelection  ?  `DownloadedImages/${fighterA}.png` : 'NoFighter.png'}></img> 
+                            {/* <img className='FighterImageA' src={ fighterA !== noSelection  ?  `DownloadedImages/${fighterA}.png` : 'NoFighter.png'}></img>  */}
                             {/* src='JonJones.jpeg' */}
+                            {<FighterImage name={fighterA}></FighterImage>}
                             
                         </div>    
                         
@@ -685,7 +686,8 @@ function Predictor(){
                     <div className='FighterBoxB'>
                         {/*<p>fighterBoxB</p>*/}
                         <div className='FighterBImageContainer'>
-                            <img className='FighterImageB' src={ fighterB !== noSelection ? `DownloadedImages/${fighterB}.png` : 'NoFighter.png'}></img>
+                            {/* <img className='FighterImageB' src={ fighterB !== noSelection ? `DownloadedImages/${fighterB}.png` : 'NoFighter.png'}></img> */}
+                            {<FighterImage name={fighterB}></FighterImage>}
                         </div>
 
                         <div className='SelectorContainer'>

@@ -1,5 +1,6 @@
 import Footer from '../Components/Footer.tsx'
 import SimpleDropdown from "../Components/SimpleDropdown.tsx"
+import FighterImage from '../Components/FighterImage.tsx'
 import '../Styles/FighterProfiles.css'
 import { useState } from "react"
 
@@ -64,7 +65,8 @@ function FighterProfiles(){
                     <div className='ImageNicknameContainer'>
                         <div className='fighterImageContainer'>
                             {/* <img className='fighterImage' src={ `NoFighter.png`}></img> */}
-                            <img className='fighterImage' src={ selectedValue && (selectedValue !== "--No Selection--") ? `DownloadedImages/${selectedValue}.png` : "NoFighter.png"} alt={"NoFighter.png"}></img>
+                            {/* <img className='fighterImage' src={ selectedValue && (selectedValue !== "--No Selection--") ? `DownloadedImages/${selectedValue}.png` : "NoFighter.png"} alt={"NoFighter.png"}></img> */}
+                            {<FighterImage name={selectedValue}></FighterImage>}
                         </div>
                         <div className='nicknameContainer'>
                             <p>{fighterNick ?? "Funny Name"}&emsp;&emsp;{fighterRec?.split(" ")[0]}</p>

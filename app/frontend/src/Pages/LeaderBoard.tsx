@@ -1,6 +1,7 @@
 import '../Styles/LeaderBoard.css'
 import SimpleDropdown from "../Components/SimpleDropdown.tsx"
 import Footer from '../Components/Footer.tsx'
+import FighterImage from '../Components/FighterImage.tsx'
 import { useState } from "react"
 
 
@@ -49,7 +50,8 @@ function LeaderBoard(){
             <div className='LBContainer'>
                 <div className='champSide'>
                     <div className='champImageContainer'>
-                        <img className='champImage' src={ champFighter?.name ? `DownloadedImages/${champFighter.name}.png` : "NoFighter.png"}></img>
+                        {/* <img className='champImage' src={ champFighter?.name ? `DownloadedImages/${champFighter.name}.png` : "NoFighter.png"}></img> */}
+                        {<FighterImage name={champFighter?.name}></FighterImage>}
                     </div>
                     <div className='champStatsContainer'>
                         <p>{champFighter?.name}{'\t'}{champFighter?.record.split(" ")[0]}</p>
